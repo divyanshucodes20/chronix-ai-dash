@@ -1,0 +1,67 @@
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Github, BarChart3, Users, Settings, LogOut } from "lucide-react";
+import { useAuthStore } from "@/lib/store";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+
+export const Navbar = () => {
+  const { user, logout } = useAuthStore();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
+      <div className="container flex h-16 items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+              <BarChart3 className="h-5 w-5 text-primary-foreground" />
+            </div>
+            <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              ChronixAI
+            </span>
+          </div>
+        </div>
+
+        <nav className="hidden md:flex items-center space-x-6">
+          <Link to="/dashboard">
+            <Button variant="ghost" size="sm" className={location.pathname === '/dashboard' ? 'bg-primary/10 text-primary' : ''}>
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Dashboard
+            </Button>
+          </Link>
+          <Link to="/team">
+            <Button variant="ghost" size="sm" className={location.pathname === '/team' ? 'bg-primary/10 text-primary' : ''}>
+              <Users className="h-4 w-4 mr-2" />
+              Team
+            </Button>
+          </Link>
+        </nav>
+
+        <div className="flex items-center space-x-4">
+          {user ? (
+            <>
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={user.avatar_url} />
+                <AvatarFallback>{user.name?.[0] || user.login[0]}</AvatarFallback>
+              </Avatar>
+              <Button variant="ghost" size="sm" onClick={handleLogout}>
+                <LogOut className="h-4 w-4" />
+              </Button>
+            </>
+          ) : (
+            <Button variant="default" size="sm">
+              <Github className="h-4 w-4 mr-2" />
+              Login
+            </Button>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+};

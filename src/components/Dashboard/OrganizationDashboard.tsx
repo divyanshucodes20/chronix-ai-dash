@@ -1,0 +1,293 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { StatsCard } from "./StatsCard";
+import { TeamActivityHeatmap } from "@/components/Charts/TeamActivityHeatmap";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { User } from "@/lib/store";
+import { 
+  Users, 
+  GitCommit, 
+  GitPullRequest, 
+  Trophy,
+  Clock,
+  TrendingUp,
+  Star,
+  Eye,
+  Crown
+} from "lucide-react";
+
+interface OrganizationDashboardProps {
+  user: User;
+}
+
+// Mock data for organization
+const mockTeamStats = [
+  {
+    id: 1,
+    name: "Alice Johnson",
+    avatar: "https://avatars.githubusercontent.com/u/1?v=4",
+    commits: 8,
+    additions: 567,
+    deletions: 123,
+    prsOpened: 3,
+    prsMerged: 2,
+    topRepo: "web-dashboard",
+    fastestMerge: 23
+  },
+  {
+    id: 2,
+    name: "Bob Smith", 
+    avatar: "https://avatars.githubusercontent.com/u/2?v=4",
+    commits: 5,
+    additions: 342,
+    deletions: 87,
+    prsOpened: 2,
+    prsMerged: 2,
+    topRepo: "api-service",
+    fastestMerge: 45
+  },
+  {
+    id: 3,
+    name: "Carol Wilson",
+    avatar: "https://avatars.githubusercontent.com/u/3?v=4", 
+    commits: 12,
+    additions: 789,
+    deletions: 234,
+    prsOpened: 4,
+    prsMerged: 3,
+    topRepo: "mobile-app",
+    fastestMerge: 15
+  }
+];
+
+const mockOrgRepos = [
+  {
+    id: 1,
+    name: "web-dashboard",
+    commitsToday: 15,
+    contributors: 8,
+    prsOpen: 12,
+    prsMerged: 5,
+    filesChanged: 34
+  },
+  {
+    id: 2,
+    name: "api-service", 
+    commitsToday: 8,
+    contributors: 5,
+    prsOpen: 6,
+    prsMerged: 3,
+    filesChanged: 18
+  },
+  {
+    id: 3,
+    name: "mobile-app",
+    commitsToday: 12,
+    contributors: 6,
+    prsOpen: 9,
+    prsMerged: 7,
+    filesChanged: 28
+  }
+];
+
+const mockHeatmapData = [
+  { hour: 9, day: "Mon", value: 5 },
+  { hour: 10, day: "Mon", value: 8 },
+  { hour: 11, day: "Mon", value: 12 },
+  { hour: 14, day: "Mon", value: 15 },
+  { hour: 15, day: "Mon", value: 10 },
+  { hour: 16, day: "Mon", value: 7 },
+  { hour: 9, day: "Tue", value: 3 },
+  { hour: 10, day: "Tue", value: 6 },
+  { hour: 11, day: "Tue", value: 9 },
+  { hour: 14, day: "Tue", value: 18 },
+  { hour: 15, day: "Tue", value: 14 },
+  { hour: 16, day: "Tue", value: 11 },
+  // Add more data points for other days
+];
+
+export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
+  const totalTeamStats = mockTeamStats.reduce((acc, member) => ({
+    commits: acc.commits + member.commits,
+    additions: acc.additions + member.additions,
+    deletions: acc.deletions + member.deletions,
+    prsOpened: acc.prsOpened + member.prsOpened,
+    prsMerged: acc.prsMerged + member.prsMerged,
+  }), { commits: 0, additions: 0, deletions: 0, prsOpened: 0, prsMerged: 0 });
+
+  const topContributor = mockTeamStats.reduce((max, member) => 
+    member.commits > max.commits ? member : max
+  );
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex items-center space-x-4">
+        <img 
+          src={user.avatar_url} 
+          alt={user.name || user.login}
+          className="h-16 w-16 rounded-full ring-2 ring-primary/20"
+        />
+        <div>
+          <h1 className="text-3xl font-bold">{user.name || user.login}</h1>
+          <p className="text-muted-foreground">Organization Dashboard</p>
+          <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
+            <span className="flex items-center">
+              <Users className="h-4 w-4 mr-1" />
+              {mockTeamStats.length} team members
+            </span>
+            <span className="flex items-center">
+              <GitCommit className="h-4 w-4 mr-1" />
+              {mockOrgRepos.length} active repositories
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Team Stats Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StatsCard
+          title="Team Commits Today"
+          value={totalTeamStats.commits}
+          description="across all repositories"
+          icon={GitCommit}
+          trend={{ value: 23, label: "vs yesterday" }}
+        />
+        <StatsCard
+          title="Pull Requests"
+          value={`${totalTeamStats.prsOpened}/${totalTeamStats.prsMerged}`}
+          description="opened / merged today"
+          icon={GitPullRequest}
+          trend={{ value: 8, label: "vs yesterday" }}
+        />
+        <StatsCard
+          title="Top Contributor"
+          value={topContributor.name}
+          description={`${topContributor.commits} commits today`}
+          icon={Crown}
+          className="border-accent/20"
+        />
+        <StatsCard
+          title="Active Repos"
+          value={mockOrgRepos.length}
+          description="with commits today"
+          icon={Star}
+        />
+      </div>
+
+      {/* Team Leaderboard */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Trophy className="h-5 w-5 mr-2" />
+            Team Leaderboard - Today
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {mockTeamStats
+              .sort((a, b) => b.commits - a.commits)
+              .map((member, index) => (
+                <div key={member.id} className="flex items-center justify-between p-4 rounded-lg border bg-card/50">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold">
+                      {index + 1}
+                    </div>
+                    <img 
+                      src={member.avatar} 
+                      alt={member.name}
+                      className="h-10 w-10 rounded-full"
+                    />
+                    <div>
+                      <div className="font-medium">{member.name}</div>
+                      <div className="text-sm text-muted-foreground">
+                        Top repo: {member.topRepo}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-5 gap-6 text-center text-sm">
+                    <div>
+                      <div className="font-semibold text-primary">{member.commits}</div>
+                      <div className="text-muted-foreground">Commits</div>
+                    </div>
+                    <div>
+                      <div className="font-semibold text-success">+{member.additions}</div>
+                      <div className="text-muted-foreground">Added</div>
+                    </div>
+                    <div>
+                      <div className="font-semibold text-destructive">-{member.deletions}</div>
+                      <div className="text-muted-foreground">Deleted</div>
+                    </div>
+                    <div>
+                      <div className="font-semibold">{member.prsOpened}/{member.prsMerged}</div>
+                      <div className="text-muted-foreground">PRs O/M</div>
+                    </div>
+                    <div>
+                      <div className="font-semibold">{member.fastestMerge}m</div>
+                      <div className="text-muted-foreground">Fastest</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Repository Overview */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Repository Activity</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4">
+            {mockOrgRepos.map((repo) => (
+              <div key={repo.id} className="flex items-center justify-between p-4 rounded-lg border bg-card/50">
+                <div>
+                  <div className="font-medium">{repo.name}</div>
+                  <div className="text-sm text-muted-foreground">
+                    {repo.contributors} contributors active today
+                  </div>
+                </div>
+                <div className="grid grid-cols-4 gap-6 text-center text-sm">
+                  <div>
+                    <div className="font-semibold">{repo.commitsToday}</div>
+                    <div className="text-muted-foreground">Commits</div>
+                  </div>
+                  <div>
+                    <div className="font-semibold">{repo.prsOpen}</div>
+                    <div className="text-muted-foreground">PRs Open</div>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-success">{repo.prsMerged}</div>
+                    <div className="text-muted-foreground">Merged</div>
+                  </div>
+                  <div>
+                    <div className="font-semibold">{repo.filesChanged}</div>
+                    <div className="text-muted-foreground">Files</div>
+                  </div>
+                </div>
+                <Button variant="ghost" size="sm">
+                  <Eye className="h-4 w-4 mr-2" />
+                  View
+                </Button>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Team Activity Heatmap */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <TrendingUp className="h-5 w-5 mr-2" />
+            Team Activity Heatmap
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <TeamActivityHeatmap data={mockHeatmapData} />
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
