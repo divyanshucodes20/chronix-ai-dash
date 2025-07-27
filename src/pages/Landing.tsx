@@ -1,0 +1,346 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Github, Users, BarChart3, Clock, Shield, Mail, MessageSquare, Zap, GitBranch, TrendingUp } from "lucide-react";
+import { Link } from "react-router-dom";
+import heroImage from "@/assets/hero-bg.jpg";
+
+export const Landing = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <BarChart3 className="h-8 w-8 text-primary" />
+            <span className="text-2xl font-bold">ChronixAI</span>
+          </div>
+          <nav className="hidden md:flex items-center space-x-6">
+            <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</a>
+            <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors">About</a>
+            <a href="#privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
+            <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+            <Link to="/login">
+              <Button variant="outline">Sign In</Button>
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative py-20 lg:py-32 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        />
+        <div className="relative container mx-auto px-4 text-center">
+          <Badge variant="secondary" className="mb-4">
+            <Zap className="w-4 h-4 mr-1" />
+            AI-Powered GitHub Analytics
+          </Badge>
+          <h1 className="text-4xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            Transform Your GitHub Productivity
+          </h1>
+          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+            ChronixAI provides intelligent insights into your development workflow with AI-powered analytics, 
+            real-time team collaboration metrics, and actionable recommendations to boost your coding productivity.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/login">
+              <Button size="lg" className="w-full sm:w-auto">
+                <Github className="w-5 h-5 mr-2" />
+                Start with GitHub
+              </Button>
+            </Link>
+            <Button variant="outline" size="lg" className="w-full sm:w-auto">
+              <BarChart3 className="w-5 h-5 mr-2" />
+              View Demo
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Powerful Features for Developers & Teams</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Everything you need to understand, optimize, and accelerate your development workflow
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card>
+              <CardHeader>
+                <BarChart3 className="w-10 h-10 text-primary mb-2" />
+                <CardTitle>Real-time Analytics</CardTitle>
+                <CardDescription>
+                  Live insights into commits, PRs, and code changes across all your repositories
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <Users className="w-10 h-10 text-primary mb-2" />
+                <CardTitle>Team Collaboration</CardTitle>
+                <CardDescription>
+                  Track team productivity, identify bottlenecks, and optimize collaboration workflows
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <Zap className="w-10 h-10 text-primary mb-2" />
+                <CardTitle>AI-Powered Insights</CardTitle>
+                <CardDescription>
+                  Get intelligent recommendations and automated summaries of your development activity
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <Clock className="w-10 h-10 text-primary mb-2" />
+                <CardTitle>Time Tracking</CardTitle>
+                <CardDescription>
+                  Understand where your time goes with detailed breakdowns of coding sessions
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <GitBranch className="w-10 h-10 text-primary mb-2" />
+                <CardTitle>PR Analytics</CardTitle>
+                <CardDescription>
+                  Monitor pull request lifecycle, review times, and merge patterns
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <TrendingUp className="w-10 h-10 text-primary mb-2" />
+                <CardTitle>Growth Metrics</CardTitle>
+                <CardDescription>
+                  Track your development growth and identify areas for improvement
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-8 text-center">About ChronixAI</h2>
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Our Mission</h3>
+                <p className="text-muted-foreground mb-6">
+                  We believe that understanding your development patterns is key to becoming a better programmer. 
+                  ChronixAI was built to give developers and teams the insights they need to optimize their 
+                  workflow, reduce time-to-market, and build better software.
+                </p>
+                <h3 className="text-2xl font-semibold mb-4">Why ChronixAI?</h3>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li className="flex items-start">
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                    <span>Built by developers, for developers</span>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                    <span>Privacy-first approach to your data</span>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                    <span>AI-powered insights that actually help</span>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                    <span>Works for solo developers and large teams</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="relative">
+                <div className="bg-gradient-to-r from-primary/20 to-accent/20 rounded-lg p-8">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Active Users</span>
+                      <span className="font-semibold">10,000+</span>
+                    </div>
+                    <Separator />
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Repositories Analyzed</span>
+                      <span className="font-semibold">50,000+</span>
+                    </div>
+                    <Separator />
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Teams Using ChronixAI</span>
+                      <span className="font-semibold">1,000+</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Privacy Policy Section */}
+      <section id="privacy" className="py-20 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <Shield className="w-16 h-16 text-primary mx-auto mb-4" />
+              <h2 className="text-3xl lg:text-4xl font-bold mb-4">Privacy & Security</h2>
+              <p className="text-xl text-muted-foreground">
+                Your data security and privacy are our top priorities
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-8">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Data Collection</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• We only access GitHub data you explicitly authorize</li>
+                    <li>• No access to private repository contents</li>
+                    <li>• Only metadata like commit counts, PR stats, etc.</li>
+                    <li>• No personal information beyond GitHub profile</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Data Usage</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• Generate analytics and insights for you</li>
+                    <li>• Improve AI recommendations</li>
+                    <li>• Never shared with third parties</li>
+                    <li>• You can delete your data anytime</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Security Measures</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• End-to-end encryption in transit</li>
+                    <li>• Secure data storage with industry standards</li>
+                    <li>• Regular security audits</li>
+                    <li>• OAuth 2.0 authentication with GitHub</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Your Rights</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• Access your data anytime</li>
+                    <li>• Request data deletion</li>
+                    <li>• Modify permissions</li>
+                    <li>• Contact us with privacy concerns</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact & Feedback Section */}
+      <section id="contact" className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-8">Get in Touch</h2>
+            <p className="text-xl text-muted-foreground mb-12">
+              We'd love to hear from you. Send us feedback, questions, or just say hello.
+            </p>
+            <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+              <Card className="text-center">
+                <CardHeader>
+                  <Mail className="w-12 h-12 text-primary mx-auto mb-4" />
+                  <CardTitle>Email Us</CardTitle>
+                  <CardDescription>
+                    For support, partnerships, or general inquiries
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button variant="outline" className="w-full">
+                    hello@chronixai.com
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="text-center">
+                <CardHeader>
+                  <MessageSquare className="w-12 h-12 text-primary mx-auto mb-4" />
+                  <CardTitle>Send Feedback</CardTitle>
+                  <CardDescription>
+                    Help us improve ChronixAI with your suggestions
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button variant="outline" className="w-full">
+                    Share Feedback
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border/40 py-12 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <BarChart3 className="h-6 w-6 text-primary" />
+                <span className="text-lg font-bold">ChronixAI</span>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                AI-powered GitHub analytics for smarter development teams.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Product</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><a href="#features" className="hover:text-foreground transition-colors">Features</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors">Pricing</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors">Demo</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Company</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><a href="#about" className="hover:text-foreground transition-colors">About</a></li>
+                <li><a href="#contact" className="hover:text-foreground transition-colors">Contact</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors">Blog</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Legal</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><a href="#privacy" className="hover:text-foreground transition-colors">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors">Terms of Service</a></li>
+              </ul>
+            </div>
+          </div>
+          <Separator className="my-8" />
+          <div className="text-center text-sm text-muted-foreground">
+            © 2024 ChronixAI. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
