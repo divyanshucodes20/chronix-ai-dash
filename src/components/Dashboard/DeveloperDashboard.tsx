@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatsCard } from "./StatsCard";
 import { ActivityChart } from "@/components/Charts/ActivityChart";
+import { DailySummarySection } from "./DailySummarySection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { User } from "@/lib/store";
@@ -159,6 +160,9 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           trend={{ value: -5, label: "vs yesterday" }}
         />
       </div>
+
+      {/* AI Summary Section */}
+      <DailySummarySection type="personal" />
 
       {/* Activity Chart */}
       <Card>

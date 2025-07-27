@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatsCard } from "./StatsCard";
 import { TeamActivityHeatmap } from "@/components/Charts/TeamActivityHeatmap";
+import { DailySummarySection } from "./DailySummarySection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { User } from "@/lib/store";
@@ -174,6 +175,9 @@ export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
           icon={Star}
         />
       </div>
+
+      {/* AI Team Summary */}
+      <DailySummarySection type="team" />
 
       {/* Team Leaderboard */}
       <Card>
