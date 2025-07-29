@@ -1,16 +1,13 @@
 import axios from "axios";
-import { API_BASE_URL, USE_AXIOS_MOCK } from "../../const";
+import { API_BASE_URL, USE_AXIOS_MOCK} from "../../const";
 import AxiosMockAdapter from "axios-mock-adapter";
 
 const axiosLiveInstance = axios.create({
-  baseURL: API_BASE_URL || 'http://localhost:8000',
+  baseURL: API_BASE_URL || 'http://localhost:5000',
+  withCredentials: true,
 });
 
 axiosLiveInstance.interceptors.request.use((config) => {
-  const token = localStorage.getItem("chronix-auth-token");
-  if (token && !config.headers.has("Authorization")) {
-    config.headers.set("Authorization", `Bearer ${token}`);
-  }
   return config;
 });
 

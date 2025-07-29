@@ -1,34 +1,33 @@
 import axiosInstance from "./axiosInstance";
 import { User, AuthResponse } from "@/types";
+import { API_BASE_URL } from "../../const";
 
-// Auth endpoints
 export const authAPI = {
-  // Get GitHub OAuth URL
-  getGitHubAuthUrl: () => {
-    window.location.href = `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'}/auth/login`;
+
+  handleGitHubLogin: () => {
+    window.location.href = `${API_BASE_URL || "http://127.0.0.1:5000"}/login`;
   },
 
-  // Handle OAuth callback (this will be handled by the backend redirect)
-  handleOAuthCallback: async (code: string): Promise<AuthResponse> => {
-    const response = await axiosInstance.get(`/auth/callback?code=${code}`);
-    return response.data;
-  },
-
-  // Login with Personal Access Token
-  loginWithPAT: async (pat: string): Promise<AuthResponse> => {
-    const response = await axiosInstance.post('/auth/pat-login', {}, {
-      headers: {
-        'Authorization': pat
+   loginWithPAT: async (pat: string): Promise<AuthResponse> => {
+    const response = await axiosInstance.post(
+      "/pat-login",
+      {},
+      {
+        headers: {
+          Authorization: pat,
+        },
+        withCredentials: true,
       }
-    });
+    );
     return response.data;
   },
-
-  // Get current user profile
   getCurrentUser: async (): Promise<User> => {
     const response = await axiosInstance.get('/user/profile');
     return response.data;
-  }
+  },
+  logout: async () => {
+    await axiosInstance.post("/logout", {}, { withCredentials: true });
+  },
 };
 
 // User/Developer endpoints

@@ -13,8 +13,7 @@ export const Login = () => {
   const [showPATModal, setShowPATModal] = useState(false);
 
   const handleGitHubLogin = () => {
-    // Redirect to GitHub OAuth
-    authAPI.getGitHubAuthUrl();
+    authAPI.handleGitHubLogin();
   };
 
   const handleEnhancedAccess = () => {

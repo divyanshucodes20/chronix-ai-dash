@@ -11,8 +11,26 @@ import { Team } from "./pages/Team";
 import { OAuthCallback } from "./pages/OAuthCallback";
 import NotFound from "./pages/NotFound";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { useEffect } from "react";
+import { useAuthStore } from "@/lib/store";
+import { authAPI } from "@/services/api";
 
 const queryClient = new QueryClient();
+
+// useEffect(() => {
+//   async function fetchProfile() {
+//     try {
+//       const user = await authAPI.getCurrentUser();
+//       useAuthStore.getState().login(user);
+//     } catch {
+//       await authAPI.logout();
+//       useAuthStore.getState().logout();
+//     }
+//   }
+
+//   fetchProfile();
+// }, []);
+
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
