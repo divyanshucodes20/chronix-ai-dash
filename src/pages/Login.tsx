@@ -1,50 +1,24 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, BarChart3, Users, GitBranch } from "lucide-react";
+import { Github, BarChart3, Users, GitBranch, Plus } from "lucide-react";
 import { useAuthStore } from "@/lib/store";
 import { useNavigate } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
+import { PATLoginModal } from "@/components/Auth/PATLoginModal";
+import { authAPI } from "@/services/api";
 
 export const Login = () => {
-  const { login } = useAuthStore();
   const navigate = useNavigate();
+  const [showPATModal, setShowPATModal] = useState(false);
 
-  const handleGitHubLogin = async () => {
-    // Simulate GitHub OAuth login
-    const mockUser = {
-      id: 1,
-      login: "developer",
-      name: "John Developer", 
-      avatar_url: "https://avatars.githubusercontent.com/u/1?v=4",
-      type: "User" as const,
-      email: "john@example.com",
-      company: "Tech Corp",
-      location: "San Francisco",
-      bio: "Full-stack developer passionate about open source",
-      public_repos: 42,
-      followers: 123,
-      following: 67
-    };
-    
-    login(mockUser, "mock-token");
-    navigate("/dashboard");
+  const handleGitHubLogin = () => {
+    // Redirect to GitHub OAuth
+    authAPI.getGitHubAuthUrl();
   };
 
-  const handleOrgInstall = async () => {
-    // Simulate GitHub App installation for organizations
-    const mockOrgUser = {
-      id: 2,
-      login: "techcorp",
-      name: "Tech Corp",
-      avatar_url: "https://avatars.githubusercontent.com/u/2?v=4", 
-      type: "Organization" as const,
-      public_repos: 156,
-      followers: 1200,
-      following: 45
-    };
-    
-    login(mockOrgUser, "mock-org-token");
-    navigate("/dashboard");
+  const handleEnhancedAccess = () => {
+    setShowPATModal(true);
   };
 
   return (
@@ -85,7 +59,7 @@ export const Login = () => {
                 Connect your personal GitHub account to track your productivity
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-4">
               <Button 
                 onClick={handleGitHubLogin}
                 variant="gradient"
@@ -95,7 +69,17 @@ export const Login = () => {
                 <Github className="h-5 w-5 mr-2" />
                 Login with GitHub
               </Button>
-              <div className="mt-4 text-center">
+              
+              <Button 
+                onClick={handleEnhancedAccess}
+                variant="outline"
+                className="w-full h-10 text-sm"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Enhanced Access (Include Org Data)
+              </Button>
+              
+              <div className="text-center">
                 <div className="flex items-center justify-center space-x-4 text-xs text-muted-foreground">
                   <div className="flex items-center">
                     <GitBranch className="h-3 w-3 mr-1" />
@@ -122,13 +106,13 @@ export const Login = () => {
             </CardHeader>
             <CardContent>
               <Button 
-                onClick={handleOrgInstall}
+                disabled
                 variant="secondary"
-                className="w-full h-12 text-base font-medium bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20"
+                className="w-full h-12 text-base font-medium bg-muted/50 text-muted-foreground cursor-not-allowed"
                 size="lg"
               >
                 <Users className="h-5 w-5 mr-2" />
-                Install GitHub App
+                Coming Soon - GitHub App
               </Button>
               <div className="mt-4 text-center">
                 <div className="flex items-center justify-center space-x-4 text-xs text-muted-foreground">
@@ -141,6 +125,9 @@ export const Login = () => {
                     Org Insights
                   </div>
                 </div>
+                <p className="text-xs text-muted-foreground mt-2">
+                  Full organization features will be available soon
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -164,6 +151,11 @@ export const Login = () => {
           </div>
         </div>
       </div>
+      
+      <PATLoginModal 
+        open={showPATModal} 
+        onOpenChange={setShowPATModal} 
+      />
     </div>
   );
 };

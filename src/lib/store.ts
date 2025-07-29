@@ -1,20 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-
-export interface User {
-  id: number;
-  login: string;
-  name: string;
-  avatar_url: string;
-  type: 'User' | 'Organization';
-  email?: string;
-  company?: string;
-  location?: string;
-  bio?: string;
-  public_repos: number;
-  followers: number;
-  following: number;
-}
+import { User } from '@/types';
 
 export interface AuthState {
   user: User | null;
@@ -22,6 +8,7 @@ export interface AuthState {
   isAuthenticated: boolean;
   login: (user: User, token: string) => void;
   logout: () => void;
+  setToken: (token: string) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -30,8 +17,18 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       token: null,
       isAuthenticated: false,
-      login: (user, token) => set({ user, token, isAuthenticated: true }),
-      logout: () => set({ user: null, token: null, isAuthenticated: false }),
+      login: (user, token) => {
+        localStorage.setItem('chronix-auth-token', token);
+        set({ user, token, isAuthenticated: true });
+      },
+      logout: () => {
+        localStorage.removeItem('chronix-auth-token');
+        set({ user: null, token: null, isAuthenticated: false });
+      },
+      setToken: (token) => {
+        localStorage.setItem('chronix-auth-token', token);
+        set({ token });
+      },
     }),
     {
       name: 'chronix-auth',

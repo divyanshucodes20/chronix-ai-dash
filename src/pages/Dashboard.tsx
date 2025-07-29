@@ -14,7 +14,7 @@ export const Dashboard = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="container mx-auto p-6">
-        {user.type === "User" ? (
+        {user.auth_mode === "pat" || user.type === "User" ? (
           <DeveloperDashboard user={user} />
         ) : (
           <OrganizationDashboard user={user} />

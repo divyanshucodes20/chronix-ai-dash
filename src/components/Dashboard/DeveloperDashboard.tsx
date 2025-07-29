@@ -4,7 +4,7 @@ import { ActivityChart } from "@/components/Charts/ActivityChart";
 import { DailySummarySection } from "./DailySummarySection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { User } from "@/lib/store";
+import { User } from "@/types";
 import { Link } from "react-router-dom";
 import { 
   GitCommit, 

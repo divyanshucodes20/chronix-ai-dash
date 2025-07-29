@@ -4,7 +4,7 @@ import { TeamActivityHeatmap } from "@/components/Charts/TeamActivityHeatmap";
 import { DailySummarySection } from "./DailySummarySection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { User } from "@/lib/store";
+import { User } from "@/types";
 import { 
   Users, 
   GitCommit, 
