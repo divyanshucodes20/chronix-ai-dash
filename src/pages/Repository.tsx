@@ -216,7 +216,7 @@ export const Repository = () => {
             </CardContent>
           </Card>
 
-          {/* Pull Requests */}
+          {/* Pull Requests
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
@@ -250,7 +250,7 @@ export const Repository = () => {
                 </div>
               </div>
             </CardContent>
-          </Card>
+          </Card> */}
         </div>
       </main>
     </div>

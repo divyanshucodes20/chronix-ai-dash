@@ -153,10 +153,10 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           className="border-destructive/20"
         />
         <StatsCard
-          title="Pull Requests"
-          value={`${totalStats.prsOpened}/${totalStats.prsMerged}`}
-          description="opened / merged"
-          icon={GitPullRequest}
+          title="Files Modified"
+          value={`${totalStats.filesModified}`}
+          description="total files modified"
+          icon={FileText}
           trend={{ value: -5, label: "vs yesterday" }}
         />
       </div>

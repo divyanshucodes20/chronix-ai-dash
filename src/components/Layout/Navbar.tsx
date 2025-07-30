@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Github, BarChart3, Users, Settings, LogOut } from "lucide-react";
+import { Github, BarChart3, Users,  LogOut } from "lucide-react";
 import { useAuthStore } from "@/lib/store";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { authAPI } from "@/services/api";
 
 export const Navbar = () => {
