@@ -1,13 +1,12 @@
 export interface User {
   id: string;
-  login: string;
   name: string;
   avatar_url: string;
+  username: string;
   email: string;
   followers: number;
   auth_mode: 'oauth' | 'pat' | 'github_app';
-  type?: 'User' | 'Organization'; // For backward compatibility
-  public_repos?: number; // For backward compatibility
+  no_of_repos: number; 
 }
 
 export interface UserReducerInitialState {

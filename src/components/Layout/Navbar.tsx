@@ -3,15 +3,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Github, BarChart3, Users, Settings, LogOut } from "lucide-react";
 import { useAuthStore } from "@/lib/store";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { authAPI } from "@/services/api";
 
 export const Navbar = () => {
   const { user, logout } = useAuthStore();
-  const navigate = useNavigate();
   const location = useLocation();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await authAPI.logout();
     logout();
-    navigate('/login');
   };
 
   return (
@@ -48,7 +48,7 @@ export const Navbar = () => {
             <>
               <Avatar className="h-8 w-8">
                 <AvatarImage src={user.avatar_url} />
-                <AvatarFallback>{user.name?.[0] || user.login[0]}</AvatarFallback>
+                <AvatarFallback>{user.name?.[0] || user.username}</AvatarFallback>
               </Avatar>
               <Button variant="ghost" size="sm" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" />

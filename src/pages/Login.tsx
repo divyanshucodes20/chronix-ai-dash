@@ -1,20 +1,29 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, BarChart3, Users, GitBranch, Plus } from "lucide-react";
-import { useAuthStore } from "@/lib/store";
-import { useNavigate } from "react-router-dom";
+import { Github, BarChart3, Users, GitBranch, Plus, Loader2 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { PATLoginModal } from "@/components/Auth/PATLoginModal";
 import { authAPI } from "@/services/api";
+import { useToast } from "@/components/ui/use-toast";
 
 export const Login = () => {
-  const navigate = useNavigate();
   const [showPATModal, setShowPATModal] = useState(false);
-
-  const handleGitHubLogin = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+const handleGitHubLogin = () => {
+  try {
+    setIsLoading(true);
     authAPI.handleGitHubLogin();
-  };
+  } catch (error) {
+    toast({
+      title: "Login Failed",
+      description: "Unable to login with GitHub. Please try again.",
+      variant: "destructive",
+    });
+    setIsLoading(false);
+  }
+};
 
   const handleEnhancedAccess = () => {
     setShowPATModal(true);
@@ -61,12 +70,22 @@ export const Login = () => {
             <CardContent className="space-y-4">
               <Button 
                 onClick={handleGitHubLogin}
+                disabled={isLoading}
                 variant="gradient"
                 className="w-full h-12 text-base font-medium"
                 size="lg"
               >
-                <Github className="h-5 w-5 mr-2" />
-                Login with GitHub
+                {isLoading ? (
+    <>
+      <Loader2 className="h-5 w-5 animate-spin mr-2" />
+      Authenticating...
+    </>
+  ) : (
+    <>
+      <Github className="h-5 w-5 mr-2" />
+      Login with GitHub
+    </>
+  )}
               </Button>
               
               <Button 

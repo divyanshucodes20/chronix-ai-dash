@@ -126,11 +126,11 @@ export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
       <div className="flex items-center space-x-4">
         <img 
           src={user.avatar_url} 
-          alt={user.name || user.login}
+          alt={user.name || user.username}
           className="h-16 w-16 rounded-full ring-2 ring-primary/20"
         />
         <div>
-          <h1 className="text-3xl font-bold">{user.name || user.login}</h1>
+          <h1 className="text-3xl font-bold">{user.name || user.username}</h1>
           <p className="text-muted-foreground">Organization Dashboard</p>
           <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
             <span className="flex items-center">

@@ -104,22 +104,22 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
     repo.todayStats.commits > max.todayStats.commits ? repo : max
   );
 
-  return (
+  return (  
     <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center space-x-4">
         <img 
           src={user.avatar_url} 
-          alt={user.name || user.login}
+          alt={user.name || user.username}
           className="h-16 w-16 rounded-full ring-2 ring-primary/20"
         />
         <div>
-          <h1 className="text-3xl font-bold">{user.name || user.login}</h1>
-          <p className="text-muted-foreground">@{user.login}</p>
+          <h1 className="text-3xl font-bold">{user.name || user.username}</h1>
+          <p className="text-muted-foreground">@{user.username}</p>
           <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
             <span className="flex items-center">
               <GitBranch className="h-4 w-4 mr-1" />
-              {user.public_repos} repositories
+              {user.no_of_repos} repositories
             </span>
             <span className="flex items-center">
               <Eye className="h-4 w-4 mr-1" />

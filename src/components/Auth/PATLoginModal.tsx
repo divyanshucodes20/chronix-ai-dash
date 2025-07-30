@@ -35,10 +35,10 @@ export const PATLoginModal = ({ open, onOpenChange }: PATLoginModalProps) => {
 
     setIsLoading(true);
     try {
-      const response = await authAPI.loginWithPAT(pat);
+      await authAPI.loginWithPAT(pat);
       const userProfile = await authAPI.getCurrentUser();
       
-      login(userProfile, response.token);
+      login(userProfile);
       toast({
         title: "Success",
         description: "Authenticated successfully with PAT",
@@ -48,7 +48,7 @@ export const PATLoginModal = ({ open, onOpenChange }: PATLoginModalProps) => {
     } catch (error) {
       toast({
         title: "Authentication Failed",
-        description: "Invalid Personal Access Token. Please check and try again.",
+        description: error,
         variant: "destructive",
       });
     } finally {

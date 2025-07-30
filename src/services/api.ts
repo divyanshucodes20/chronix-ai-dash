@@ -5,7 +5,8 @@ import { API_BASE_URL } from "../../const";
 export const authAPI = {
 
   handleGitHubLogin: () => {
-    window.location.href = `${API_BASE_URL || "http://127.0.0.1:5000"}/login`;
+    window.location.href = `${API_BASE_URL || 'http://localhost:5000'
+}/login`;
   },
 
    loginWithPAT: async (pat: string): Promise<AuthResponse> => {
