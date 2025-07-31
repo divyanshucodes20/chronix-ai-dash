@@ -13,7 +13,9 @@ export const Landing = () => {
       <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <BarChart3 className="h-8 w-8 text-primary" />
+            <div className="h-8 w-12 rounded-lg flex items-center justify-center">
+              <img src="/logo-chronix.png" alt="ChronixAI Logo" />
+            </div>
             <span className="text-2xl font-bold">ChronixAI</span>
           </div>
           <nav className="hidden md:flex items-center space-x-6">
@@ -44,7 +46,7 @@ export const Landing = () => {
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
             ChronixAI provides intelligent insights into your development workflow with AI-powered analytics, 
-            real-time team collaboration metrics, and actionable recommendations to boost your coding productivity.
+            team collaboration metrics, and actionable recommendations to boost your coding productivity.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/login">
@@ -53,10 +55,12 @@ export const Landing = () => {
                 Start with GitHub
               </Button>
             </Link>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
-              <BarChart3 className="w-5 h-5 mr-2" />
-              View Demo
-            </Button>
+            <Link to="/demo">
+              <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                <BarChart3 className="w-5 h-5 mr-2" />
+                View Demo
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -74,9 +78,9 @@ export const Landing = () => {
             <Card>
               <CardHeader>
                 <BarChart3 className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Real-time Analytics</CardTitle>
+                <CardTitle>Version Control Analytics</CardTitle>
                 <CardDescription>
-                  Live insights into commits, PRs, and code changes across all your repositories
+                  Insights into commits and code changes across all your repositories
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -108,13 +112,21 @@ export const Landing = () => {
               </CardHeader>
             </Card>
             <Card>
+              {/* Add feature of repo-wise insights and analytics */}
               <CardHeader>
+                <GitBranch className="w-10 h-10 text-primary mb-2" />
+                <CardTitle>Repository Insights</CardTitle>
+                <CardDescription>
+                  Analyze repository health, activity trends, and contribution patterns
+                </CardDescription>
+              </CardHeader>
+              {/* <CardHeader>
                 <GitBranch className="w-10 h-10 text-primary mb-2" />
                 <CardTitle>PR Analytics</CardTitle>
                 <CardDescription>
                   Monitor pull request lifecycle, review times, and merge patterns
                 </CardDescription>
-              </CardHeader>
+              </CardHeader> */}
             </Card>
             <Card>
               <CardHeader>
@@ -162,7 +174,7 @@ export const Landing = () => {
                   </li>
                 </ul>
               </div>
-              <div className="relative">
+              {/* <div className="relative">
                 <div className="bg-gradient-to-r from-primary/20 to-accent/20 rounded-lg p-8">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
@@ -178,10 +190,10 @@ export const Landing = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">Teams Using ChronixAI</span>
                       <span className="font-semibold">1,000+</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                    </div> */}
+                  {/* </div>
+                </div> */}
+              {/* </div> */}
             </div>
           </div>
         </div>
@@ -304,11 +316,13 @@ export const Landing = () => {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <BarChart3 className="h-6 w-6 text-primary" />
+                <div className="h-8 w-12 rounded-lg flex items-center justify-center">
+                  <img src="/logo-chronix.png" alt="ChronixAI Logo" />
+                </div>
                 <span className="text-lg font-bold">ChronixAI</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                AI-powered GitHub analytics for smarter development teams.
+                AI-powered GitHub analytics to boost your development productivity.
               </p>
             </div>
             <div>

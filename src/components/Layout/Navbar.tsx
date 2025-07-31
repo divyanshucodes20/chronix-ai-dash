@@ -19,8 +19,8 @@ export const Navbar = () => {
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <BarChart3 className="h-5 w-5 text-primary-foreground" />
+            <div className="h-8 w-12 rounded-lg flex items-center justify-center">
+              <img src="/logo-chronix.png" alt="ChronixAI Logo" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               ChronixAI
@@ -36,7 +36,7 @@ export const Navbar = () => {
             </Button>
           </Link>
           <Link to="/team">
-            <Button variant="ghost" size="sm" className={location.pathname === '/team' ? 'bg-primary/10 text-primary' : ''}>
+            <Button variant="ghost" size="sm" disabled>
               <Users className="h-4 w-4 mr-2" />
               Team
             </Button>

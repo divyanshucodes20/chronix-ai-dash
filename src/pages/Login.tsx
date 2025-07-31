@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, BarChart3, Users, GitBranch, Plus, Loader2 } from "lucide-react";
+import { Github, BarChart3, Users, GitBranch, Plus, Loader2, ArrowLeft } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { PATLoginModal } from "@/components/Auth/PATLoginModal";
 import { authAPI } from "@/services/api";
 import { useToast } from "@/components/ui/use-toast";
+import { Link } from "react-router-dom";
 
 export const Login = () => {
   const [showPATModal, setShowPATModal] = useState(false);
@@ -30,6 +31,7 @@ const handleGitHubLogin = () => {
   };
 
   return (
+
     <div 
       className="min-h-screen flex items-center justify-center p-4 relative"
       style={{
@@ -39,11 +41,21 @@ const handleGitHubLogin = () => {
         backgroundAttachment: 'fixed'
       }}
     >
+      {/* Back to Home Button */}
+      <div className="absolute top-4 left-4 z-10">
+        <Link to="/">
+          <Button variant="outline" size="sm" className="bg-background/80 backdrop-blur-sm hover:bg-background/90 hover:bg-green-800">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Home
+          </Button>
+        </Link>
+      </div>
+
       <div className="w-full max-w-lg space-y-8">
         {/* Logo and Header */}
         <div className="text-center space-y-4">
-          <div className="mx-auto h-16 w-16 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
-            <BarChart3 className="h-8 w-8 text-primary-foreground" />
+          <div className="mx-auto h-16 w-16 rounded-2xl flex items-center justify-center shadow-lg">
+            <img src="/logo-chronix.png" alt="ChronixAI Logo" />
           </div>
           <div className="space-y-2">
             <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
@@ -157,8 +169,8 @@ const handleGitHubLogin = () => {
             <div className="h-8 w-8 mx-auto rounded-lg bg-primary/10 flex items-center justify-center">
               <BarChart3 className="h-4 w-4 text-primary" />
             </div>
-            <div className="text-sm font-medium">Real-time Analytics</div>
-            <div className="text-xs text-muted-foreground">Live commit tracking</div>
+            <div className="text-sm font-medium">Version Control Analytics</div>
+            <div className="text-xs text-muted-foreground">AI-powered insights</div>
           </div>
           <div className="text-center space-y-2">
             <div className="h-8 w-8 mx-auto rounded-lg bg-accent/10 flex items-center justify-center">

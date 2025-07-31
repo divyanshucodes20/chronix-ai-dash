@@ -8,11 +8,13 @@ import { Login } from "./pages/Login";
 import { Dashboard } from "./pages/Dashboard";
 import { Repository } from "./pages/Repository";
 import { Team } from "./pages/Team";
+// import { Demo } from "./pages/Demo";
 import NotFound from "./pages/NotFound";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useEffect } from "react";
 import { useAuthStore } from "@/lib/store";
 import { authAPI } from "@/services/api";
+//TODO: MAKE DEMO PAGE, ADD ALL FOOTER PAGES LINK 
 
 const queryClient = new QueryClient();
 
@@ -41,6 +43,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
+          {/* <Route path="/demo" element={<Demo />} /> */}
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/repo/:name" element={<ProtectedRoute><Repository /></ProtectedRoute>} />
           <Route path="/team" element={<ProtectedRoute><Team /></ProtectedRoute>} />
