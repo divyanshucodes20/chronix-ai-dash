@@ -35,12 +35,12 @@ export const Navbar = () => {
               Dashboard
             </Button>
           </Link>
-          <Link to="/team">
+          {/* <Link to="/team"> */}
             <Button variant="ghost" size="sm" disabled>
               <Users className="h-4 w-4 mr-2" />
-              Team
+              Team(Coming Soon)
             </Button>
-          </Link>
+          {/* </Link> */}
         </nav>
 
         <div className="flex items-center space-x-4">

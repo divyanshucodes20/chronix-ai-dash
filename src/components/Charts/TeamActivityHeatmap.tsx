@@ -31,37 +31,38 @@ const HeatmapCell = ({ x, y, width, height, value }: any) => {
 
 export const TeamActivityHeatmap = ({ data }: TeamActivityHeatmapProps) => {
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const hours = Array.from({ length: 24 }, (_, i) => i);
+  const hours = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]; // 12 hours with 2-hour intervals
 
   return (
     <div className="w-full">
       <div className="text-sm text-muted-foreground mb-4">Team Activity by Hour</div>
-      <div className="grid grid-cols-24 gap-1 text-xs">
+      <div className="w-full">
         {/* Header row with hours */}
-        <div className="col-span-1"></div>
-        {hours.map(hour => (
-          <div key={hour} className="text-center text-muted-foreground">
-            {hour === 0 ? '12' : hour > 12 ? hour - 12 : hour}
-            {hour < 12 ? 'a' : 'p'}
-          </div>
-        ))}
+        <div className="flex items-center mb-2">
+          <div className="w-12 text-xs text-muted-foreground"></div>
+          {hours.map(hour => (
+            <div key={hour} className="flex-1 text-center text-xs text-muted-foreground">
+              {hour === 0 ? '12a' : hour === 12 ? '12p' : hour > 12 ? `${hour - 12}p` : `${hour}a`}
+            </div>
+          ))}
+        </div>
         
         {/* Heatmap grid */}
         {days.map(day => (
-          <>
-            <div key={`label-${day}`} className="text-muted-foreground text-right pr-2 py-1">
+          <div key={day} className="flex items-center mb-1">
+            <div className="w-12 text-xs text-muted-foreground text-right pr-2">
               {day}
             </div>
             {hours.map(hour => {
               const cellData = data.find(d => d.day === day && d.hour === hour);
               const value = cellData?.value || 0;
-              const intensity = Math.min(value / 10, 1);
+              const intensity = Math.min(value / 25, 1); // Adjusted for better visual range
               const opacity = 0.1 + intensity * 0.8;
               
               return (
                 <div
                   key={`${day}-${hour}`}
-                  className="aspect-square rounded border border-border cursor-pointer hover:border-primary transition-colors"
+                  className="flex-1 rounded border border-border cursor-pointer hover:border-primary transition-colors h-8 mx-0.5"
                   style={{
                     backgroundColor: `hsl(var(--primary) / ${opacity})`,
                   }}
@@ -69,7 +70,7 @@ export const TeamActivityHeatmap = ({ data }: TeamActivityHeatmapProps) => {
                 />
               );
             })}
-          </>
+          </div>
         ))}
       </div>
       

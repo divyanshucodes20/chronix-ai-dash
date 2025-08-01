@@ -15,7 +15,9 @@ import {
   Plus,
   Minus,
   FileText,
-  ArrowLeft
+  ArrowLeft,
+  Brain,
+  CheckCircle
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -169,6 +171,57 @@ export const Repository = () => {
               icon={Users}
             />
           </div>
+          {/* Repository Summary */}
+          <Card className="border-primary/10">
+            <CardHeader>
+              <CardTitle className="flex items-center text-lg">
+                <Brain className="h-5 w-5 mr-2 text-primary" />
+                {repo.name} - Today's Summary
+              </CardTitle>
+              <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                <span className="flex items-center">
+                  <GitCommit className="h-3 w-3 mr-1" />
+                  {repo.todayStats.commits} commits
+                </span>
+                <span className="flex items-center">
+                  <FileText className="h-3 w-3 mr-1" />
+                  {repo.todayStats.filesModified} files
+                </span>
+                <span>+{repo.todayStats.additions}/-{repo.todayStats.deletions} lines</span>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <p className="text-muted-foreground">
+                  Excellent progress on the dashboard today! The team has been actively working on TypeScript migration and component improvements. 
+                  The consistent commit activity shows good development momentum, with focus on both new features and code quality enhancements. 
+                  Your collaborative approach with multiple contributors is creating a robust codebase.
+                </p>
+                
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm">Today's Highlights:</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                    <div className="flex items-center text-muted-foreground">
+                      <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                      Dashboard component enhancements
+                    </div>
+                    <div className="flex items-center text-muted-foreground">
+                      <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                      TypeScript error resolution
+                    </div>
+                    <div className="flex items-center text-muted-foreground">
+                      <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                      Performance optimizations
+                    </div>
+                    <div className="flex items-center text-muted-foreground">
+                      <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                      Active team collaboration
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Activity Chart */}
           <Card>
@@ -179,7 +232,6 @@ export const Repository = () => {
               <ActivityChart data={mockActivityData} />
             </CardContent>
           </Card>
-
           {/* Recent Commits */}
           <Card>
             <CardHeader>

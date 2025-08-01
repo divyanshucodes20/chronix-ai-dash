@@ -22,7 +22,9 @@ import {
   Eye,
   Star,
   GitBranch,
-  ArrowLeft
+  ArrowLeft,
+  Brain,
+  CheckCircle
 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -30,9 +32,9 @@ import { cn } from "@/lib/utils";
 // Demo user data
 const demoUser = {
   id: "demo-user",
-  username: "sarah-dev",
-  name: "Sarah Chen",
-  email: "sarah.chen@company.com",
+  username: "divyanshucodes20",
+  name: "Divyanshu Patel",
+  email: "divyanshu.patel@chronixai.com",
   avatar_url: "https://res.cloudinary.com/dmwfyn2op/image/upload/v1753983323/3_jd2iyp.png",
   followers: 156,
   no_of_repos: 12,
@@ -219,6 +221,102 @@ export const Demo = () => {
                 icon={FileText}
               />
             </div>
+             {/* Repository Summary */}
+            <Card className="border-primary/10">
+              <CardHeader>
+                <CardTitle className="flex items-center text-lg">
+                  <Brain className="h-5 w-5 mr-2 text-primary" />
+                  {repo.name} - Today's Summary
+                </CardTitle>
+                <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                  <span className="flex items-center">
+                    <GitCommit className="h-3 w-3 mr-1" />
+                    {repo.todayStats.commits} commits
+                  </span>
+                  <span className="flex items-center">
+                    <FileText className="h-3 w-3 mr-1" />
+                    {repo.todayStats.filesModified} files
+                  </span>
+                  <span>+{repo.todayStats.additions}/-{repo.todayStats.deletions} lines</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <p className="text-muted-foreground">
+                    {repo.name === "payment-gateway-service" 
+                      ? "Outstanding work on payment infrastructure today! Your implementation of Stripe webhook handlers and comprehensive error handling has significantly enhanced the payment system's reliability. The TypeScript refactoring efforts are creating a more maintainable and secure codebase."
+                      : repo.name === "customer-analytics-platform"
+                      ? "Exceptional progress on the analytics platform! The ML model optimizations and real-time data pipeline improvements are delivering impressive performance gains. Your focus on data validation and quality assurance is establishing a solid foundation for insights."
+                      : "Impressive mobile development achievements! The biometric authentication system implementation and security protocol enhancements demonstrate expertise in both user experience and security. Your systematic approach to accessibility improvements is commendable."
+                    }
+                  </p>
+                  
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm">Today's Highlights:</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                      {repo.name === "payment-gateway-service" ? (
+                        <>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Stripe webhook integration completed
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Comprehensive error handling implemented
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            TypeScript migration progress
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Security enhancements deployed
+                          </div>
+                        </>
+                      ) : repo.name === "customer-analytics-platform" ? (
+                        <>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            ML model performance optimization
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Real-time data pipeline improvements
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Data validation framework enhanced
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Analytics dashboard optimizations
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Biometric authentication system
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Security protocol enhancements
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Accessibility improvements
+                          </div>
+                          <div className="flex items-center text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 text-success" />
+                            Performance optimizations
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Activity Chart */}
             <Card>
@@ -381,6 +479,8 @@ export const Demo = () => {
               {/* Repository List */}
               <div className="space-y-6">
                 <h2 className="text-2xl font-bold">Your Repositories</h2>
+                
+
                 <div className="grid gap-6">
                   {demoRepos.map((repo) => (
                     <Card key={repo.id} className={`transition-all hover:shadow-lg ${repo.isActive ? 'ring-2 ring-primary/20' : ''}`}>
@@ -485,33 +585,62 @@ export const Demo = () => {
               <DailySummarySection type="team" />
 
               {/* Team Activity Heatmap */}
-              <TeamActivityHeatmap data={[
-                // Sample heatmap data
-                { hour: 9, day: 'Mon', value: 15 },
-                { hour: 10, day: 'Mon', value: 22 },
-                { hour: 11, day: 'Mon', value: 18 },
-                { hour: 14, day: 'Mon', value: 12 },
-                { hour: 15, day: 'Mon', value: 25 },
-                { hour: 9, day: 'Tue', value: 8 },
-                { hour: 10, day: 'Tue', value: 19 },
-                { hour: 14, day: 'Tue', value: 16 },
-                { hour: 15, day: 'Tue', value: 21 },
-                { hour: 16, day: 'Tue', value: 14 },
-                { hour: 9, day: 'Wed', value: 11 },
-                { hour: 11, day: 'Wed', value: 24 },
-                { hour: 14, day: 'Wed', value: 20 },
-                { hour: 15, day: 'Wed', value: 17 },
-                { hour: 9, day: 'Thu', value: 13 },
-                { hour: 10, day: 'Thu', value: 26 },
-                { hour: 14, day: 'Thu', value: 15 },
-                { hour: 15, day: 'Thu', value: 22 },
-                { hour: 16, day: 'Thu', value: 18 },
-                { hour: 9, day: 'Fri', value: 9 },
-                { hour: 10, day: 'Fri', value: 16 },
-                { hour: 11, day: 'Fri', value: 12 },
-                { hour: 14, day: 'Fri', value: 8 },
-                { hour: 15, day: 'Fri', value: 14 }
-              ]} />
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <TrendingUp className="h-5 w-5 mr-2" />
+                    Team Activity Heatmap
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <TeamActivityHeatmap data={[
+                    // Monday
+                    { hour: 9, day: 'Mon', value: 15 },
+                    { hour: 10, day: 'Mon', value: 22 },
+                    { hour: 11, day: 'Mon', value: 18 },
+                    { hour: 14, day: 'Mon', value: 12 },
+                    { hour: 15, day: 'Mon', value: 25 },
+                    { hour: 16, day: 'Mon', value: 20 },
+                    { hour: 17, day: 'Mon', value: 8 },
+                    // Tuesday
+                    { hour: 9, day: 'Tue', value: 8 },
+                    { hour: 10, day: 'Tue', value: 19 },
+                    { hour: 11, day: 'Tue', value: 24 },
+                    { hour: 13, day: 'Tue', value: 16 },
+                    { hour: 14, day: 'Tue', value: 16 },
+                    { hour: 15, day: 'Tue', value: 21 },
+                    { hour: 16, day: 'Tue', value: 14 },
+                    { hour: 17, day: 'Tue', value: 6 },
+                    // Wednesday
+                    { hour: 9, day: 'Wed', value: 11 },
+                    { hour: 10, day: 'Wed', value: 17 },
+                    { hour: 11, day: 'Wed', value: 23 },
+                    { hour: 12, day: 'Wed', value: 14 },
+                    { hour: 14, day: 'Wed', value: 19 },
+                    { hour: 15, day: 'Wed', value: 26 },
+                    { hour: 16, day: 'Wed', value: 15 },
+                    { hour: 17, day: 'Wed', value: 9 },
+                    // Thursday
+                    { hour: 9, day: 'Thu', value: 13 },
+                    { hour: 10, day: 'Thu', value: 26 },
+                    { hour: 11, day: 'Thu', value: 21 },
+                    { hour: 12, day: 'Thu', value: 18 },
+                    { hour: 14, day: 'Thu', value: 15 },
+                    { hour: 15, day: 'Thu', value: 22 },
+                    { hour: 16, day: 'Thu', value: 18 },
+                    { hour: 17, day: 'Thu', value: 11 },
+                    // Friday
+                    { hour: 9, day: 'Fri', value: 9 },
+                    { hour: 10, day: 'Fri', value: 16 },
+                    { hour: 11, day: 'Fri', value: 12 },
+                    { hour: 12, day: 'Fri', value: 10 },
+                    { hour: 14, day: 'Fri', value: 8 },
+                    { hour: 15, day: 'Fri', value: 14 },
+                    { hour: 16, day: 'Fri', value: 10 },
+                    { hour: 17, day: 'Fri', value: 5 }
+                  ]} />
+                </CardContent>
+              </Card>
 
               {/* Team Members Activity */}
               <Card>

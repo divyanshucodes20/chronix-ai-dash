@@ -15,7 +15,6 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useEffect } from "react";
 import { useAuthStore } from "@/lib/store";
 import { authAPI } from "@/services/api";
-//TODO: MAKE DEMO PAGE, ADD ALL FOOTER PAGES LINK , ADD CALENDAR TO SELECT DATE AND SEND REQ TO BACKEND TO GET THAT DAY DATA
 
 const queryClient = new QueryClient();
 

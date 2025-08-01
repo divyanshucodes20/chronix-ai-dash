@@ -23,7 +23,9 @@ import {
   Plus,
   Minus,
   TrendingUp,
-  Calendar as CalendarIcon
+  Calendar as CalendarIcon,
+  Brain,
+  CheckCircle
 } from "lucide-react";
 
 interface DeveloperDashboardProps {
