@@ -709,7 +709,7 @@ export const Demo = () => {
                         </div>
                         <div className="flex items-center space-x-4">
                           <Link to={`/demo/${repo.id}`}>
-                            <Button variant="ghost" size="sm">
+                            <Button variant="gradient" size="sm">
                               View Details
                             </Button>
                           </Link>
