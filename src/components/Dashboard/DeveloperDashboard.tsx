@@ -252,7 +252,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                     </div>
                   </div>
                   <Link to={`/repo/${repo.name}`}>
-                    <Button variant="ghost" size="sm">
+                    <Button variant="gradient" size="sm">
                       <Eye className="h-4 w-4 mr-2" />
                       View
                     </Button>

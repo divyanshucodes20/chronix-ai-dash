@@ -506,7 +506,7 @@ export const Demo = () => {
                             </div>
                           </div>
                           <Link to={`/demo/${repo.id}`}>
-                            <Button variant="ghost" size="sm">
+                            <Button variant="gradient" size="sm">
                               <Eye className="h-4 w-4 mr-2" />
                               View Details
                             </Button>
