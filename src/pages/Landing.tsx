@@ -78,25 +78,25 @@ export const Landing = () => {
             <Card>
               <CardHeader>
                 <BarChart3 className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Version Control Analytics</CardTitle>
+                <CardTitle>Real-time Analytics</CardTitle>
                 <CardDescription>
-                  Insights into commits and code changes across all your repositories
+                  Track commits, pull requests, and code changes across all repositories with live insights
                 </CardDescription>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader>
                 <Users className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Team Collaboration</CardTitle>
+                <CardTitle>Team Dashboard</CardTitle>
                 <CardDescription>
-                  Track team productivity, identify bottlenecks, and optimize collaboration workflows
+                  Monitor team productivity, collaboration patterns, and identify workflow bottlenecks
                 </CardDescription>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader>
                 <Zap className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>AI-Powered Insights</CardTitle>
+                <CardTitle>AI-Powered Summaries</CardTitle>
                 <CardDescription>
                   Get intelligent recommendations and automated summaries of your development activity
                 </CardDescription>

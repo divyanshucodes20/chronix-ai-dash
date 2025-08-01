@@ -8,7 +8,8 @@ import { Login } from "./pages/Login";
 import { Dashboard } from "./pages/Dashboard";
 import { Repository } from "./pages/Repository";
 import { Team } from "./pages/Team";
-// import { Demo } from "./pages/Demo";
+import { Demo } from "./pages/Demo";
+// import { OAuthCallback } from "./pages/OAuthCallback";
 import NotFound from "./pages/NotFound";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useEffect } from "react";
@@ -43,7 +44,9 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
-          {/* <Route path="/demo" element={<Demo />} /> */}
+          {/* <Route path="/auth/callback" element={<OAuthCallback />} /> */}
+          <Route path="/demo" element={<Demo />} />
+          <Route path="/demo/:repoId" element={<Demo />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/repo/:name" element={<ProtectedRoute><Repository /></ProtectedRoute>} />
           <Route path="/team" element={<ProtectedRoute><Team /></ProtectedRoute>} />

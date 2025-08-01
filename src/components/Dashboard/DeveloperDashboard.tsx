@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatsCard } from "./StatsCard";
 import { ActivityChart } from "@/components/Charts/ActivityChart";
 import { DailySummarySection } from "./DailySummarySection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 import { User } from "@/types";
 import { Link } from "react-router-dom";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import { 
   GitCommit, 
   GitPullRequest, 
@@ -17,7 +22,8 @@ import {
   GitBranch,
   Plus,
   Minus,
-  TrendingUp
+  TrendingUp,
+  Calendar as CalendarIcon
 } from "lucide-react";
 
 interface DeveloperDashboardProps {
@@ -91,6 +97,8 @@ const mockActivityData = [
 ];
 
 export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  
   const totalStats = mockRepos.reduce((acc, repo) => ({
     commits: acc.commits + repo.todayStats.commits,
     additions: acc.additions + repo.todayStats.additions,
@@ -127,6 +135,37 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Date Selector */}
+      <div className="flex items-center space-x-4">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "w-[240px] justify-start text-left font-normal",
+                !selectedDate && "text-muted-foreground"
+              )}
+            >
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              onSelect={(date) => date && setSelectedDate(date)}
+              disabled={(date) => date > new Date()}
+              initialFocus
+              className="p-3 pointer-events-auto"
+            />
+          </PopoverContent>
+        </Popover>
+        <Badge variant="outline">
+          Data for {format(selectedDate, "MMM dd, yyyy")}
+        </Badge>
       </div>
 
       {/* Today's Stats */}

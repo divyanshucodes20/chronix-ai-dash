@@ -1,10 +1,15 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatsCard } from "./StatsCard";
 import { TeamActivityHeatmap } from "@/components/Charts/TeamActivityHeatmap";
 import { DailySummarySection } from "./DailySummarySection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 import { User } from "@/types";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import { 
   Users, 
   GitCommit, 
@@ -14,7 +19,8 @@ import {
   TrendingUp,
   Star,
   Eye,
-  Crown
+  Crown,
+  Calendar as CalendarIcon
 } from "lucide-react";
 
 interface OrganizationDashboardProps {
@@ -108,6 +114,7 @@ const mockHeatmapData = [
 ];
 
 export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const totalTeamStats = mockTeamStats.reduce((acc, member) => ({
     commits: acc.commits + member.commits,
     additions: acc.additions + member.additions,
@@ -143,6 +150,37 @@ export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Date Selector */}
+      <div className="flex items-center space-x-4">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "w-[240px] justify-start text-left font-normal",
+                !selectedDate && "text-muted-foreground"
+              )}
+            >
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              onSelect={(date) => date && setSelectedDate(date)}
+              disabled={(date) => date > new Date()}
+              initialFocus
+              className="p-3 pointer-events-auto"
+            />
+          </PopoverContent>
+        </Popover>
+        <Badge variant="outline">
+          Team data for {format(selectedDate, "MMM dd, yyyy")}
+        </Badge>
       </div>
 
       {/* Team Stats Overview */}
