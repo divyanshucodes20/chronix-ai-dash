@@ -1,3 +1,4 @@
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Github, BarChart3, Users,  LogOut } from "lucide-react";
@@ -22,9 +23,11 @@ export const Navbar = () => {
             <div className="h-8 w-12 rounded-lg flex items-center justify-center">
               <img src="/logo-chronix.png" alt="ChronixAI Logo" />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              ChronixAI
-            </span>
+            <Link to={"/"}>
+              <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                ChronixAI
+              </span>
+            </Link>
           </div>
         </div>
 

@@ -144,18 +144,34 @@ export const Landing = () => {
       {/* About Section */}
       <section id="about" className="py-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-8 text-center">About ChronixAI</h2>
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-12 text-center">About ChronixAI</h2>
             <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div>
+              {/* Video on the left */}
+              <div className="relative order-2 md:order-1">
+                <div className="relative rounded-xl overflow-hidden shadow-2xl">
+                  <video
+                    title="ChronixAI Demo"
+                    muted
+                    loop
+                    autoPlay
+                    src="/chronix.mp4"
+                    className="w-full h-auto object-cover rounded-xl border-2 border-primary/20"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl" />
+                </div>
+              </div>
+              
+              {/* Content on the right */}
+              <div className="order-1 md:order-2">
                 <h3 className="text-2xl font-semibold mb-4">Our Mission</h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-muted-foreground mb-6 leading-relaxed">
                   We believe that understanding your development patterns is key to becoming a better programmer. 
                   ChronixAI was built to give developers and teams the insights they need to optimize their 
                   workflow, reduce time-to-market, and build better software.
                 </p>
                 <h3 className="text-2xl font-semibold mb-4">Why ChronixAI?</h3>
-                <ul className="space-y-2 text-muted-foreground">
+                <ul className="space-y-3 text-muted-foreground">
                   <li className="flex items-start">
                     <div className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
                     <span>Built by developers, for developers</span>
@@ -174,26 +190,6 @@ export const Landing = () => {
                   </li>
                 </ul>
               </div>
-              {/* <div className="relative">
-                <div className="bg-gradient-to-r from-primary/20 to-accent/20 rounded-lg p-8">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Active Users</span>
-                      <span className="font-semibold">10,000+</span>
-                    </div>
-                    <Separator />
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Repositories Analyzed</span>
-                      <span className="font-semibold">50,000+</span>
-                    </div>
-                    <Separator />
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Teams Using ChronixAI</span>
-                      <span className="font-semibold">1,000+</span>
-                    </div> */}
-                  {/* </div>
-                </div> */}
-              {/* </div> */}
             </div>
           </div>
         </div>
