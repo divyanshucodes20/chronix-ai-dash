@@ -44,16 +44,25 @@ const handleGitHubLogin = () => {
       {/* Back to Home Button */}
       <div className="absolute top-4 left-4 z-10">
         <Link to="/">
-          <Button variant="outline" size="sm" className="bg-background/80 backdrop-blur-sm hover:bg-background/90 hover:bg-green-800">
+          <Button variant="outline" size="sm" className="bg-background/80 backdrop-blur-sm hover:bg-background/90">
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Home
+            <span className="hidden sm:inline">Back to Home</span>
+            <span className="sm:hidden">Home</span>
           </Button>
         </Link>
       </div>
 
-      <div className="w-full max-w-lg space-y-8">
+      {/* Logo and Title - Mobile Friendly */}
+      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-10 flex items-center space-x-3 sm:hidden">
+        <div className="h-8 w-8 rounded-lg flex items-center justify-center bg-background/20 backdrop-blur-sm">
+          <img src="/logo-chronix.png" alt="ChronixAI Logo" className="h-6 w-6" />
+        </div>
+        <span className="text-lg font-bold text-white">ChronixAI</span>
+      </div>
+
+      <div className="w-full max-w-lg space-y-8 mt-16 sm:mt-8">
         {/* Logo and Header */}
-        <div className="text-center space-y-4">
+        <div className="text-center space-y-4 hidden sm:block">
           <div className="mx-auto h-16 w-16 rounded-2xl flex items-center justify-center shadow-lg">
             <img src="/logo-chronix.png" alt="ChronixAI Logo" />
           </div>

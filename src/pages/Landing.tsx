@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Github, Users, BarChart3, Clock, Shield, Mail, MessageSquare, Zap, GitBranch, TrendingUp } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Github, Users, BarChart3, Clock, Shield, Mail, MessageSquare, Zap, GitBranch, TrendingUp, Menu } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import heroImage from "@/assets/hero-bg.jpg";
@@ -46,30 +47,65 @@ export const Landing = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <div className="h-8 w-12 rounded-lg flex items-center justify-center">
-              <img src="/logo-chronix.png" alt="ChronixAI Logo" />
+      <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0">
+              <img src="/logo-chronix.png" alt="ChronixAI Logo" className="h-6 w-6" />
             </div>
-            <Link to={"/"}>
-                          <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                            ChronixAI
-                          </span>
-                        </Link>
+            <Link to={"/"} className="flex-shrink-0">
+              <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                ChronixAI
+              </span>
+            </Link>
           </div>
-          <nav className="hidden md:flex items-center space-x-6">
+          
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center space-x-6">
             <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</a>
             <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors">About</a>
             <a href="#privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
             <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</a>
             <Link to="/login">
-                          <Button variant="default" size="sm">
-                            <Github className="h-4 w-4 mr-2" />
-                            Login
-                          </Button>
-                        </Link>
+              <Button variant="default" size="sm">
+                <Github className="h-4 w-4 mr-2" />
+                Login
+              </Button>
+            </Link>
           </nav>
+
+          {/* Mobile Navigation */}
+          <div className="flex lg:hidden items-center space-x-2">
+            <Link to="/login">
+              <Button variant="default" size="sm" className="text-xs px-3">
+                <Github className="h-3 w-3 mr-1" />
+                Login
+              </Button>
+            </Link>
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <nav className="flex flex-col space-y-4 mt-8">
+                  <a href="#features" className="text-lg font-medium hover:text-primary transition-colors">Features</a>
+                  <a href="#about" className="text-lg font-medium hover:text-primary transition-colors">About</a>
+                  <a href="#privacy" className="text-lg font-medium hover:text-primary transition-colors">Privacy</a>
+                  <a href="#contact" className="text-lg font-medium hover:text-primary transition-colors">Contact</a>
+                  <Separator className="my-4" />
+                  <Link to="/login" className="w-full">
+                    <Button className="w-full justify-start">
+                      <Github className="h-4 w-4 mr-2" />
+                      Login with GitHub
+                    </Button>
+                  </Link>
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </header>
 
@@ -436,11 +472,11 @@ export const Landing = () => {
       {/* Footer */}
       <footer className="border-t border-border/40 py-12 bg-muted/20">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="sm:col-span-2 md:col-span-1">
               <div className="flex items-center space-x-2 mb-4">
-                <div className="h-8 w-12 rounded-lg flex items-center justify-center">
-                  <img src="/logo-chronix.png" alt="ChronixAI Logo" />
+                <div className="h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <img src="/logo-chronix.png" alt="ChronixAI Logo" className="h-6 w-6" />
                 </div>
                 <span className="text-lg font-bold">ChronixAI</span>
               </div>

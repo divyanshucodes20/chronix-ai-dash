@@ -348,22 +348,22 @@ export const Demo = () => {
       <main className="container mx-auto p-6">
         <div className="space-y-8">
           {/* Header with Demo Badge */}
-          <div className="flex items-center justify-between">
+          <div className="space-y-4">
             <div className="flex items-center space-x-4">
               <img 
                 src={demoUser.avatar_url} 
                 alt={demoUser.name}
                 className="h-16 w-16 rounded-full ring-2 ring-primary/20"
               />
-              <div>
-                <div className="flex items-center space-x-2">
-                  <h1 className="text-3xl font-bold">{demoUser.name}</h1>
+              <div className="flex-1">
+                <div className="flex items-center space-x-2 flex-wrap">
+                  <h1 className="text-2xl sm:text-3xl font-bold">{demoUser.name}</h1>
                   <Badge variant="secondary" className="bg-accent/10 text-accent">
                     DEMO MODE
                   </Badge>
                 </div>
                 <p className="text-muted-foreground">@{demoUser.username}</p>
-                <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
+                <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground flex-wrap">
                   <span className="flex items-center">
                     <GitBranch className="h-4 w-4 mr-1" />
                     {demoUser.no_of_repos} repositories
@@ -376,12 +376,13 @@ export const Demo = () => {
               </div>
             </div>
             
-            {/* View Mode Toggle */}
-            <div className="flex items-center space-x-2">
+            {/* View Mode Toggle - Mobile Responsive */}
+            <div className="flex items-center space-x-2 justify-center sm:justify-start">
               <Button 
                 variant={viewMode === "developer" ? "default" : "outline"}
                 onClick={() => setViewMode("developer")}
                 size="sm"
+                className="flex-1 sm:flex-none"
               >
                 Developer View
               </Button>
@@ -389,39 +390,26 @@ export const Demo = () => {
                 variant={viewMode === "team" ? "default" : "outline"}
                 onClick={() => setViewMode("team")}
                 size="sm"
+                className="flex-1 sm:flex-none"
               >
                 Team View
               </Button>
             </div>
           </div>
 
-          {/* Date Selector */}
-          <div className="flex items-center space-x-4">
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={cn(
-                    "w-[240px] justify-start text-left font-normal",
-                    !selectedDate && "text-muted-foreground"
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={selectedDate}
-                  onSelect={(date) => date && setSelectedDate(date)}
-                  disabled={(date) => date > new Date()}
-                  initialFocus
-                  className="p-3 pointer-events-auto"
-                />
-              </PopoverContent>
-            </Popover>
-            <Badge variant="outline">
+          {/* Date Selector - Disabled */}
+          <div className="flex items-center space-x-4 flex-wrap">
+            <div className="opacity-50 cursor-not-allowed">
+              <Button
+                variant="outline"
+                disabled
+                className="w-[240px] justify-start text-left font-normal"
+              >
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+              </Button>
+            </div>
+            <Badge variant="outline" className="whitespace-nowrap">
               Data for {format(selectedDate, "MMM dd, yyyy")}
             </Badge>
           </div>
