@@ -1,0 +1,60 @@
+name: Deploy to Staging (Any Branch)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: 'The source branch to copy to dev'
+        required: true
+        default: 'main'
+
+permissions:
+  contents: write
+
+jobs:
+  sync_and_deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v2
+        with:
+          ref: ${{ github.event.inputs.source_branch }}
+          fetch-depth: 0
+
+      - name: Set up Git config
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Delete remote dev branch if exists
+        run: |
+          git push origin --delete dev || echo "No remote dev branch to delete"
+
+      - name: Create dev branch from input branch and push
+        run: |
+          git checkout -b dev
+          git push origin dev --force
+
+      - name: Checkout new dev branch
+        uses: actions/checkout@v2
+        with:
+          ref: dev
+
+      - name: Show branch and commit being deployed
+        run: |
+          echo "dev branch created from: ${{ github.event.inputs.source_branch }}"
+          echo "Commit hash: $(git rev-parse HEAD)"
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@latest
+
+      - name: Deploy dev branch to Vercel (Preview)
+        run: |
+          vercel --yes \
+            --token $VERCEL_TOKEN
