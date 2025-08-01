@@ -16,7 +16,11 @@ export const Landing = () => {
             <div className="h-8 w-12 rounded-lg flex items-center justify-center">
               <img src="/logo-chronix.png" alt="ChronixAI Logo" />
             </div>
-            <span className="text-2xl font-bold">ChronixAI</span>
+            <Link to={"/"}>
+                          <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                            ChronixAI
+                          </span>
+                        </Link>
           </div>
           <nav className="hidden md:flex items-center space-x-6">
             <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</a>
@@ -24,8 +28,11 @@ export const Landing = () => {
             <a href="#privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
             <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</a>
             <Link to="/login">
-              <Button variant="outline">Sign In</Button>
-            </Link>
+                          <Button variant="default" size="sm">
+                            <Github className="h-4 w-4 mr-2" />
+                            Login
+                          </Button>
+                        </Link>
           </nav>
         </div>
       </header>

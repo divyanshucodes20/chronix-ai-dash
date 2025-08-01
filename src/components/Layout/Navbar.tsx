@@ -58,10 +58,12 @@ export const Navbar = () => {
               </Button>
             </>
           ) : (
-            <Button variant="default" size="sm">
-              <Github className="h-4 w-4 mr-2" />
-              Login
-            </Button>
+            <Link to="/login">
+              <Button variant="default" size="sm">
+                <Github className="h-4 w-4 mr-2" />
+                Login
+              </Button>
+            </Link>
           )}
         </div>
       </div>
