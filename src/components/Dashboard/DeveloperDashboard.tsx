@@ -1,11 +1,3 @@
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { StatsCard } from "./StatsCard";
-import { ActivityChart } from "@/components/Charts/ActivityChart";
-import { DailySummarySection } from "./DailySummarySection";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { User } from "@/types";
 import { Link } from "react-router-dom";
@@ -283,16 +275,4 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                   </div>
                   <div className="text-center">
                     <div className="text-lg font-semibold">
-                      {repo.todayStats.avgMergeTime ? `${repo.todayStats.avgMergeTime}m` : '-'}
-                    </div>
-                    <div className="text-muted-foreground">Avg Merge</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
+                      {repo.todayStats.avgMergeTime ? `${repo.

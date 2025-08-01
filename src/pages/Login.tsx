@@ -176,16 +176,4 @@ const handleGitHubLogin = () => {
             <div className="h-8 w-8 mx-auto rounded-lg bg-accent/10 flex items-center justify-center">
               <Users className="h-4 w-4 text-accent" />
             </div>
-            <div className="text-sm font-medium">Team Insights</div>
-            <div className="text-xs text-muted-foreground">Collaboration metrics</div>
-          </div>
-        </div>
-      </div>
-      
-      <PATLoginModal 
-        open={showPATModal} 
-        onOpenChange={setShowPATModal} 
-      />
-    </div>
-  );
-};
+            <div className="text-sm
