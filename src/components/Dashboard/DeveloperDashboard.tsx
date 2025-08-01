@@ -160,7 +160,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
               selected={selectedDate}
               onSelect={(date) => date && setSelectedDate(date)}
               disabled={(date) => date > new Date()}
-              initialFocus
+              captionLayout="dropdown"
               className="p-3 pointer-events-auto"
             />
           </PopoverContent>

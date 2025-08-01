@@ -140,7 +140,7 @@ const demoActivityData = [
 
 export const Demo = () => {
   const { repoId } = useParams();
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [viewMode, setViewMode] = useState<"developer" | "team">("developer");
 
   // If viewing specific repo
@@ -348,7 +348,7 @@ export const Demo = () => {
       <main className="container mx-auto p-6">
         <div className="space-y-8">
           {/* Header with Demo Badge */}
-          <div className="space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
             <div className="flex items-center space-x-4">
               <img 
                 src={demoUser.avatar_url} 
@@ -376,13 +376,13 @@ export const Demo = () => {
               </div>
             </div>
             
-            {/* View Mode Toggle - Mobile Responsive */}
-            <div className="flex items-center space-x-2 justify-center sm:justify-start">
+            {/* View Mode Toggle - Desktop Right, Mobile Below */}
+            <div className="flex items-center space-x-2 justify-center lg:justify-end">
               <Button 
                 variant={viewMode === "developer" ? "default" : "outline"}
                 onClick={() => setViewMode("developer")}
                 size="sm"
-                className="flex-1 sm:flex-none"
+                className="flex-1 lg:flex-none"
               >
                 Developer View
               </Button>
@@ -390,7 +390,7 @@ export const Demo = () => {
                 variant={viewMode === "team" ? "default" : "outline"}
                 onClick={() => setViewMode("team")}
                 size="sm"
-                className="flex-1 sm:flex-none"
+                className="flex-1 lg:flex-none"
               >
                 Team View
               </Button>
@@ -398,19 +398,34 @@ export const Demo = () => {
           </div>
 
           {/* Date Selector - Disabled */}
+                    {/* Date Selector */}
           <div className="flex items-center space-x-4 flex-wrap">
-            <div className="opacity-50 cursor-not-allowed">
-              <Button
-                variant="outline"
-                disabled
-                className="w-[240px] justify-start text-left font-normal"
-              >
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
-              </Button>
-            </div>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    "w-[240px] justify-start text-left font-normal",
+                    !selectedDate && "text-muted-foreground"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={setSelectedDate}
+                  disabled={(date) => date > new Date()}
+                  captionLayout="dropdown"
+                  className="p-3 pointer-events-auto"
+                />
+              </PopoverContent>
+            </Popover>
             <Badge variant="outline" className="whitespace-nowrap">
-              Data for {format(selectedDate, "MMM dd, yyyy")}
+              Data for {selectedDate ? format(selectedDate, "MMM dd, yyyy") : "No date selected"}
             </Badge>
           </div>
 

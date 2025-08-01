@@ -152,8 +152,9 @@ export const DailySummarySection = ({ type, className = "" }: DailySummarySectio
             <Calendar className="h-3 w-3 mr-1" />
             Today
           </Badge>
-          <Button variant="ghost" size="sm">
+          <Button variant="ghost" size="sm" title="Data refreshes every 24 hours">
             <RefreshCw className="h-4 w-4" />
+            <span className="ml-1 text-xs hidden sm:inline">24h</span>
           </Button>
         </div>
       </div>
