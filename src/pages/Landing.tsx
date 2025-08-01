@@ -2,11 +2,47 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Github, Users, BarChart3, Clock, Shield, Mail, MessageSquare, Zap, GitBranch, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import heroImage from "@/assets/hero-bg.jpg";
 
 export const Landing = () => {
+  const [feedbackData, setFeedbackData] = useState({
+    name: "",
+    email: "",
+    feedbackType: "",
+    subject: "",
+    message: ""
+  });
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleInputChange = (field: string, value: string) => {
+    setFeedbackData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleShareFeedback = () => {
+    // TODO: Implement feedback submission logic
+    console.log("Feedback data:", feedbackData);
+    setIsModalOpen(false);
+    // Reset form
+    setFeedbackData({
+      name: "",
+      email: "",
+      feedbackType: "",
+      subject: "",
+      message: ""
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -303,9 +339,93 @@ export const Landing = () => {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button variant="outline" className="w-full">
-                    Share Feedback
-                  </Button>
+                  <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                    <DialogTrigger asChild>
+                      <Button variant="outline" className="w-full">
+                        Share Feedback
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[500px]">
+                      <DialogHeader>
+                        <DialogTitle>Share Your Feedback</DialogTitle>
+                        <DialogDescription>
+                          We'd love to hear your thoughts, suggestions, or report any issues you've encountered.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="space-y-4 py-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="space-y-2">
+                            <Label htmlFor="name">Name *</Label>
+                            <Input
+                              id="name"
+                              placeholder="Your name"
+                              value={feedbackData.name}
+                              onChange={(e) => handleInputChange("name", e.target.value)}
+                              required
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="email">Email *</Label>
+                            <Input
+                              id="email"
+                              type="email"
+                              placeholder="your.email@example.com"
+                              value={feedbackData.email}
+                              onChange={(e) => handleInputChange("email", e.target.value)}
+                              required
+                            />
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="feedbackType">Feedback Type *</Label>
+                          <Select value={feedbackData.feedbackType} onValueChange={(value) => handleInputChange("feedbackType", value)}>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select feedback type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="bug">Bug Report</SelectItem>
+                              <SelectItem value="feature">Feature Request</SelectItem>
+                              <SelectItem value="improvement">Improvement Suggestion</SelectItem>
+                              <SelectItem value="general">General Feedback</SelectItem>
+                              <SelectItem value="support">Support Question</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="subject">Subject *</Label>
+                          <Input
+                            id="subject"
+                            placeholder="Brief description of your feedback"
+                            value={feedbackData.subject}
+                            onChange={(e) => handleInputChange("subject", e.target.value)}
+                            required
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="message">Message *</Label>
+                          <Textarea
+                            id="message"
+                            placeholder="Please provide detailed feedback..."
+                            className="min-h-[120px]"
+                            value={feedbackData.message}
+                            onChange={(e) => handleInputChange("message", e.target.value)}
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div className="flex justify-end space-x-2">
+                        <Button variant="outline" onClick={() => setIsModalOpen(false)}>
+                          Cancel
+                        </Button>
+                        <Button 
+                          onClick={handleShareFeedback}
+                          disabled={!feedbackData.name || !feedbackData.email || !feedbackData.feedbackType || !feedbackData.subject || !feedbackData.message}
+                        >
+                          Send Feedback
+                        </Button>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
                 </CardContent>
               </Card>
             </div>
