@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SummaryCard } from "./SummaryCard";
@@ -98,9 +98,6 @@ const mockTeamSummaries = [
       {
         type: "achievement" as const,
         text: "Great job on the database optimizations! Response times improved by 40%.",
-        priority: "high" as const
-      },
-      {
         type: "suggestion" as const,
         text: "Consider adding caching layer for frequently accessed data.",
         priority: "medium" as const
@@ -143,8 +140,6 @@ export const DailySummarySection = ({ type, className = "" }: DailySummarySectio
               {isPersonal ? "Your Daily Summary" : "Team Daily Summary"}
             </h2>
             <p className="text-sm text-muted-foreground">
-              AI-powered insights from {isPersonal ? "your" : "team"} activity today
-            </p>
           </div>
         </div>
         <div className="flex items-center space-x-2">
@@ -171,8 +166,7 @@ export const DailySummarySection = ({ type, className = "" }: DailySummarySectio
             {mockTeamSummaries.map((summary, index) => (
               <SummaryCard
                 key={index}
-                title={`${summary.repoName} Repository`}
-                summary={summary}
+                title={`${summary.repoName} Repository`}}
                 variant="repo"
               />
             ))}
@@ -200,14 +194,7 @@ export const DailySummarySection = ({ type, className = "" }: DailySummarySectio
                   <>
                     <p>• Implement design system for consistency</p>
                     <p>• Add caching layer for API performance</p>
-                    <p>• Code review session for large file refactoring</p>
                   </>
                 )}
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-};
