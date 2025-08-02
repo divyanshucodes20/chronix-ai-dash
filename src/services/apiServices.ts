@@ -1,11 +1,42 @@
-// API Services for future backend integration
-// This file contains all API service functions that will be implemented when backend is ready
+import axiosInstance from './axiosInstance';
+
+// API Services for backend integration
 
 export interface DateRangeParams {
   date: string; // YYYY-MM-DD format
   userId?: string;
   repoId?: string;
 }
+
+// Real API functions for FastAPI backend
+export const getUserStats = async (userId: string, date: string) => {
+  try {
+    const response = await axiosInstance.get('/user/stats', {
+      params: { user_id: userId, date }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching user stats:', error);
+    throw error;
+  }
+};
+
+export const getRepoStats = async (userId: string, repoFullName: string, date: string, repoUrl: string) => {
+  try {
+    const response = await axiosInstance.get('/repo/stats', {
+      params: { 
+        user_id: userId, 
+        repo_full_name: repoFullName, 
+        date, 
+        repo_url: repoUrl 
+      }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching repo stats:', error);
+    throw error;
+  }
+};
 
 export interface DeveloperStatsResponse {
   commits: number;

@@ -6,7 +6,8 @@ export interface User {
   email: string;
   followers: number;
   auth_mode: 'oauth' | 'pat' | 'github_app';
-  no_of_repos: number; 
+  no_of_repos: number;
+  created_at?: string;
 }
 
 export interface UserReducerInitialState {

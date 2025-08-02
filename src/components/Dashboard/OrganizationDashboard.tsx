@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { User } from "@/types";
-import { format } from "date-fns";
+import { format, isAfter, subWeeks, subMonths, parseISO } from "date-fns";
 import { cn } from "@/lib/utils";
 import { 
   Users, 
@@ -22,6 +22,7 @@ import {
   Crown,
   Calendar as CalendarIcon
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface OrganizationDashboardProps {
   user: User;
@@ -115,6 +116,63 @@ const mockHeatmapData = [
 
 export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [timeFilter, setTimeFilter] = useState<'daily' | 'weekly' | 'monthly'>('daily');
+  const { toast } = useToast();
+
+  const userCreatedAt = user.created_at ? parseISO(user.created_at) : new Date();
+  const canShowWeekly = !isAfter(subWeeks(new Date(), 1), userCreatedAt);
+  const canShowMonthly = !isAfter(subMonths(new Date(), 1), userCreatedAt);
+
+  const handleDateSelect = (date: Date | undefined) => {
+    if (!date) return;
+    
+    if (isAfter(date, new Date())) {
+      toast({
+        title: "Invalid Date",
+        description: "Cannot select future dates",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (isAfter(userCreatedAt, date)) {
+      toast({
+        title: "Invalid Date", 
+        description: "Cannot select dates before your account creation",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setSelectedDate(date);
+  };
+
+  const handleTimeFilterChange = (filter: 'weekly' | 'monthly') => {
+    if (filter === 'weekly' && !canShowWeekly) {
+      toast({
+        title: "Weekly View Unavailable",
+        description: "Your account is less than a week old",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (filter === 'monthly' && !canShowMonthly) {
+      toast({
+        title: "Monthly View Unavailable", 
+        description: "Your account is less than a month old",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setTimeFilter(filter);
+    // TODO: Implement weekly/monthly API calls
+    toast({
+      title: "Coming Soon",
+      description: `${filter} view will be available soon`,
+    });
+  };
   const totalTeamStats = mockTeamStats.reduce((acc, member) => ({
     commits: acc.commits + member.commits,
     additions: acc.additions + member.additions,
@@ -152,35 +210,63 @@ export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
         </div>
       </div>
 
-      {/* Date Selector */}
-      <div className="flex items-center space-x-4">
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              className={cn(
-                "w-[240px] justify-start text-left font-normal",
-                !selectedDate && "text-muted-foreground"
-              )}
-            >
-              <CalendarIcon className="mr-2 h-4 w-4" />
-              {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
-            <Calendar
-              mode="single"
-              selected={selectedDate}
-              onSelect={(date) => date && setSelectedDate(date)}
-              disabled={(date) => date > new Date()}
-              captionLayout="dropdown"
-              className="p-3 pointer-events-auto"
-            />
-          </PopoverContent>
-        </Popover>
-        <Badge variant="outline">
-          Team data for {format(selectedDate, "MMM dd, yyyy")}
-        </Badge>
+      {/* Date & Time Filter Selector */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  "w-[240px] justify-start text-left font-normal",
+                  !selectedDate && "text-muted-foreground"
+                )}
+              >
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={handleDateSelect}
+                disabled={(date) => date > new Date() || isAfter(userCreatedAt, date)}
+                captionLayout="dropdown"
+                className="p-3 pointer-events-auto"
+              />
+            </PopoverContent>
+          </Popover>
+          <Badge variant="outline">
+            Team data for {format(selectedDate, "MMM dd, yyyy")}
+          </Badge>
+        </div>
+        
+        <div className="flex items-center space-x-2">
+          <Button
+            variant={timeFilter === 'daily' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setTimeFilter('daily')}
+          >
+            Today
+          </Button>
+          <Button
+            variant={timeFilter === 'weekly' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => handleTimeFilterChange('weekly')}
+            disabled={!canShowWeekly}
+          >
+            This Week
+          </Button>
+          <Button
+            variant={timeFilter === 'monthly' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => handleTimeFilterChange('monthly')}
+            disabled={!canShowMonthly}
+          >
+            This Month
+          </Button>
+        </div>
       </div>
 
       {/* Team Stats Overview */}
