@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { User } from "@/types";
+import { User, UserStatsResponse, AllReposResponse } from "@/types";
 import { Link } from "react-router-dom";
 import { format, isAfter, subDays, subWeeks, subMonths, parseISO } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -30,84 +30,28 @@ import {
   ChevronRight,
   AlertCircle
 } from "lucide-react";
-import { getUserStats, getRepoStats } from "@/services/apiServices";
+import { getUserStats, getAllRepos } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
 
 interface DeveloperDashboardProps {
   user: User;
 }
 
-// Mock data - replace with real API calls
-const mockRepos = [
-  {
-    id: 1,
-    name: "web-dashboard",
-    description: "Modern React dashboard with TypeScript",
-    language: "TypeScript",
-    stars: 24,
-    todayStats: {
-      commits: 3,
-      additions: 245,
-      deletions: 67,
-      filesModified: 8,
-      prsOpened: 1,
-      prsMerged: 0,
-      avgMergeTime: null
-    },
-    isActive: true
-  },
-  {
-    id: 2,
-    name: "api-service",
-    description: "Node.js REST API with Express",
-    language: "JavaScript",
-    stars: 12,
-    todayStats: {
-      commits: 1,
-      additions: 89,
-      deletions: 23,
-      filesModified: 3,
-      prsOpened: 0,
-      prsMerged: 1,
-      avgMergeTime: 45
-    },
-    isActive: false
-  },
-  {
-    id: 3,
-    name: "mobile-app",
-    description: "React Native cross-platform app",
-    language: "JavaScript",
-    stars: 8,
-    todayStats: {
-      commits: 0,
-      additions: 0,
-      deletions: 0,
-      filesModified: 0,
-      prsOpened: 0,
-      prsMerged: 0,
-      avgMergeTime: null
-    },
-    isActive: false
-  }
-];
-
-const mockActivityData = [
-  { time: "00:00", commits: 0, additions: 0, deletions: 0 },
-  { time: "03:00", commits: 0, additions: 0, deletions: 0 },
-  { time: "06:00", commits: 0, additions: 0, deletions: 0 },
-  { time: "09:00", commits: 2, additions: 156, deletions: 34 },
-  { time: "12:00", commits: 1, additions: 67, deletions: 12 },
-  { time: "15:00", commits: 1, additions: 89, deletions: 23 },
-  { time: "18:00", commits: 0, additions: 0, deletions: 0 },
-  { time: "21:00", commits: 0, additions: 0, deletions: 0 },
-];
+interface RepoWithStats extends AllReposResponse {
+  id: string;
+  description?: string;
+  language?: string;
+  stars?: number;
+  hasData: boolean;
+}
 
 export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  // Use yesterday's date since stats are collected at 11 PM daily
+  const [selectedDate, setSelectedDate] = useState<Date>(subDays(new Date(), 1));
   const [timeFilter, setTimeFilter] = useState<'daily' | 'weekly' | 'monthly'>('daily');
-  const [userStats, setUserStats] = useState<any>(null);
-  const [repoStats, setRepoStats] = useState<any[]>([]);
+  const [userStats, setUserStats] = useState<UserStatsResponse | null>(null);
+  const [yesterdayStats, setYesterdayStats] = useState<UserStatsResponse | null>(null);
+  const [repoStats, setRepoStats] = useState<RepoWithStats[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -120,28 +64,48 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
   const fetchData = async (date: Date) => {
     setLoading(true);
     try {
-      // Fetch user stats
-      const userStatsData = await getUserStats(user.id, format(date, 'yyyy-MM-dd'));
+      const dateStr = format(date, 'yyyy-MM-dd');
+      const yesterdayStr = format(subDays(date, 1), 'yyyy-MM-dd');
+
+      // Fetch current and previous day stats in parallel
+      const [userStatsData, yesterdayStatsData, allReposData] = await Promise.all([
+        getUserStats(user.id, dateStr),
+        getUserStats(user.id, yesterdayStr).catch(() => null), // Previous day might not exist
+        getAllRepos(user.id, dateStr)
+      ]);
+
       setUserStats(userStatsData);
+      setYesterdayStats(yesterdayStatsData);
 
-      // For demo, we'll use mock repos and fetch stats for each
-      const repoStatsPromises = mockRepos.map(async (repo) => {
-        try {
-          const stats = await getRepoStats(user.id, repo.name, format(date, 'yyyy-MM-dd'), `https://github.com/${user.username}/${repo.name}`);
-          return { ...repo, todayStats: stats, hasData: true };
-        } catch {
-          return { ...repo, hasData: false };
-        }
-      });
+      // Transform repos data and add additional properties
+      const repoStatsData: RepoWithStats[] = allReposData.map((repo, index) => ({
+        ...repo,
+        id: `${repo.repo_full_name}-${index}`,
+        description: `Repository: ${repo.repo_name}`,
+        hasData: repo.commits > 0 || repo.lines_added > 0 || repo.lines_deleted > 0
+      }));
 
-      const repoStatsData = await Promise.all(repoStatsPromises);
-      setRepoStats(repoStatsData.filter(repo => repo.hasData));
+      setRepoStats(repoStatsData);
     } catch (error) {
       toast({
         title: "Error",
         description: "Failed to fetch data for the selected date",
         variant: "destructive",
       });
+      // Set empty states on error
+      setUserStats({
+        user_id: user.id,
+        date: format(date, 'yyyy-MM-dd'),
+        total_commits: 0,
+        lines_added: 0,
+        lines_deleted: 0,
+        files_modified: 0,
+        summary: null,
+        highlights: null,
+        suggestions: null,
+        tomorrow_suggestions: null
+      });
+      setRepoStats([]);
     } finally {
       setLoading(false);
     }
@@ -156,13 +120,24 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
     additions: userStats.lines_added,
     deletions: userStats.lines_deleted,
     filesModified: userStats.files_modified,
-    prsOpened: 0, // Not in API yet
-    prsMerged: 0, // Not in API yet
-  } : { commits: 0, additions: 0, deletions: 0, filesModified: 0, prsOpened: 0, prsMerged: 0 };
+  } : { commits: 0, additions: 0, deletions: 0, filesModified: 0 };
+
+  // Calculate percentage changes from yesterday
+  const getPercentageChange = (current: number, previous: number) => {
+    if (previous === 0) return current > 0 ? 100 : 0;
+    return Math.round(((current - previous) / previous) * 100);
+  };
+
+  const percentageChanges = yesterdayStats ? {
+    commits: getPercentageChange(totalStats.commits, yesterdayStats.total_commits),
+    additions: getPercentageChange(totalStats.additions, yesterdayStats.lines_added),
+    deletions: getPercentageChange(totalStats.deletions, yesterdayStats.lines_deleted),
+    filesModified: getPercentageChange(totalStats.filesModified, yesterdayStats.files_modified),
+  } : null;
 
   const mostActiveRepo = repoStats.length > 0 ? repoStats.reduce((max, repo) => {
-    const maxActivity = (max.todayStats?.commits || 0) + (max.todayStats?.lines_added || 0) + (max.todayStats?.lines_deleted || 0);
-    const currentActivity = (repo.todayStats?.commits || 0) + (repo.todayStats?.lines_added || 0) + (repo.todayStats?.lines_deleted || 0);
+    const maxActivity = max.commits + max.lines_added + max.lines_deleted + max.files_changed + max.files_added + max.files_deleted;
+    const currentActivity = repo.commits + repo.lines_added + repo.lines_deleted + repo.files_changed + repo.files_added + repo.files_deleted;
     return currentActivity > maxActivity ? repo : max;
   }) : null;
 
@@ -176,10 +151,10 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
   const handleDateSelect = (date: Date | undefined) => {
     if (!date) return;
     
-    if (isAfter(date, new Date())) {
+    if (isAfter(date, subDays(new Date(), 1))) {
       toast({
         title: "Invalid Date",
-        description: "Cannot select future dates",
+        description: "Can only view data up to yesterday (stats collected at 11 PM daily)",
         variant: "destructive",
       });
       return;
@@ -271,7 +246,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                 mode="single"
                 selected={selectedDate}
                 onSelect={handleDateSelect}
-                disabled={(date) => date > new Date() || isAfter(userCreatedAt, date)}
+                disabled={(date) => date > subDays(new Date(), 1) || isAfter(userCreatedAt, date)}
                 captionLayout="dropdown"
                 className="p-3 pointer-events-auto"
               />
@@ -312,11 +287,11 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
       {/* Today's Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatsCard
-          title="Commits Today"
+          title="Commits"
           value={totalStats.commits}
           description="across all repositories"
           icon={GitCommit}
-          trend={{ value: 15, label: "vs yesterday" }}
+          trend={percentageChanges ? { value: percentageChanges.commits, label: "vs previous day" } : undefined}
         />
         <StatsCard
           title="Lines Added"
@@ -324,6 +299,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           description="new code written"
           icon={Plus}
           className="border-success/20"
+          trend={percentageChanges ? { value: percentageChanges.additions, label: "vs previous day" } : undefined}
         />
         <StatsCard
           title="Lines Deleted"
@@ -331,29 +307,52 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           description="code removed/refactored"
           icon={Minus}
           className="border-destructive/20"
+          trend={percentageChanges ? { value: percentageChanges.deletions, label: "vs previous day" } : undefined}
         />
         <StatsCard
           title="Files Modified"
           value={`${totalStats.filesModified}`}
-          description="total files modified"
+          description="total files changed"
           icon={FileText}
-          trend={{ value: -5, label: "vs yesterday" }}
+          trend={percentageChanges ? { value: percentageChanges.filesModified, label: "vs previous day" } : undefined}
         />
       </div>
 
       {/* AI Summary Section */}
-      <DailySummarySection type="personal" />
+      {userStats && (
+        <DailySummarySection 
+          type="personal" 
+          summary={userStats.summary}
+          highlights={userStats.highlights}
+          suggestions={userStats.suggestions}
+          tomorrowSuggestions={userStats.tomorrow_suggestions}
+        />
+      )}
 
       {/* Activity Chart */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center">
             <TrendingUp className="h-5 w-5 mr-2" />
-            Today's Activity
+            Activity Overview - {format(selectedDate, "MMM dd, yyyy")}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ActivityChart data={mockActivityData} />
+          {/* Show simple stats instead of hourly chart since we don't have hourly data */}
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div className="text-2xl font-bold text-primary">{totalStats.commits}</div>
+              <div className="text-sm text-muted-foreground">Commits</div>
+            </div>
+            <div>
+              <div className="text-2xl font-bold text-success">+{totalStats.additions}</div>
+              <div className="text-sm text-muted-foreground">Lines Added</div>
+            </div>
+            <div>
+              <div className="text-2xl font-bold text-destructive">-{totalStats.deletions}</div>
+              <div className="text-sm text-muted-foreground">Lines Deleted</div>
+            </div>
+          </div>
         </CardContent>
       </Card>
 
@@ -369,7 +368,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           </div>
           {mostActiveRepo && (
             <Badge variant="secondary" className="bg-primary/10 text-primary">
-              Most Active: {mostActiveRepo.name}
+              Most Active: {mostActiveRepo.repo_name}
             </Badge>
           )}
         </div>
@@ -383,9 +382,13 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           <Card>
             <CardContent className="text-center py-8">
               <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">No Repository Activity</h3>
+              <h3 className="text-lg font-semibold mb-2">Quiet Day</h3>
               <p className="text-muted-foreground">
-                No repository activity found for {format(selectedDate, "MMM dd, yyyy")}
+                Looks like you took a break on {format(selectedDate, "MMM dd, yyyy")}. 
+                No repository activity was recorded for this date.
+              </p>
+              <p className="text-sm text-muted-foreground mt-2">
+                Remember: stats are collected at 11 PM daily, so today's work won't appear until tomorrow.
               </p>
             </CardContent>
           </Card>
@@ -398,7 +401,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                     <div className="flex items-start justify-between">
                       <div className="space-y-2">
                         <div className="flex items-center space-x-2">
-                          <CardTitle className="text-lg">{repo.name}</CardTitle>
+                          <CardTitle className="text-lg">{repo.repo_name}</CardTitle>
                           {mostActiveRepo?.id === repo.id && (
                             <Badge variant="default" className="text-xs">Most Active</Badge>
                           )}
@@ -406,47 +409,43 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                         <p className="text-sm text-muted-foreground">{repo.description}</p>
                         <div className="flex items-center space-x-4 text-xs text-muted-foreground">
                           <span className="flex items-center">
-                            <div className="h-2 w-2 rounded-full bg-primary mr-1" />
-                            {repo.language}
-                          </span>
-                          <span className="flex items-center">
-                            <Star className="h-3 w-3 mr-1" />
-                            {repo.stars}
+                            <GitBranch className="h-3 w-3 mr-1" />
+                            {repo.repo_full_name}
                           </span>
                         </div>
                       </div>
-                      <Link to={`/repo/${repo.name}`}>
-                        <Button variant="gradient" size="sm">
+                      <Link to={`/demo/repo/${encodeURIComponent(repo.repo_full_name)}`}>
+                        <Button variant="default" size="sm">
                           <Eye className="h-4 w-4 mr-2" />
-                          View
+                          View Details
                         </Button>
                       </Link>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 text-sm">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-sm">
                       <div className="text-center">
-                        <div className="text-lg font-semibold text-primary">{repo.todayStats?.commits || 0}</div>
+                        <div className="text-lg font-semibold text-primary">{repo.commits}</div>
                         <div className="text-muted-foreground">Commits</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-lg font-semibold text-success">+{repo.todayStats?.lines_added || 0}</div>
+                        <div className="text-lg font-semibold text-success">+{repo.lines_added}</div>
                         <div className="text-muted-foreground">Added</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-lg font-semibold text-destructive">-{repo.todayStats?.lines_deleted || 0}</div>
+                        <div className="text-lg font-semibold text-destructive">-{repo.lines_deleted}</div>
                         <div className="text-muted-foreground">Deleted</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-lg font-semibold">{repo.todayStats?.files_changed || 0}</div>
-                        <div className="text-muted-foreground">Files</div>
+                        <div className="text-lg font-semibold">{repo.files_changed}</div>
+                        <div className="text-muted-foreground">Changed</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-lg font-semibold">{repo.todayStats?.files_added || 0}</div>
+                        <div className="text-lg font-semibold text-emerald-600">+{repo.files_added}</div>
                         <div className="text-muted-foreground">Added Files</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-lg font-semibold">{repo.todayStats?.files_deleted || 0}</div>
+                        <div className="text-lg font-semibold text-red-600">-{repo.files_deleted}</div>
                         <div className="text-muted-foreground">Deleted Files</div>
                       </div>
                     </div>
