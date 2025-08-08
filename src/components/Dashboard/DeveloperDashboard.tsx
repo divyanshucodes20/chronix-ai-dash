@@ -319,15 +319,13 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
       </div>
 
       {/* AI Summary Section */}
-      {userStats && (
-        <DailySummarySection 
-          type="personal" 
-          summary={userStats.summary}
-          highlights={userStats.highlights}
-          suggestions={userStats.suggestions}
-          tomorrowSuggestions={userStats.tomorrow_suggestions}
-        />
-      )}
+      <DailySummarySection 
+        type="personal" 
+        summary={userStats?.summary || null}
+        highlights={userStats?.highlights || null}
+        suggestions={Array.isArray(userStats?.suggestions) ? userStats.suggestions : []}
+        tomorrowSuggestions={userStats?.tomorrow_suggestions || null}
+      />
 
       {/* Activity Chart */}
       <Card>

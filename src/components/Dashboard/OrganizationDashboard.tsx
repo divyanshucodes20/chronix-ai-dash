@@ -301,7 +301,13 @@ export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
       </div>
 
       {/* AI Team Summary */}
-      <DailySummarySection type="team" />
+        <DailySummarySection 
+          type="personal" 
+          summary="Organization dashboard coming soon"
+          highlights={[]}
+          suggestions={[]}
+          tomorrowSuggestions={[]}
+        />
 
       {/* Team Leaderboard */}
       <Card>

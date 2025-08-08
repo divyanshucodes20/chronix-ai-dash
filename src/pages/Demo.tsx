@@ -464,7 +464,13 @@ export const Demo = () => {
               </div>
 
               {/* AI Summary */}
-              <DailySummarySection type="personal" />
+              <DailySummarySection 
+                type="personal" 
+                summary="Great progress today! You've been actively working on the dashboard components."
+                highlights={["Refactored 3 components", "Added responsive design", "Fixed critical bugs"]}
+                suggestions={[{message: "Consider adding unit tests", level: "high"}]}
+                tomorrowSuggestions={["Add unit tests", "Document patterns"]}
+              />
 
               {/* Activity Chart */}
               <Card>
@@ -585,7 +591,13 @@ export const Demo = () => {
               </div>
 
               {/* Team Summary */}
-              <DailySummarySection type="team" />
+              <DailySummarySection 
+                type="personal" 
+                summary="High activity day with multiple contributors focusing on frontend improvements."
+                highlights={["3 major features", "UI improvements", "Performance optimizations"]}
+                suggestions={[{message: "Implement design system", level: "high"}]}
+                tomorrowSuggestions={["Design system", "Code review session"]}
+              />
 
               {/* Team Activity Heatmap */}
               <Card>
