@@ -1,4 +1,4 @@
-import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 
 interface ActivityChartProps {
   data: Array<{
@@ -14,7 +14,7 @@ export const ActivityChart = ({ data }: ActivityChartProps) => {
   return (
     <div className="h-80 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data}>
+        <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
           <XAxis 
             dataKey="time" 
@@ -30,31 +30,26 @@ export const ActivityChart = ({ data }: ActivityChartProps) => {
               color: 'hsl(var(--card-foreground))'
             }}
           />
-          <Line 
-            type="monotone" 
+          <Legend />
+          <Bar 
             dataKey="commits" 
-            stroke="hsl(var(--primary))" 
-            strokeWidth={2}
-            dot={{ fill: 'hsl(var(--primary))', r: 4 }}
+            fill="hsl(var(--primary))" 
             name="Commits"
+            radius={[2, 2, 0, 0]}
           />
-          <Line 
-            type="monotone" 
+          <Bar 
             dataKey="lines_added" 
-            stroke="hsl(var(--success))" 
-            strokeWidth={2}
-            dot={{ fill: 'hsl(var(--success))', r: 3 }}
+            fill="hsl(var(--success))" 
             name="Lines Added"
+            radius={[2, 2, 0, 0]}
           />
-          <Line 
-            type="monotone" 
+          <Bar 
             dataKey="lines_deleted" 
-            stroke="hsl(var(--destructive))" 
-            strokeWidth={2}
-            dot={{ fill: 'hsl(var(--destructive))', r: 3 }}
+            fill="hsl(var(--destructive))" 
             name="Lines Deleted"
+            radius={[2, 2, 0, 0]}
           />
-        </LineChart>
+        </BarChart>
       </ResponsiveContainer>
     </div>
   );

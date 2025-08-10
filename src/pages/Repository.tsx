@@ -223,34 +223,6 @@ export const Repository = () => {
             </div>
           )}
 
-          {/* Activity Chart */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <TrendingUp className="h-5 w-5 mr-2" />
-                Activity Chart - {format(currentDate, "MMM dd, yyyy")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isLoadingAny ? (
-                <div className="flex items-center justify-center py-8">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mr-3"></div>
-                  <span className="text-muted-foreground">Loading activity data...</span>
-                </div>
-              ) : (
-                <ActivityChart 
-                  data={[{
-                    time: format(currentDate, "HH:mm"),
-                    commits: repoCurrentStats?.commits || 0,
-                    lines_added: repoCurrentStats?.lines_added || 0,
-                    lines_deleted: repoCurrentStats?.lines_deleted || 0,
-                    files_modified: repoCurrentStats?.files_changed || 0
-                  }]}
-                />
-              )}
-            </CardContent>
-          </Card>
-
           {/* Repository Summary */}
           {repoCurrentStats && (
             <Card className="border-primary/10">
@@ -304,34 +276,38 @@ export const Repository = () => {
                       </ul>
                     </div>
                   )}
-
-                  {repoCurrentStats.commits > 0 && (
-                    <div className="space-y-2">
-                      <h4 className="font-medium text-sm">Activity for {format(currentDate, "MMM dd, yyyy")}:</h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-                        <div className="flex items-center text-muted-foreground">
-                          <CheckCircle className="h-3 w-3 mr-2 text-success" />
-                          {repoCurrentStats.commits} commit{repoCurrentStats.commits > 1 ? 's' : ''} made
-                        </div>
-                        <div className="flex items-center text-muted-foreground">
-                          <CheckCircle className="h-3 w-3 mr-2 text-success" />
-                          {repoCurrentStats.lines_added} lines added
-                        </div>
-                        <div className="flex items-center text-muted-foreground">
-                          <CheckCircle className="h-3 w-3 mr-2 text-success" />
-                          {repoCurrentStats.lines_deleted} lines removed
-                        </div>
-                        <div className="flex items-center text-muted-foreground">
-                          <CheckCircle className="h-3 w-3 mr-2 text-success" />
-                          {repoCurrentStats.files_changed} file{repoCurrentStats.files_changed > 1 ? 's' : ''} modified
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </CardContent>
             </Card>
           )}
+
+          {/* Activity Chart */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <TrendingUp className="h-5 w-5 mr-2" />
+                Activity Chart - {format(currentDate, "MMM dd, yyyy")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {isLoadingAny ? (
+                <div className="flex items-center justify-center py-8">
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mr-3"></div>
+                  <span className="text-muted-foreground">Loading activity data...</span>
+                </div>
+              ) : (
+                <ActivityChart 
+                  data={[{
+                    time: format(currentDate, "HH:mm"),
+                    commits: repoCurrentStats?.commits || 0,
+                    lines_added: repoCurrentStats?.lines_added || 0,
+                    lines_deleted: repoCurrentStats?.lines_deleted || 0,
+                    files_modified: repoCurrentStats?.files_changed || 0
+                  }]}
+                />
+              )}
+            </CardContent>
+          </Card>
 
         </div>
       </main>
