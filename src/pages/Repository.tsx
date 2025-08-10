@@ -16,8 +16,11 @@ import {
   ArrowLeft,
   Brain,
   CheckCircle,
-  Eye
+  Eye,
+  TrendingUp,
+  Lightbulb
 } from "lucide-react";
+import { ActivityChart } from "@/components/Charts/ActivityChart";
 import { Link } from "react-router-dom";
 
 export const Repository = () => {
@@ -219,6 +222,35 @@ export const Repository = () => {
               />
             </div>
           )}
+
+          {/* Activity Chart */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <TrendingUp className="h-5 w-5 mr-2" />
+                Activity Chart - {format(currentDate, "MMM dd, yyyy")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {isLoadingAny ? (
+                <div className="flex items-center justify-center py-8">
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mr-3"></div>
+                  <span className="text-muted-foreground">Loading activity data...</span>
+                </div>
+              ) : (
+                <ActivityChart 
+                  data={[{
+                    time: format(currentDate, "HH:mm"),
+                    commits: repoCurrentStats?.commits || 0,
+                    lines_added: repoCurrentStats?.lines_added || 0,
+                    lines_deleted: repoCurrentStats?.lines_deleted || 0,
+                    files_modified: repoCurrentStats?.files_changed || 0
+                  }]}
+                />
+              )}
+            </CardContent>
+          </Card>
+
           {/* Repository Summary */}
           {repoCurrentStats && (
             <Card className="border-primary/10">
@@ -241,14 +273,38 @@ export const Repository = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <p className="text-muted-foreground">
-                    Repository activity summary for {format(currentDate, "MMMM dd, yyyy")}. 
-                    {repoCurrentStats.commits > 0 
-                      ? `Active development with ${repoCurrentStats.commits} commit${repoCurrentStats.commits > 1 ? 's' : ''} and ${repoCurrentStats.files_changed} file${repoCurrentStats.files_changed > 1 ? 's' : ''} modified.`
-                      : "No activity recorded for this date."
-                    }
-                  </p>
+                  {repoCurrentStats.summary_text ? (
+                    <div>
+                      <h4 className="font-medium text-sm mb-2">Summary</h4>
+                      <p className="text-muted-foreground">{repoCurrentStats.summary_text}</p>
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground">
+                      Repository activity summary for {format(currentDate, "MMMM dd, yyyy")}. 
+                      {repoCurrentStats.commits > 0 
+                        ? `Active development with ${repoCurrentStats.commits} commit${repoCurrentStats.commits > 1 ? 's' : ''} and ${repoCurrentStats.files_changed} file${repoCurrentStats.files_changed > 1 ? 's' : ''} modified.`
+                        : "No activity recorded for this date."
+                      }
+                    </p>
+                  )}
                   
+                  {repoCurrentStats.highlights && repoCurrentStats.highlights.length > 0 && (
+                    <div>
+                      <h4 className="font-medium text-sm mb-2 flex items-center">
+                        <Lightbulb className="h-4 w-4 mr-1" />
+                        Highlights
+                      </h4>
+                      <ul className="space-y-1">
+                        {repoCurrentStats.highlights.map((highlight, index) => (
+                          <li key={index} className="flex items-start text-sm text-muted-foreground">
+                            <CheckCircle className="h-3 w-3 mr-2 mt-0.5 text-success flex-shrink-0" />
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   {repoCurrentStats.commits > 0 && (
                     <div className="space-y-2">
                       <h4 className="font-medium text-sm">Activity for {format(currentDate, "MMM dd, yyyy")}:</h4>

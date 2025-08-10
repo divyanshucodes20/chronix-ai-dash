@@ -404,7 +404,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
         <CardHeader>
           <CardTitle className="flex items-center">
             <TrendingUp className="h-5 w-5 mr-2" />
-            Activity Overview - {format(selectedDate, "MMM dd, yyyy")}
+            Activity Chart - {format(selectedDate, "MMM dd, yyyy")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -414,21 +414,15 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
               <span className="text-muted-foreground">Loading activity data...</span>
             </div>
           ) : (
-            /* Show simple stats instead of hourly chart since we don't have hourly data */
-            <div className="grid grid-cols-3 gap-4 text-center">
-              <div>
-                <div className="text-2xl font-bold text-primary">{totalStats.commits}</div>
-                <div className="text-sm text-muted-foreground">Commits</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-success">+{totalStats.additions}</div>
-                <div className="text-sm text-muted-foreground">Lines Added</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-destructive">-{totalStats.deletions}</div>
-                <div className="text-sm text-muted-foreground">Lines Deleted</div>
-              </div>
-            </div>
+            <ActivityChart 
+              data={[{
+                time: format(selectedDate, "HH:mm"),
+                commits: totalStats.commits,
+                lines_added: totalStats.additions,
+                lines_deleted: totalStats.deletions,
+                files_modified: totalStats.filesModified
+              }]}
+            />
           )}
         </CardContent>
       </Card>

@@ -4,8 +4,9 @@ interface ActivityChartProps {
   data: Array<{
     time: string;
     commits: number;
-    additions: number;
-    deletions: number;
+    lines_added: number;
+    lines_deleted: number;
+    files_modified?: number;
   }>;
 }
 
@@ -39,7 +40,7 @@ export const ActivityChart = ({ data }: ActivityChartProps) => {
           />
           <Line 
             type="monotone" 
-            dataKey="additions" 
+            dataKey="lines_added" 
             stroke="hsl(var(--success))" 
             strokeWidth={2}
             dot={{ fill: 'hsl(var(--success))', r: 3 }}
@@ -47,7 +48,7 @@ export const ActivityChart = ({ data }: ActivityChartProps) => {
           />
           <Line 
             type="monotone" 
-            dataKey="deletions" 
+            dataKey="lines_deleted" 
             stroke="hsl(var(--destructive))" 
             strokeWidth={2}
             dot={{ fill: 'hsl(var(--destructive))', r: 3 }}
