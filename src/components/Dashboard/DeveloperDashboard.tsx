@@ -50,70 +50,125 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
   const [selectedDate, setSelectedDate] = useState<Date>(subDays(new Date(), 1));
   const [timeFilter, setTimeFilter] = useState<'daily' | 'weekly' | 'monthly'>('daily');
   const [userStats, setUserStats] = useState<UserStatsResponse | null>(null);
-  const [yesterdayStats, setYesterdayStats] = useState<UserStatsResponse | null>(null);
+  const [dayBeforeYesterdayStats, setDayBeforeYesterdayStats] = useState<UserStatsResponse | null>(null);
   const [repoStats, setRepoStats] = useState<RepoWithStats[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState({
+    currentStats: false,
+    comparisonStats: false,
+    repoStats: false
+  });
   const { toast } = useToast();
   const reposPerPage = 3;
+  
+  // State for user-dependent calculations
+  const [userCreatedAt, setUserCreatedAt] = useState<Date>(new Date());
+  const [canShowWeekly, setCanShowWeekly] = useState(false);
+  const [canShowMonthly, setCanShowMonthly] = useState(false);
 
-  const userCreatedAt = user.created_at ? parseISO(user.created_at) : new Date();
-  const canShowWeekly = !isAfter(subWeeks(new Date(), 1), userCreatedAt);
-  const canShowMonthly = !isAfter(subMonths(new Date(), 1), userCreatedAt);
-
-  const fetchData = async (date: Date) => {
-    setLoading(true);
-    try {
-      const dateStr = format(date, 'yyyy-MM-dd');
-      const yesterdayStr = format(subDays(date, 1), 'yyyy-MM-dd');
-
-      // Fetch current and previous day stats in parallel
-      const [userStatsData, yesterdayStatsData, allReposData] = await Promise.all([
-        getUserStats(user.id, dateStr),
-        getUserStats(user.id, yesterdayStr).catch(() => null), // Previous day might not exist
-        getAllRepos(user.id, dateStr)
-      ]);
-
-      setUserStats(userStatsData);
-      setYesterdayStats(yesterdayStatsData);
-
-      // Transform repos data and add additional properties
-      const repoStatsData: RepoWithStats[] = allReposData.map((repo, index) => ({
-        ...repo,
-        id: `${repo.repo_full_name}-${index}`,
-        description: `Repository: ${repo.repo_name}`,
-        hasData: repo.commits > 0 || repo.lines_added > 0 || repo.lines_deleted > 0
-      }));
-
-      setRepoStats(repoStatsData);
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to fetch data for the selected date",
-        variant: "destructive",
-      });
-      // Set empty states on error
-      setUserStats({
-        user_id: user.id,
-        date: format(date, 'yyyy-MM-dd'),
-        total_commits: 0,
-        lines_added: 0,
-        lines_deleted: 0,
-        files_modified: 0,
-        summary: null,
-        highlights: null,
-        suggestions: null,
-        tomorrow_suggestions: null
-      });
-      setRepoStats([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // Calculate user-dependent values when user changes
   useEffect(() => {
-    fetchData(selectedDate);
-  }, [selectedDate]);
+    if (user?.created_at) {
+      console.log(user.created_at, "user date");
+      const createdDate = parseISO(user.created_at);
+      setUserCreatedAt(createdDate);
+      setCanShowWeekly(!isAfter(subWeeks(new Date(), 1), createdDate));
+      setCanShowMonthly(!isAfter(subMonths(new Date(), 1), createdDate));
+    }
+  }, [user?.created_at]);
+
+  // Calculate dates - we want yesterday and day before yesterday data
+  const yesterdayDate = subDays(selectedDate, 0); // selectedDate is already yesterday
+  const dayBeforeYesterdayDate = subDays(selectedDate, 1);
+
+  // Fetch user stats for yesterday and day before yesterday in parallel
+  useEffect(() => {
+    const fetchUserStats = async () => {
+      if (!user?.user_id) {
+        return;
+      }
+      
+      setLoading(prev => ({ ...prev, currentStats: true, comparisonStats: true }));
+
+      try {
+        const yesterdayDateStr = format(yesterdayDate, 'yyyy-MM-dd');
+        const dayBeforeDateStr = format(dayBeforeYesterdayDate, 'yyyy-MM-dd');
+        
+        // Fetch user stats for both dates in parallel
+        const [userStatsData, dayBeforeStatsData] = await Promise.all([
+          getUserStats(user.user_id, yesterdayDateStr).catch(() => ({
+            user_id: user.user_id,
+            date: yesterdayDateStr,
+            total_commits: 0,
+            lines_added: 0,
+            lines_deleted: 0,
+            files_modified: 0,
+            summary: null,
+            highlights: null,
+            suggestions: null,
+            tomorrow_suggestions: null
+          })),
+          getUserStats(user.user_id, dayBeforeDateStr).catch(() => null)
+        ]);
+        
+        // Set current stats (yesterday)
+        setUserStats(userStatsData);
+        
+        // Set comparison stats (day before yesterday)
+        setDayBeforeYesterdayStats(dayBeforeStatsData);
+        
+      } catch (error) {
+        console.error('Error fetching user stats:', error);
+        toast({
+          title: "Error",
+          description: "Failed to fetch user stats for the selected date",
+          variant: "destructive",
+        });
+      } finally {
+        setLoading(prev => ({ ...prev, currentStats: false, comparisonStats: false }));
+      }
+    };
+
+    fetchUserStats();
+  }, [selectedDate, user?.user_id]);
+
+  // Fetch repository stats separately for better separation of concerns
+  useEffect(() => {
+    const fetchRepoStats = async () => {
+      if (!user?.user_id) {
+        return;
+      }
+      
+      setLoading(prev => ({ ...prev, repoStats: true }));
+
+      try {
+        const yesterdayDateStr = format(yesterdayDate, 'yyyy-MM-dd');
+        const allReposData = await getAllRepos(user.user_id, yesterdayDateStr);
+        
+        // Transform and set repo stats
+        const repoStatsData: RepoWithStats[] = allReposData.map((repo, index) => ({
+          ...repo,
+          id: `${repo.repo_full_name}-${index}`,
+          description: `Repository: ${repo.repo_name}`,
+          hasData: repo.commits > 0 || repo.lines_added > 0 || repo.lines_deleted > 0
+        }));
+        setRepoStats(repoStatsData);
+        
+      } catch (error) {
+        console.error('Error fetching repo stats:', error);
+        toast({
+          title: "Error",
+          description: "Failed to fetch repository stats for the selected date",
+          variant: "destructive",
+        });
+        setRepoStats([]);
+      } finally {
+        setLoading(prev => ({ ...prev, repoStats: false }));
+      }
+    };
+
+    fetchRepoStats();
+  }, [selectedDate, user?.user_id]);
 
   const totalStats = userStats ? {
     commits: userStats.total_commits,
@@ -122,17 +177,17 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
     filesModified: userStats.files_modified,
   } : { commits: 0, additions: 0, deletions: 0, filesModified: 0 };
 
-  // Calculate percentage changes from yesterday
+  // Calculate percentage changes from day before yesterday to yesterday
   const getPercentageChange = (current: number, previous: number) => {
     if (previous === 0) return current > 0 ? 100 : 0;
     return Math.round(((current - previous) / previous) * 100);
   };
 
-  const percentageChanges = yesterdayStats ? {
-    commits: getPercentageChange(totalStats.commits, yesterdayStats.total_commits),
-    additions: getPercentageChange(totalStats.additions, yesterdayStats.lines_added),
-    deletions: getPercentageChange(totalStats.deletions, yesterdayStats.lines_deleted),
-    filesModified: getPercentageChange(totalStats.filesModified, yesterdayStats.files_modified),
+  const percentageChanges = dayBeforeYesterdayStats ? {
+    commits: getPercentageChange(totalStats.commits, dayBeforeYesterdayStats.total_commits),
+    additions: getPercentageChange(totalStats.additions, dayBeforeYesterdayStats.lines_added),
+    deletions: getPercentageChange(totalStats.deletions, dayBeforeYesterdayStats.lines_deleted),
+    filesModified: getPercentageChange(totalStats.filesModified, dayBeforeYesterdayStats.files_modified),
   } : null;
 
   const mostActiveRepo = repoStats.length > 0 ? repoStats.reduce((max, repo) => {
@@ -199,6 +254,18 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
       description: `${filter} view will be available soon`,
     });
   };
+  if (!user || !user.created_at) {
+    return (
+      <div className="space-y-8">
+        <div className="flex items-center justify-center p-8">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
+            <p className="mt-2 text-sm text-muted-foreground"> Please wait while loading data...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (  
     <div className="space-y-8">
@@ -246,7 +313,12 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                 mode="single"
                 selected={selectedDate}
                 onSelect={handleDateSelect}
-                disabled={(date) => date > subDays(new Date(), 1) || isAfter(userCreatedAt, date)}
+                disabled={(date) => 
+                  date > subDays(new Date(), 1) || // Can't select future dates or today
+                  date < userCreatedAt // Can't select dates before user creation
+                }
+                fromDate={userCreatedAt}
+                toDate={subDays(new Date(), 1)}
                 captionLayout="dropdown"
                 className="p-3 pointer-events-auto"
               />
@@ -284,18 +356,18 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
         </div>
       </div>
 
-      {/* Today's Stats */}
+      {/* Yesterday's Stats (avoiding today as data might be incomplete) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatsCard
           title="Commits"
-          value={totalStats.commits}
+          value={loading.currentStats ? "..." : totalStats.commits}
           description="across all repositories"
           icon={GitCommit}
           trend={percentageChanges ? { value: percentageChanges.commits, label: "vs previous day" } : undefined}
         />
         <StatsCard
           title="Lines Added"
-          value={totalStats.additions.toLocaleString()}
+          value={loading.currentStats ? "..." : totalStats.additions.toLocaleString()}
           description="new code written"
           icon={Plus}
           className="border-success/20"
@@ -303,7 +375,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
         />
         <StatsCard
           title="Lines Deleted"
-          value={totalStats.deletions.toLocaleString()}
+          value={loading.currentStats ? "..." : totalStats.deletions.toLocaleString()}
           description="code removed/refactored"
           icon={Minus}
           className="border-destructive/20"
@@ -311,7 +383,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
         />
         <StatsCard
           title="Files Modified"
-          value={`${totalStats.filesModified}`}
+          value={loading.currentStats ? "..." : `${totalStats.filesModified}`}
           description="total files changed"
           icon={FileText}
           trend={percentageChanges ? { value: percentageChanges.filesModified, label: "vs previous day" } : undefined}
@@ -321,10 +393,10 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
       {/* AI Summary Section */}
       <DailySummarySection 
         type="personal" 
-        summary={userStats?.summary || null}
-        highlights={userStats?.highlights || null}
-        suggestions={Array.isArray(userStats?.suggestions) ? userStats.suggestions : []}
-        tomorrowSuggestions={userStats?.tomorrow_suggestions || null}
+        summary={loading.currentStats ? null : (userStats?.summary || null)}
+        highlights={loading.currentStats ? null : (userStats?.highlights || null)}
+        suggestions={loading.currentStats ? [] : (Array.isArray(userStats?.suggestions) ? userStats.suggestions : [])}
+        tomorrowSuggestions={loading.currentStats ? null : (userStats?.tomorrow_suggestions || null)}
       />
 
       {/* Activity Chart */}
@@ -336,21 +408,28 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {/* Show simple stats instead of hourly chart since we don't have hourly data */}
-          <div className="grid grid-cols-3 gap-4 text-center">
-            <div>
-              <div className="text-2xl font-bold text-primary">{totalStats.commits}</div>
-              <div className="text-sm text-muted-foreground">Commits</div>
+          {loading.currentStats ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mr-3"></div>
+              <span className="text-muted-foreground">Loading activity data...</span>
             </div>
-            <div>
-              <div className="text-2xl font-bold text-success">+{totalStats.additions}</div>
-              <div className="text-sm text-muted-foreground">Lines Added</div>
+          ) : (
+            /* Show simple stats instead of hourly chart since we don't have hourly data */
+            <div className="grid grid-cols-3 gap-4 text-center">
+              <div>
+                <div className="text-2xl font-bold text-primary">{totalStats.commits}</div>
+                <div className="text-sm text-muted-foreground">Commits</div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-success">+{totalStats.additions}</div>
+                <div className="text-sm text-muted-foreground">Lines Added</div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-destructive">-{totalStats.deletions}</div>
+                <div className="text-sm text-muted-foreground">Lines Deleted</div>
+              </div>
             </div>
-            <div>
-              <div className="text-2xl font-bold text-destructive">-{totalStats.deletions}</div>
-              <div className="text-sm text-muted-foreground">Lines Deleted</div>
-            </div>
-          </div>
+          )}
         </CardContent>
       </Card>
 
@@ -371,10 +450,12 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           )}
         </div>
         
-        {loading ? (
+        {loading.repoStats ? (
           <div className="text-center py-8">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-            <p className="text-muted-foreground mt-2">Loading repository data...</p>
+            <p className="text-muted-foreground mt-2">
+              Loading repository data for {format(selectedDate, "MMM dd, yyyy")}...
+            </p>
           </div>
         ) : repoStats.length === 0 ? (
           <Card>
@@ -412,7 +493,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                           </span>
                         </div>
                       </div>
-                      <Link to={`/demo/repo/${encodeURIComponent(repo.repo_full_name)}`}>
+                      <Link to={`/repo/${encodeURIComponent(repo.repo_full_name)}?date=${format(selectedDate, 'yyyy-MM-dd')}`}>
                         <Button variant="default" size="sm">
                           <Eye className="h-4 w-4 mr-2" />
                           View Details

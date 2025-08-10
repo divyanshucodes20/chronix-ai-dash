@@ -37,7 +37,7 @@ export const getRepoStats = async (userId: string, repoFullName: string, date: s
     throw error;
   }
 };
-export const getAllRepos = async (userId: string,date:string) => {
+export const getAllRepos = async (userId: string, date: string) => {
   try {
     const response = await axiosInstance.get('/all/repos', {
       params: { 

@@ -1,5 +1,6 @@
 export interface User {
-  id: string;
+  user_id: string;
+  github_id: number;
   name: string;
   avatar_url: string;
   username: string;
