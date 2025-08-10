@@ -128,14 +128,8 @@ const teamMembers = [
 ];
 
 const demoActivityData = [
-  { time: "00:00", commits: 0, lines_added: 0, lines_deleted: 0 },
-  { time: "03:00", commits: 0, lines_added: 0, lines_deleted: 0 },
-  { time: "06:00", commits: 0, lines_added: 0, lines_deleted: 0 },
-  { time: "09:00", commits: 8, lines_added: 156, lines_deleted: 34 },
-  { time: "12:00", commits: 12, lines_added: 267, lines_deleted: 67 },
-  { time: "15:00", commits: 5, lines_added: 189, lines_deleted: 23 },
-  { time: "18:00", commits: 3, lines_added: 89, lines_deleted: 12 },
-  { time: "21:00", commits: 0, lines_added: 0, lines_deleted: 0 },
+  { time: "Aug 05", commits: 20, lines_added: 425, lines_deleted: 175, files_modified: 28 },
+  { time: "Aug 06", commits: 28, lines_added: 701, lines_deleted: 136, files_modified: 35 },
 ];
 
 export const Demo = () => {

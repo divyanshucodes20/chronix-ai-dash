@@ -297,13 +297,22 @@ export const Repository = () => {
                 </div>
               ) : (
                 <ActivityChart 
-                  data={[{
-                    time: format(currentDate, "HH:mm"),
-                    commits: repoCurrentStats?.commits || 0,
-                    lines_added: repoCurrentStats?.lines_added || 0,
-                    lines_deleted: repoCurrentStats?.lines_deleted || 0,
-                    files_modified: repoCurrentStats?.files_changed || 0
-                  }]}
+                  data={[
+                    {
+                      time: format(previousDate, "MMM dd"),
+                      commits: repoPreviousStats?.commits || 0,
+                      lines_added: repoPreviousStats?.lines_added || 0,
+                      lines_deleted: repoPreviousStats?.lines_deleted || 0,
+                      files_modified: repoPreviousStats?.files_changed || 0
+                    },
+                    {
+                      time: format(currentDate, "MMM dd"),
+                      commits: repoCurrentStats?.commits || 0,
+                      lines_added: repoCurrentStats?.lines_added || 0,
+                      lines_deleted: repoCurrentStats?.lines_deleted || 0,
+                      files_modified: repoCurrentStats?.files_changed || 0
+                    }
+                  ]}
                 />
               )}
             </CardContent>

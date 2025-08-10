@@ -415,13 +415,22 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
             </div>
           ) : (
             <ActivityChart 
-              data={[{
-                time: format(selectedDate, "HH:mm"),
-                commits: totalStats.commits,
-                lines_added: totalStats.additions,
-                lines_deleted: totalStats.deletions,
-                files_modified: totalStats.filesModified
-              }]}
+              data={[
+                {
+                  time: format(dayBeforeYesterdayDate, "MMM dd"),
+                  commits: dayBeforeYesterdayStats?.total_commits || 0,
+                  lines_added: dayBeforeYesterdayStats?.lines_added || 0,
+                  lines_deleted: dayBeforeYesterdayStats?.lines_deleted || 0,
+                  files_modified: dayBeforeYesterdayStats?.files_modified || 0
+                },
+                {
+                  time: format(yesterdayDate, "MMM dd"),
+                  commits: userStats?.total_commits || 0,
+                  lines_added: userStats?.lines_added || 0,
+                  lines_deleted: userStats?.lines_deleted || 0,
+                  files_modified: userStats?.files_modified || 0
+                }
+              ]}
             />
           )}
         </CardContent>

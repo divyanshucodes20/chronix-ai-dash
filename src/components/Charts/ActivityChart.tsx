@@ -1,4 +1,4 @@
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 
 interface ActivityChartProps {
   data: Array<{
@@ -14,7 +14,7 @@ export const ActivityChart = ({ data }: ActivityChartProps) => {
   return (
     <div className="h-80 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+        <LineChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
           <XAxis 
             dataKey="time" 
@@ -31,25 +31,31 @@ export const ActivityChart = ({ data }: ActivityChartProps) => {
             }}
           />
           <Legend />
-          <Bar 
+          <Line 
+            type="monotone"
             dataKey="commits" 
-            fill="hsl(var(--primary))" 
+            stroke="hsl(var(--primary))" 
+            strokeWidth={3}
+            dot={{ fill: 'hsl(var(--primary))', strokeWidth: 2, r: 6 }}
             name="Commits"
-            radius={[2, 2, 0, 0]}
           />
-          <Bar 
+          <Line 
+            type="monotone"
             dataKey="lines_added" 
-            fill="hsl(var(--success))" 
+            stroke="hsl(var(--success))" 
+            strokeWidth={3}
+            dot={{ fill: 'hsl(var(--success))', strokeWidth: 2, r: 6 }}
             name="Lines Added"
-            radius={[2, 2, 0, 0]}
           />
-          <Bar 
+          <Line 
+            type="monotone"
             dataKey="lines_deleted" 
-            fill="hsl(var(--destructive))" 
+            stroke="hsl(var(--destructive))" 
+            strokeWidth={3}
+            dot={{ fill: 'hsl(var(--destructive))', strokeWidth: 2, r: 6 }}
             name="Lines Deleted"
-            radius={[2, 2, 0, 0]}
           />
-        </BarChart>
+        </LineChart>
       </ResponsiveContainer>
     </div>
   );
