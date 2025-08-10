@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuthStore } from "@/lib/store";
 import { Navbar } from "@/components/Layout/Navbar";
@@ -25,14 +25,27 @@ export const Repository = () => {
   const [searchParams] = useSearchParams();
   const { user } = useAuthStore();
   const { toast } = useToast();
-  
+  const navigate = useNavigate();
+
   // Decode the repository name from URL parameter
   const repoFullName = name ? decodeURIComponent(name) : '';
   
   // Get date from URL parameter, fallback to yesterday if not provided
   const urlDate = searchParams.get('date');
   const selectedDate = urlDate ? new Date(urlDate) : subDays(new Date(), 1);
-  
+  if(selectedDate > new Date() || selectedDate < new Date(user.created_at)) {
+    toast({
+      title: "Invalid Date",
+      description: "Selected date is invalid",
+      variant: "destructive",
+    });
+    navigate("/dashboard");
+    return;
+  }
+  const selectedDateStr = urlDate
+  ? format(new Date(urlDate), 'yyyy-MM-dd')
+  : format(subDays(new Date(), 1), 'yyyy-MM-dd');
+
   // State for API data
   const [repoCurrentStats, setRepoCurrentStats] = useState(null);
   const [repoPreviousStats, setRepoPreviousStats] = useState(null);
@@ -68,13 +81,6 @@ export const Repository = () => {
         
         setRepoCurrentStats(currentStats);
         setRepoPreviousStats(previousStats);
-        
-        if (currentStats) {
-          toast({
-            title: "Success",
-            description: `Loaded repository stats for ${repoFullName}`,
-          });
-        }
       } catch (error) {
         console.error('Error fetching repository stats:', error);
         toast({
@@ -88,7 +94,7 @@ export const Repository = () => {
     };
 
     fetchRepoStats();
-  }, [repoFullName, user?.user_id, selectedDate]);
+  }, [repoFullName, user?.user_id, selectedDateStr]);
 
   // Use real data if available, otherwise fall back to mock data
   const isLoadingAny = loading.currentStats || loading.comparisonStats;
@@ -102,7 +108,7 @@ export const Repository = () => {
           <div className="flex items-center justify-center py-8">
             <div className="text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-              <p className="mt-2 text-sm text-muted-foreground">Loading user data...</p>
+              <p className="mt-2 text-sm text-muted-foreground">Loading data...</p>
             </div>
           </div>
         </main>
