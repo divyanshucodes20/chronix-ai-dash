@@ -5,19 +5,44 @@ import { Brain, GitCommit, BarChart3, Calendar, Sparkles } from "lucide-react";
 
 interface PostLoginLoadingProps {
   onComplete: () => void;
-  backendComplete: boolean;
+  backendComplete: boolean; // New prop to track backend
 }
 
 export const PostLoginLoading = ({ onComplete, backendComplete }: PostLoginLoadingProps) => {
   const [progress, setProgress] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
 
-  const steps = [
-    { icon: GitCommit, title: "Analyzing your repositories", duration: 2000 },
-    { icon: BarChart3, title: "Processing daily statistics", duration: 2000 },
-    { icon: Brain, title: "Generating AI insights", duration: 2000 },
-    { icon: Calendar, title: "Preparing your dashboard", duration: 2000 },
-    { icon: Sparkles, title: "Almost ready!", duration: 2000 },
+   const steps = [
+    { 
+      icon: GitCommit, 
+      title: "Analyzing your repositories", 
+      description: "Scanning commit history and code changes",
+      duration: 19000 
+    },
+    { 
+      icon: BarChart3, 
+      title: "Processing daily statistics", 
+      description: "Calculating productivity metrics and trends",
+      duration: 19000 // duration=19000 means 19 seconds
+    },
+    { 
+      icon: Brain, 
+      title: "Generating AI insights", 
+      description: "Creating personalized recommendations",
+      duration: 19000 
+    },
+    { 
+      icon: Calendar, 
+      title: "Preparing your dashboard", 
+      description: "Setting up your productivity timeline",
+      duration: 19000 
+    },
+    { 
+      icon: Sparkles, 
+      title: "Almost ready!", 
+      description: "Finalizing your experience",
+      duration: 19000 
+    }
   ];
 
   useEffect(() => {
@@ -53,7 +78,7 @@ export const PostLoginLoading = ({ onComplete, backendComplete }: PostLoginLoadi
     };
   }, []);
 
-  // Navigate immediately when backend is complete
+  // Navigate immediately if backend completes
   useEffect(() => {
     if (backendComplete) {
       setProgress(100);
@@ -62,7 +87,7 @@ export const PostLoginLoading = ({ onComplete, backendComplete }: PostLoginLoadi
   }, [backendComplete, onComplete]);
 
   const currentStepData = steps[currentStep] || steps[steps.length - 1];
-  const CurrentIcon = currentStepData.icon;
+  const CurrentIcon = currentStepData.icon || Brain;
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-background to-primary/5">
@@ -85,6 +110,7 @@ export const PostLoginLoading = ({ onComplete, backendComplete }: PostLoginLoadi
               <CurrentIcon className="h-10 w-10 text-primary animate-pulse" />
             </div>
             <h3 className="font-semibold text-lg">{currentStepData.title}</h3>
+            <p className="text-sm text-muted-foreground">{currentStepData.description}</p>
           </div>
 
           <div className="space-y-2">
