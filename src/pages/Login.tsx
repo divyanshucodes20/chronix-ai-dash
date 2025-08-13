@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Github, BarChart3, Users, GitBranch, Plus, Loader2, ArrowLeft } from "lucide-react";
@@ -6,35 +6,54 @@ import heroBg from "@/assets/hero-bg.jpg";
 import { PATLoginModal } from "@/components/Auth/PATLoginModal";
 import { authAPI } from "@/services/api";
 import { useToast } from "@/components/ui/use-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { PostLoginLoading } from "@/components/Loading/PostLoginLoading";
 
 export const Login = () => {
   const [showPATModal, setShowPATModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const navigate = useNavigate();
 
-  if (isLoading) {
-    return <PostLoginLoading onComplete={() => setIsLoading(false)} />;
-  }
-
-  const handleGitHubLogin = () => {
+  const handleGitHubLogin = async () => {
     try {
       setIsLoading(true);
-      authAPI.handleGitHubLogin();
+      // Start a timer for 1 minute
+      timerRef.current = setTimeout(() => {
+        setIsLoading(false);
+      }, 60000);
+
+      await authAPI.handleGitHubLogin(); // If this is async, await it
+
+      // If API finishes before 1 min, clear timer and set loading false
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      setIsLoading(false);
+      navigate("/dashboard");
     } catch (error) {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      setIsLoading(false);
       toast({
         title: "Login Failed",
         description: "Unable to login with GitHub. Please try again.",
         variant: "destructive",
       });
-      setIsLoading(false);
     }
   };
 
   const handleEnhancedAccess = () => {
     setShowPATModal(true);
   };
+
+  if (isLoading) {
+    return <PostLoginLoading  onComplete={() => navigate("/dashboard")}/>;
+  }
 
   return (
 
