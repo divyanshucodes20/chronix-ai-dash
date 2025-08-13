@@ -71,7 +71,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
     if (user?.created_at) {
       console.log(user.created_at, "user date");
       const createdDate = parseISO(user.created_at);
-      setUserCreatedAt(createdDate);
+      setUserCreatedAt(subDays(createdDate, 1)); // Set user created date to day before
       setCanShowWeekly(!isAfter(subWeeks(new Date(), 1), createdDate));
       setCanShowMonthly(!isAfter(subMonths(new Date(), 1), createdDate));
     }
@@ -314,8 +314,8 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                 selected={selectedDate}
                 onSelect={handleDateSelect}
                 disabled={(date) => 
-                  date > subDays(new Date(), 1) || // Can't select future dates or today
-                  date < userCreatedAt // Can't select dates before user creation
+                  date > subDays(new Date(), 1) || 
+                  date < userCreatedAt
                 }
                 fromDate={userCreatedAt}
                 toDate={subDays(new Date(), 1)}

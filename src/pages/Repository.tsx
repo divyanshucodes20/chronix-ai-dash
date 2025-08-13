@@ -35,15 +35,22 @@ export const Repository = () => {
   
   // Get date from URL parameter, fallback to yesterday if not provided
   const urlDate = searchParams.get('date');
-  const selectedDate = urlDate ? new Date(urlDate) : subDays(new Date(), 1);
-  if(selectedDate > new Date() || selectedDate < new Date(user.created_at)) {
+  function normalizeDate(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+  const minValidDate = user?.created_at ? subDays(normalizeDate(new Date(user.created_at)), 1) : null;
+  const selectedDate = urlDate ? normalizeDate(new Date(urlDate)) : subDays(normalizeDate(new Date()), 1);
+
+  if (
+    minValidDate && (selectedDate < minValidDate || selectedDate > normalizeDate(new Date()))
+  ) {
     toast({
       title: "Invalid Date",
       description: "Selected date is invalid",
       variant: "destructive",
     });
     navigate("/dashboard");
-    return;
+    return null;
   }
   const selectedDateStr = urlDate
   ? format(new Date(urlDate), 'yyyy-MM-dd')

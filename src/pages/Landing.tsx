@@ -9,11 +9,14 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Github, Users, BarChart3, Clock, Shield, Mail, MessageSquare, Zap, GitBranch, TrendingUp, Menu } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import heroImage from "@/assets/hero-bg.jpg";
+import { useAuthStore } from "@/lib/store";
 
 export const Landing = () => {
+    const { user } = useAuthStore();
+    const navigate = useNavigate();
   const [feedbackData, setFeedbackData] = useState({
     name: "",
     email: "",
@@ -43,6 +46,11 @@ export const Landing = () => {
       message: ""
     });
   };
+  useEffect(() => {
+    if(user) {
+      navigate("/dashboard");
+    }
+  }, [user, navigate]);
 
   return (
     <div className="min-h-screen bg-background">

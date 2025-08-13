@@ -7,24 +7,30 @@ import { PATLoginModal } from "@/components/Auth/PATLoginModal";
 import { authAPI } from "@/services/api";
 import { useToast } from "@/components/ui/use-toast";
 import { Link } from "react-router-dom";
+import { PostLoginLoading } from "@/components/Loading/PostLoginLoading";
 
 export const Login = () => {
   const [showPATModal, setShowPATModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
-const handleGitHubLogin = () => {
-  try {
-    setIsLoading(true);
-    authAPI.handleGitHubLogin();
-  } catch (error) {
-    toast({
-      title: "Login Failed",
-      description: "Unable to login with GitHub. Please try again.",
-      variant: "destructive",
-    });
-    setIsLoading(false);
+
+  if (isLoading) {
+    return <PostLoginLoading onComplete={() => setIsLoading(false)} />;
   }
-};
+
+  const handleGitHubLogin = () => {
+    try {
+      setIsLoading(true);
+      authAPI.handleGitHubLogin();
+    } catch (error) {
+      toast({
+        title: "Login Failed",
+        description: "Unable to login with GitHub. Please try again.",
+        variant: "destructive",
+      });
+      setIsLoading(false);
+    }
+  };
 
   const handleEnhancedAccess = () => {
     setShowPATModal(true);
