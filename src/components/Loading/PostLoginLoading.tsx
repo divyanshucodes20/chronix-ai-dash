@@ -16,31 +16,31 @@ export const PostLoginLoading = ({ onComplete }: PostLoginLoadingProps) => {
       icon: GitCommit, 
       title: "Analyzing your repositories", 
       description: "Scanning commit history and code changes",
-      duration: 2000 
+      duration: 12000 // 12 seconds
     },
     { 
       icon: BarChart3, 
       title: "Processing daily statistics", 
       description: "Calculating productivity metrics and trends",
-      duration: 3000 
+      duration: 12000 // 12 seconds
     },
     { 
       icon: Brain, 
       title: "Generating AI insights", 
       description: "Creating personalized recommendations",
-      duration: 2500 
+      duration: 12000 // 12 seconds
     },
     { 
       icon: Calendar, 
       title: "Preparing your dashboard", 
       description: "Setting up your productivity timeline",
-      duration: 1500 
+      duration: 12000 // 12 seconds
     },
     { 
       icon: Sparkles, 
       title: "Almost ready!", 
       description: "Finalizing your experience",
-      duration: 1000 
+      duration: 12000 // 12 seconds
     }
   ];
 
