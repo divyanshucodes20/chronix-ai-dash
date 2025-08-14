@@ -15,7 +15,7 @@ export const Login = () => {
   const { toast } = useToast();
 
   if (isLoading) {
-    return <PostLoginLoading onComplete={() => setIsLoading(false)} />;
+    return <PostLoginLoading />;
   }
 
   const handleGitHubLogin = () => {
