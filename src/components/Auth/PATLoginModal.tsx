@@ -10,6 +10,7 @@ import { authAPI } from "@/services/api";
 import { useAuthStore } from "@/lib/store";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import { PostLoginLoading } from "@/components/Loading/PostLoginLoading";
 
 interface PATLoginModalProps {
   open: boolean;
@@ -62,6 +63,10 @@ export const PATLoginModal = ({ open, onOpenChange }: PATLoginModalProps) => {
     { name: "read:user", description: "Basic profile data (username, name, avatar)" },
     { name: "user:email", description: "Your verified email address" }
   ];
+
+  if (isLoading) {
+    return <PostLoginLoading />;
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
