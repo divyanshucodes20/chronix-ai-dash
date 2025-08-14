@@ -132,8 +132,8 @@ export const Landing = () => {
             Transform Your GitHub Productivity
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            ChronixAI provides intelligent insights into your development workflow with AI-powered analytics, 
-            team collaboration metrics, and actionable recommendations to boost your coding productivity.
+            ChronixAI writes your daily work summaries to Google Sheets and Notion automatically. 
+            Get AI-powered insights into your development workflow with intelligent analytics and productivity tracking.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/login">
@@ -183,9 +183,9 @@ export const Landing = () => {
             <Card>
               <CardHeader>
                 <Zap className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>AI-Powered Summaries</CardTitle>
+                <CardTitle>Auto-Export to Google Sheets & Notion</CardTitle>
                 <CardDescription>
-                  Get intelligent recommendations and automated summaries of your development activity
+                  Daily work summaries automatically written to your Google Sheets and Notion databases
                 </CardDescription>
               </CardHeader>
             </Card>

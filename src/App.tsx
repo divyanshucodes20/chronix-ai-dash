@@ -9,6 +9,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { Repository } from "./pages/Repository";
 import { Team } from "./pages/Team";
 import { Demo } from "./pages/Demo";
+import { Integrations } from "./pages/Integrations";
 // import { OAuthCallback } from "./pages/OAuthCallback";
 import NotFound from "./pages/NotFound";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -49,6 +50,7 @@ const App = () => {
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/repo/:name" element={<ProtectedRoute><Repository /></ProtectedRoute>} />
           <Route path="/team" element={<ProtectedRoute><Team /></ProtectedRoute>} />
+          <Route path="/integrations" element={<ProtectedRoute><Integrations /></ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </TooltipProvider>

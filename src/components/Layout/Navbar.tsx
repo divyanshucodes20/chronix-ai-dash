@@ -1,7 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Github, BarChart3, Users,  LogOut } from "lucide-react";
+import { Github, BarChart3, Users, LogOut, Settings } from "lucide-react";
 import { useAuthStore } from "@/lib/store";
 import { Link, useLocation } from "react-router-dom";
 import { authAPI } from "@/services/api";
@@ -38,12 +38,16 @@ export const Navbar = () => {
               Dashboard
             </Button>
           </Link>
-          {/* <Link to="/team"> */}
-            <Button variant="ghost" size="sm" disabled>
-              <Users className="h-4 w-4 mr-2" />
-              Team(Coming Soon)
+          <Link to="/integrations">
+            <Button variant="ghost" size="sm" className={location.pathname === '/integrations' ? 'bg-primary/10 text-primary' : ''}>
+              <Settings className="h-4 w-4 mr-2" />
+              Integrations
             </Button>
-          {/* </Link> */}
+          </Link>
+          <Button variant="ghost" size="sm" disabled>
+            <Users className="h-4 w-4 mr-2" />
+            Team(Coming Soon)
+          </Button>
         </nav>
 
         <div className="flex items-center space-x-4">

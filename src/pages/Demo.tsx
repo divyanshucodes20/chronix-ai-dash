@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
@@ -24,10 +24,14 @@ import {
   GitBranch,
   ArrowLeft,
   Brain,
-  CheckCircle
+  CheckCircle,
+  FileSpreadsheet,
+  BookOpen,
+  Loader2
 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 // Demo user data
 const demoUser = {
@@ -132,10 +136,42 @@ const demoActivityData = [
   { time: "Aug 06", commits: 28, lines_added: 701, lines_deleted: 136, files_modified: 35 },
 ];
 
+// Demo integration states
+const useDemoIntegrations = () => {
+  const [isConnected, setIsConnected] = useState({ google: false, notion: false });
+  const [isLoading, setIsLoading] = useState({ google: false, notion: false });
+  const { toast } = useToast();
+
+  const connectDemo = async (service: 'google' | 'notion') => {
+    setIsLoading(prev => ({ ...prev, [service]: true }));
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    setIsConnected(prev => ({ ...prev, [service]: true }));
+    setIsLoading(prev => ({ ...prev, [service]: false }));
+    
+    toast({
+      title: `${service === 'google' ? 'Google Sheets' : 'Notion'} Connected! (Demo)`,
+      description: "This is a demo - no real connection was made",
+    });
+  };
+
+  const exportDemo = async (service: 'google' | 'notion') => {
+    toast({
+      title: `Exported to ${service === 'google' ? 'Google Sheets' : 'Notion'}! (Demo)`,
+      description: "Demo export - no real data was exported",
+    });
+  };
+
+  return { isConnected, isLoading, connectDemo, exportDemo };
+};
+
 export const Demo = () => {
   const { repoId } = useParams();
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [viewMode, setViewMode] = useState<"developer" | "team">("developer");
+  const { isConnected, isLoading, connectDemo, exportDemo } = useDemoIntegrations();
 
   // If viewing specific repo
   if (repoId) {
@@ -476,6 +512,129 @@ export const Demo = () => {
                 </CardHeader>
                 <CardContent>
                   <ActivityChart data={demoActivityData} />
+                </CardContent>
+              </Card>
+
+              {/* Demo Integrations Section */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Brain className="h-5 w-5 mr-2 text-primary" />
+                    Demo Integrations
+                  </CardTitle>
+                  <CardDescription>
+                    Try connecting to Google Sheets and Notion (Demo Mode - No real connections)
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {/* Google Sheets Demo */}
+                    <div className="space-y-3 p-4 border rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        <FileSpreadsheet className="h-5 w-5 text-green-600" />
+                        <h4 className="font-medium">Google Sheets</h4>
+                        {isConnected.google && <CheckCircle className="h-4 w-4 text-green-600" />}
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Export daily summaries to Google Sheets automatically
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <Button 
+                          variant={isConnected.google ? "outline" : "default"}
+                          size="sm"
+                          onClick={() => connectDemo('google')}
+                          disabled={isConnected.google || isLoading.google}
+                          className="flex-1"
+                        >
+                          {isLoading.google ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          ) : isConnected.google ? (
+                            <CheckCircle className="h-4 w-4 mr-2" />
+                          ) : (
+                            <FileSpreadsheet className="h-4 w-4 mr-2" />
+                          )}
+                          {isConnected.google ? "Connected" : "Connect Google Sheets (Demo)"}
+                        </Button>
+                        {isConnected.google && (
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => exportDemo('google')}
+                          >
+                            Export Demo
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Notion Demo */}
+                    <div className="space-y-3 p-4 border rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        <BookOpen className="h-5 w-5 text-blue-600" />
+                        <h4 className="font-medium">Notion</h4>
+                        {isConnected.notion && <CheckCircle className="h-4 w-4 text-green-600" />}
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Export daily summaries to Notion database automatically
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <Button 
+                          variant={isConnected.notion ? "outline" : "default"}
+                          size="sm"
+                          onClick={() => connectDemo('notion')}
+                          disabled={isConnected.notion || isLoading.notion}
+                          className="flex-1"
+                        >
+                          {isLoading.notion ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          ) : isConnected.notion ? (
+                            <CheckCircle className="h-4 w-4 mr-2" />
+                          ) : (
+                            <BookOpen className="h-4 w-4 mr-2" />
+                          )}
+                          {isConnected.notion ? "Connected" : "Connect Notion (Demo)"}
+                        </Button>
+                        {isConnected.notion && (
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => exportDemo('notion')}
+                          >
+                            Export Demo
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Summary Preview */}
+                  <div className="p-4 bg-muted/20 rounded-lg">
+                    <h5 className="font-medium mb-3">Summary Preview (What gets exported)</h5>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Date:</span>
+                        <span>{new Date().toLocaleDateString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Commits:</span>
+                        <span>{totalStats.commits}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Lines Added:</span>
+                        <span className="text-green-600">+{totalStats.additions}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Lines Deleted:</span>
+                        <span className="text-red-600">-{totalStats.deletions}</span>
+                      </div>
+                      <div className="mt-3 pt-3 border-t">
+                        <span className="font-medium">Summary:</span>
+                        <p className="mt-1 text-muted-foreground">
+                          Great productivity today with significant progress on payment infrastructure and analytics platform.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
 
