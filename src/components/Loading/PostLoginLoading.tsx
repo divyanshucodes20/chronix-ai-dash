@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Brain, GitCommit, BarChart3, Calendar, Sparkles } from "lucide-react";
@@ -10,37 +10,38 @@ interface PostLoginLoadingProps {
 export const PostLoginLoading = ({ onComplete }: PostLoginLoadingProps) => {
   const [progress, setProgress] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const steps = [
     { 
       icon: GitCommit, 
       title: "Analyzing your repositories", 
       description: "Scanning commit history and code changes",
-      duration: 12000 // 12 seconds
+      duration: 2000 
     },
     { 
       icon: BarChart3, 
       title: "Processing daily statistics", 
       description: "Calculating productivity metrics and trends",
-      duration: 12000 // 12 seconds
+      duration: 3000 
     },
     { 
       icon: Brain, 
       title: "Generating AI insights", 
       description: "Creating personalized recommendations",
-      duration: 12000 // 12 seconds
+      duration: 2500 
     },
     { 
       icon: Calendar, 
       title: "Preparing your dashboard", 
       description: "Setting up your productivity timeline",
-      duration: 12000 // 12 seconds
+      duration: 1500 
     },
     { 
       icon: Sparkles, 
       title: "Almost ready!", 
       description: "Finalizing your experience",
-      duration: 12000 // 12 seconds
+      duration: 1000 
     }
   ];
 
@@ -80,6 +81,22 @@ export const PostLoginLoading = ({ onComplete }: PostLoginLoadingProps) => {
       clearTimeout(stepTimeout);
     };
   }, [onComplete]);
+
+  useEffect(() => {
+    const duration = 90 * 1000; // 90 seconds
+    const steps = 180; // update every 0.5s
+    const increment = 100 / steps;
+    let current = 0;
+
+    intervalRef.current = setInterval(() => {
+      current += increment;
+      setProgress(Math.min(current, 100));
+    }, duration / steps);
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
 
   const currentStepData = steps[currentStep];
   const CurrentIcon = currentStepData?.icon || Brain;
