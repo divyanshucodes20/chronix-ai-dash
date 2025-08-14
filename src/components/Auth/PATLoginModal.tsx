@@ -15,9 +15,11 @@ import { PostLoginLoading } from "@/components/Loading/PostLoginLoading";
 interface PATLoginModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onLoadingStart?: () => void;
 }
 
-export const PATLoginModal = ({ open, onOpenChange }: PATLoginModalProps) => {
+
+export const PATLoginModal = ({ open, onOpenChange, onLoadingStart }: PATLoginModalProps) => {
   const [pat, setPat] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuthStore();
@@ -25,37 +27,34 @@ export const PATLoginModal = ({ open, onOpenChange }: PATLoginModalProps) => {
   const { toast } = useToast();
 
   const handlePATLogin = async () => {
-    if (!pat.trim()) {
-      toast({
-        title: "Error",
-        description: "Please enter your Personal Access Token",
-        variant: "destructive",
-      });
-      return;
-    }
+  if (!pat.trim()) {
+    toast({
+      title: "Error",
+      description: "Please enter your Personal Access Token",
+      variant: "destructive",
+    });
+    return;
+  }
 
-    setIsLoading(true);
-    try {
-      await authAPI.loginWithPAT(pat);
-      const userProfile = await authAPI.getCurrentUser();
-      
-      login(userProfile);
-      toast({
-        title: "Success",
-        description: "Authenticated successfully with PAT",
-      });
-      onOpenChange(false);
-      navigate("/dashboard");
-    } catch (error) {
-      toast({
-        title: "Authentication Failed",
-        description: error,
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  setIsLoading(true);
+  onLoadingStart?.();
+
+  try {
+    await authAPI.loginWithPAT(pat);
+    const userProfile = await authAPI.getCurrentUser();
+    login(userProfile);
+    toast({ title: "Success", description: "Authenticated successfully with PAT" });
+    onOpenChange(false);
+    navigate("/dashboard");
+  } catch (error) {
+    toast({
+      title: "Authentication Failed",
+      description: String(error),
+      variant: "destructive",
+    });
+    setIsLoading(false);
+  }
+};
 
   const scopes = [
     { name: "repo", description: "Read access to your repositories (commits, PRs, diffs)" },

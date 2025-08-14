@@ -203,6 +203,7 @@ export const Login = () => {
       <PATLoginModal 
         open={showPATModal} 
         onOpenChange={setShowPATModal} 
+        onLoadingStart={() => setIsLoading(true)}
       />
     </div>
   );
