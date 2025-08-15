@@ -136,42 +136,10 @@ const demoActivityData = [
   { time: "Aug 06", commits: 28, lines_added: 701, lines_deleted: 136, files_modified: 35 },
 ];
 
-// Demo integration states
-const useDemoIntegrations = () => {
-  const [isConnected, setIsConnected] = useState({ google: false, notion: false });
-  const [isLoading, setIsLoading] = useState({ google: false, notion: false });
-  const { toast } = useToast();
-
-  const connectDemo = async (service: 'google' | 'notion') => {
-    setIsLoading(prev => ({ ...prev, [service]: true }));
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsConnected(prev => ({ ...prev, [service]: true }));
-    setIsLoading(prev => ({ ...prev, [service]: false }));
-    
-    toast({
-      title: `${service === 'google' ? 'Google Sheets' : 'Notion'} Connected! (Demo)`,
-      description: "This is a demo - no real connection was made",
-    });
-  };
-
-  const exportDemo = async (service: 'google' | 'notion') => {
-    toast({
-      title: `Exported to ${service === 'google' ? 'Google Sheets' : 'Notion'}! (Demo)`,
-      description: "Demo export - no real data was exported",
-    });
-  };
-
-  return { isConnected, isLoading, connectDemo, exportDemo };
-};
-
 export const Demo = () => {
   const { repoId } = useParams();
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [viewMode, setViewMode] = useState<"developer" | "team">("developer");
-  const { isConnected, isLoading, connectDemo, exportDemo } = useDemoIntegrations();
 
   // If viewing specific repo
   if (repoId) {
