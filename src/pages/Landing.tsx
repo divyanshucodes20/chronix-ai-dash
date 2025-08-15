@@ -13,6 +13,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import heroImage from "@/assets/hero-bg.jpg";
 import { useAuthStore } from "@/lib/store";
+import { useToast } from "@/hooks/use-toast";
 
 export const Landing = () => {
     const { user } = useAuthStore();
@@ -33,18 +34,30 @@ export const Landing = () => {
     }));
   };
 
-  const handleShareFeedback = () => {
-    // TODO: Implement feedback submission logic
-    console.log("Feedback data:", feedbackData);
-    setIsModalOpen(false);
-    // Reset form
-    setFeedbackData({
-      name: "",
-      email: "",
-      feedbackType: "",
-      subject: "",
-      message: ""
-    });
+  const { toast } = useToast();
+  const handleShareFeedback = async () => {
+    try {
+      const { submitFeedback } = await import("@/services/apiServices");
+      await submitFeedback({
+        name: feedbackData.name,
+        email: feedbackData.email,
+        feedback_type: feedbackData.feedbackType,
+        subject: feedbackData.subject,
+        message: feedbackData.message
+      });
+      toast({ title: "Feedback", description: "Feedback submitted successfully!", variant: "default" });
+    } catch (err) {
+      toast({ title: "Feedback Error", description: "Failed to submit feedback.", variant: "destructive" });
+    } finally {
+      setIsModalOpen(false);
+      setFeedbackData({
+        name: "",
+        email: "",
+        feedbackType: "",
+        subject: "",
+        message: ""
+      });
+    }
   };
   useEffect(() => {
     if(user) {
@@ -132,8 +145,9 @@ export const Landing = () => {
             Transform Your GitHub Productivity
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            ChronixAI writes your daily work summaries to Google Sheets and Notion automatically. 
-            Get AI-powered insights into your development workflow with intelligent analytics and productivity tracking.
+            ChronixAI delivers AI-powered analytics and daily work summaries for your GitHub activity. 
+            Get actionable insights, productivity tracking, and repository health reports—directly in your dashboard and via weekly/monthly email reports. 
+            No integrations required. Just connect your GitHub and start optimizing your workflow.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/login">
@@ -165,36 +179,36 @@ export const Landing = () => {
             <Card>
               <CardHeader>
                 <BarChart3 className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Real-time Analytics</CardTitle>
+                <CardTitle>Daily GitHub Analytics</CardTitle>
                 <CardDescription>
-                  Track commits, pull requests, and code changes across all repositories with live insights
+                  Track commits, files, and code changes across all repositories with AI-generated daily summaries and trends.
                 </CardDescription>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader>
                 <Users className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Team Dashboard</CardTitle>
+                <CardTitle>Team & Individual Insights</CardTitle>
                 <CardDescription>
-                  Monitor team productivity, collaboration patterns, and identify workflow bottlenecks
+                  Monitor productivity, collaboration, and workflow patterns for yourself or your team. Identify bottlenecks and growth areas.
                 </CardDescription>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader>
                 <Zap className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Get Monthly & Weekly Email Reports</CardTitle>
+                <CardTitle>Email Reports</CardTitle>
                 <CardDescription>
-                  Receive your work summaries and productivity insights directly in your inbox every week and month.
+                  Receive your work summaries, productivity insights, and repository analytics directly in your inbox every week and month.
                 </CardDescription>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader>
                 <Clock className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Time Tracking</CardTitle>
+                <CardTitle>Activity Breakdown</CardTitle>
                 <CardDescription>
-                  Understand where your time goes with detailed breakdowns of coding sessions
+                  Understand your daily coding activity with breakdowns of commits, lines changed, and files modified.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -202,9 +216,9 @@ export const Landing = () => {
               {/* Add feature of repo-wise insights and analytics */}
               <CardHeader>
                 <GitBranch className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Repository Insights</CardTitle>
+                <CardTitle>Repository Analytics</CardTitle>
                 <CardDescription>
-                  Analyze repository health, activity trends, and contribution patterns
+                  Analyze repository health, activity trends, and contribution patterns. View summaries and highlights for each repo.
                 </CardDescription>
               </CardHeader>
               {/* <CardHeader>
@@ -218,9 +232,9 @@ export const Landing = () => {
             <Card>
               <CardHeader>
                 <TrendingUp className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Growth Metrics</CardTitle>
+                <CardTitle>Growth Metrics & Suggestions</CardTitle>
                 <CardDescription>
-                  Track your development growth and identify areas for improvement
+                  Track your development growth, review AI-generated suggestions, and identify areas for improvement every day.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -369,9 +383,7 @@ export const Landing = () => {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button variant="outline" className="w-full">
-                    hello@chronixai.com
-                  </Button>
+                  <Link to="mailto:tjis20922@gmail.com">Send Email</Link>
                 </CardContent>
               </Card>
               <Card className="text-center">
@@ -496,8 +508,7 @@ export const Landing = () => {
               <h4 className="font-semibold mb-4">Product</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="#features" className="hover:text-foreground transition-colors">Features</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">Pricing</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">Demo</a></li>
+                <li><a href="/demo" className="hover:text-foreground transition-colors">Demo</a></li>
               </ul>
             </div>
             <div>
@@ -505,7 +516,6 @@ export const Landing = () => {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="#about" className="hover:text-foreground transition-colors">About</a></li>
                 <li><a href="#contact" className="hover:text-foreground transition-colors">Contact</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">Blog</a></li>
               </ul>
             </div>
             <div>

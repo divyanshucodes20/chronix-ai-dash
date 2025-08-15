@@ -1,3 +1,17 @@
+// Invite User API
+export const inviteUser = async (invite: { name: string; email: string }) => {
+  return axiosInstance.post('/invite/user', invite);
+};
+// Feedback API
+export const submitFeedback = async (feedback: {
+  name: string;
+  email: string;
+  feedback_type: string;
+  subject: string;
+  message: string;
+}) => {
+  return axiosInstance.post('/feedback', feedback);
+};
 import axiosInstance from './axiosInstance';
 
 // API Services for backend integration

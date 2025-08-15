@@ -46,6 +46,66 @@ interface RepoWithStats extends AllReposResponse {
 }
 
 export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
+  // Invite a Friend form state
+  const [inviteData, setInviteData] = useState({ name: "", email: "" });
+  const [isInviting, setIsInviting] = useState(false);
+
+  const handleInviteInputChange = (field: string, value: string) => {
+    setInviteData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleInviteUser = async () => {
+    setIsInviting(true);
+    try {
+      const { inviteUser } = await import("@/services/apiServices");
+      await inviteUser({ name: inviteData.name, email: inviteData.email });
+      toast({ title: "Invite Sent", description: "Your invitation has been sent!", variant: "default" });
+      setInviteData({ name: "", email: "" });
+    } catch (err) {
+      toast({ title: "Invite Error", description: "Failed to send invite.", variant: "destructive" });
+    } finally {
+      setIsInviting(false);
+    }
+  };
+  // Feedback form state
+  const [feedbackData, setFeedbackData] = useState({
+    name: user?.name || "",
+    email: user?.email || "",
+    feedbackType: "",
+    subject: "",
+    message: ""
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleInputChange = (field: string, value: string) => {
+    setFeedbackData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmitFeedback = async () => {
+    setIsSubmitting(true);
+    try {
+      const { submitFeedback } = await import("@/services/apiServices");
+      await submitFeedback({
+        name: feedbackData.name,
+        email: feedbackData.email,
+        feedback_type: feedbackData.feedbackType,
+        subject: feedbackData.subject,
+        message: feedbackData.message
+      });
+      toast({ title: "Feedback", description: "Feedback submitted successfully!", variant: "default" });
+      setFeedbackData({
+        name: user?.name || "",
+        email: user?.email || "",
+        feedbackType: "",
+        subject: "",
+        message: ""
+      });
+    } catch (err) {
+      toast({ title: "Feedback Error", description: "Failed to submit feedback.", variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   // Use yesterday's date since stats are collected at 11 PM daily
   const [selectedDate, setSelectedDate] = useState<Date>(subDays(new Date(), 1));
   const [timeFilter, setTimeFilter] = useState<'daily' | 'weekly' | 'monthly'>('daily');
@@ -269,6 +329,27 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
 
   return (  
     <div className="space-y-8">
+      {/* Invite a Friend Section */}
+      <div className="mt-8 border-t pt-8">
+        <h2 className="text-2xl font-bold mb-4">Invite a Friend</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">Friend's Name</label>
+            <input type="text" className="w-full px-3 py-2 border rounded" value={inviteData.name} onChange={e => handleInviteInputChange("name", e.target.value)} />
+          </div>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">Friend's Email</label>
+            <input type="email" className="w-full px-3 py-2 border rounded" value={inviteData.email} onChange={e => handleInviteInputChange("email", e.target.value)} />
+          </div>
+        </div>
+        <button
+          className="mt-4 px-6 py-2 bg-primary text-white rounded disabled:opacity-50"
+          onClick={handleInviteUser}
+          disabled={isInviting || !inviteData.name || !inviteData.email}
+        >
+          {isInviting ? "Sending..." : "Send Invite"}
+        </button>
+      </div>
       {/* Header */}
       <div className="flex items-center space-x-4">
         <img 
@@ -577,6 +658,46 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           </>
         )}
       </div>
+    {/* Feedback Form at bottom */}
+    <div className="mt-12 border-t pt-8">
+      <h2 className="text-2xl font-bold mb-4">Send Feedback</h2>
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="space-y-2">
+          <label className="block text-sm font-medium">Name</label>
+          <input type="text" className="w-full px-3 py-2 border rounded" value={feedbackData.name} onChange={e => handleInputChange("name", e.target.value)} />
+        </div>
+        <div className="space-y-2">
+          <label className="block text-sm font-medium">Email</label>
+          <input type="email" className="w-full px-3 py-2 border rounded" value={feedbackData.email} onChange={e => handleInputChange("email", e.target.value)} />
+        </div>
+      </div>
+      <div className="space-y-2 mt-4">
+        <label className="block text-sm font-medium">Feedback Type</label>
+        <select className="w-full px-3 py-2 border rounded" value={feedbackData.feedbackType} onChange={e => handleInputChange("feedbackType", e.target.value)}>
+          <option value="">Select type</option>
+          <option value="bug">Bug Report</option>
+          <option value="feature">Feature Request</option>
+          <option value="improvement">Improvement Suggestion</option>
+          <option value="general">General Feedback</option>
+          <option value="support">Support Question</option>
+        </select>
+      </div>
+      <div className="space-y-2 mt-4">
+        <label className="block text-sm font-medium">Subject</label>
+        <input type="text" className="w-full px-3 py-2 border rounded" value={feedbackData.subject} onChange={e => handleInputChange("subject", e.target.value)} />
+      </div>
+      <div className="space-y-2 mt-4">
+        <label className="block text-sm font-medium">Message</label>
+        <textarea className="w-full px-3 py-2 border rounded min-h-[100px]" value={feedbackData.message} onChange={e => handleInputChange("message", e.target.value)} />
+      </div>
+      <button
+        className="mt-4 px-6 py-2 bg-primary text-white rounded disabled:opacity-50"
+        onClick={handleSubmitFeedback}
+        disabled={isSubmitting || !feedbackData.name || !feedbackData.email || !feedbackData.feedbackType || !feedbackData.subject || !feedbackData.message}
+      >
+        {isSubmitting ? "Submitting..." : "Send Feedback"}
+      </button>
     </div>
+  </div>
   );
 };
