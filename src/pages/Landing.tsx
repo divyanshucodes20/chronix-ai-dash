@@ -183,9 +183,9 @@ export const Landing = () => {
             <Card>
               <CardHeader>
                 <Zap className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Auto-Export to Google Sheets & Notion</CardTitle>
+                <CardTitle>Get Monthly & Weekly Email Reports</CardTitle>
                 <CardDescription>
-                  Daily work summaries automatically written to your Google Sheets and Notion databases
+                  Receive your work summaries and productivity insights directly in your inbox every week and month.
                 </CardDescription>
               </CardHeader>
             </Card>

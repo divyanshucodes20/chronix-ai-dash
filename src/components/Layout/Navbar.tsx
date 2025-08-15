@@ -38,12 +38,6 @@ export const Navbar = () => {
               Dashboard
             </Button>
           </Link>
-          <Link to="/integrations">
-            <Button variant="ghost" size="sm" className={location.pathname === '/integrations' ? 'bg-primary/10 text-primary' : ''}>
-              <Settings className="h-4 w-4 mr-2" />
-              Integrations
-            </Button>
-          </Link>
           <Button variant="ghost" size="sm" disabled>
             <Users className="h-4 w-4 mr-2" />
             Team(Coming Soon)
