@@ -4,6 +4,7 @@ import { StatsCard } from "./StatsCard";
 import { ActivityChart } from "@/components/Charts/ActivityChart";
 import { DailySummarySection } from "./DailySummarySection";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
@@ -46,6 +47,8 @@ interface RepoWithStats extends AllReposResponse {
 }
 
 export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
+  // Email validation helper
+  const isValidEmail = (email: string) => /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email);
   // Invite a Friend form state
   const [inviteData, setInviteData] = useState({ name: "", email: "" });
   const [isInviting, setIsInviting] = useState(false);
@@ -329,47 +332,116 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
 
   return (  
     <div className="space-y-8">
-      {/* Invite a Friend Section */}
-      <div className="mt-8 border-t pt-8">
-        <h2 className="text-2xl font-bold mb-4">Invite a Friend</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <label className="block text-sm font-medium">Friend's Name</label>
-            <input type="text" className="w-full px-3 py-2 border rounded" value={inviteData.name} onChange={e => handleInviteInputChange("name", e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <label className="block text-sm font-medium">Friend's Email</label>
-            <input type="email" className="w-full px-3 py-2 border rounded" value={inviteData.email} onChange={e => handleInviteInputChange("email", e.target.value)} />
+      {/* Header with Invite/Feedback in top right */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <img 
+            src={user.avatar_url} 
+            alt={user.name || user.username}
+            className="h-16 w-16 rounded-full ring-2 ring-primary/20"
+          />
+          <div>
+            <h1 className="text-3xl font-bold">{user.name || user.username}</h1>
+            <p className="text-muted-foreground">@{user.username}</p>
+            <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
+              <span className="flex items-center">
+                <GitBranch className="h-4 w-4 mr-1" />
+                {user.no_of_repos} repositories
+              </span>
+              <span className="flex items-center">
+                <Eye className="h-4 w-4 mr-1" />
+                {user.followers} followers
+              </span>
+            </div>
           </div>
         </div>
-        <button
-          className="mt-4 px-6 py-2 bg-primary text-white rounded disabled:opacity-50"
-          onClick={handleInviteUser}
-          disabled={isInviting || !inviteData.name || !inviteData.email}
-        >
-          {isInviting ? "Sending..." : "Send Invite"}
-        </button>
-      </div>
-      {/* Header */}
-      <div className="flex items-center space-x-4">
-        <img 
-          src={user.avatar_url} 
-          alt={user.name || user.username}
-          className="h-16 w-16 rounded-full ring-2 ring-primary/20"
-        />
-        <div>
-          <h1 className="text-3xl font-bold">{user.name || user.username}</h1>
-          <p className="text-muted-foreground">@{user.username}</p>
-          <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
-            <span className="flex items-center">
-              <GitBranch className="h-4 w-4 mr-1" />
-              {user.no_of_repos} repositories
-            </span>
-            <span className="flex items-center">
-              <Eye className="h-4 w-4 mr-1" />
-              {user.followers} followers
-            </span>
-          </div>
+        {/* Invite/Feedback Modal Triggers in line, right corner */}
+        <div className="flex items-center gap-2">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="gradient" className="text-base font-semibold border border-primary/30 shadow-sm">Invite a Friend</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Invite a Friend</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium">Friend's Name</label>
+                  <input type="text" className="w-full px-3 py-2 border rounded bg-background" value={inviteData.name} onChange={e => handleInviteInputChange("name", e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium">Friend's Email</label>
+                  <input type="email" className="w-full px-3 py-2 border rounded bg-background" value={inviteData.email} onChange={e => handleInviteInputChange("email", e.target.value)} />
+                  {!isValidEmail(inviteData.email) && inviteData.email && (
+                    <span className="text-xs text-destructive">Enter a valid email address</span>
+                  )}
+                </div>
+                <DialogClose asChild>
+                  <button
+                    className="mt-2 px-6 py-2 bg-primary text-white rounded disabled:opacity-50 w-full"
+                    onClick={handleInviteUser}
+                    disabled={isInviting || !inviteData.name || !inviteData.email || !isValidEmail(inviteData.email)}
+                  >
+                    {isInviting ? "Sending..." : "Send Invite"}
+                  </button>
+                </DialogClose>
+              </div>
+            </DialogContent>
+          </Dialog>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="gradient" className="text-base font-semibold border border-primary/30 shadow-sm">Add Feedback</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Send Feedback</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium">Name</label>
+                    <input type="text" className="w-full px-3 py-2 border rounded bg-background" value={feedbackData.name} onChange={e => handleInputChange("name", e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium">Email</label>
+                    <input type="email" className="w-full px-3 py-2 border rounded bg-background" value={feedbackData.email} onChange={e => handleInputChange("email", e.target.value)} />
+                    {!isValidEmail(feedbackData.email) && feedbackData.email && (
+                      <span className="text-xs text-destructive">Enter a valid email address</span>
+                    )}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium">Feedback Type</label>
+                  <select className="w-full px-3 py-2 border rounded bg-background" value={feedbackData.feedbackType} onChange={e => handleInputChange("feedbackType", e.target.value)}>
+                    <option value="">Select type</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="improvement">Improvement Suggestion</option>
+                    <option value="general">General Feedback</option>
+                    <option value="support">Support Question</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium">Subject</label>
+                  <input type="text" className="w-full px-3 py-2 border rounded bg-background" value={feedbackData.subject} onChange={e => handleInputChange("subject", e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium">Message</label>
+                  <textarea className="w-full px-3 py-2 border rounded min-h-[100px] bg-background" value={feedbackData.message} onChange={e => handleInputChange("message", e.target.value)} />
+                </div>
+                <DialogClose asChild>
+                  <button
+                    className="mt-2 px-6 py-2 bg-primary text-white rounded disabled:opacity-50 w-full"
+                    onClick={handleSubmitFeedback}
+                    disabled={isSubmitting || !feedbackData.name || !feedbackData.email || !isValidEmail(feedbackData.email) || !feedbackData.feedbackType || !feedbackData.subject || !feedbackData.message}
+                  >
+                    {isSubmitting ? "Submitting..." : "Send Feedback"}
+                  </button>
+                </DialogClose>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
 
@@ -379,7 +451,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           <Popover>
             <PopoverTrigger asChild>
               <Button
-                variant="outline"
+                variant="default"
                 className={cn(
                   "w-[240px] justify-start text-left font-normal",
                   !selectedDate && "text-muted-foreground"
@@ -658,46 +730,6 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           </>
         )}
       </div>
-    {/* Feedback Form at bottom */}
-    <div className="mt-12 border-t pt-8">
-      <h2 className="text-2xl font-bold mb-4">Send Feedback</h2>
-      <div className="grid md:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <label className="block text-sm font-medium">Name</label>
-          <input type="text" className="w-full px-3 py-2 border rounded" value={feedbackData.name} onChange={e => handleInputChange("name", e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <label className="block text-sm font-medium">Email</label>
-          <input type="email" className="w-full px-3 py-2 border rounded" value={feedbackData.email} onChange={e => handleInputChange("email", e.target.value)} />
-        </div>
-      </div>
-      <div className="space-y-2 mt-4">
-        <label className="block text-sm font-medium">Feedback Type</label>
-        <select className="w-full px-3 py-2 border rounded" value={feedbackData.feedbackType} onChange={e => handleInputChange("feedbackType", e.target.value)}>
-          <option value="">Select type</option>
-          <option value="bug">Bug Report</option>
-          <option value="feature">Feature Request</option>
-          <option value="improvement">Improvement Suggestion</option>
-          <option value="general">General Feedback</option>
-          <option value="support">Support Question</option>
-        </select>
-      </div>
-      <div className="space-y-2 mt-4">
-        <label className="block text-sm font-medium">Subject</label>
-        <input type="text" className="w-full px-3 py-2 border rounded" value={feedbackData.subject} onChange={e => handleInputChange("subject", e.target.value)} />
-      </div>
-      <div className="space-y-2 mt-4">
-        <label className="block text-sm font-medium">Message</label>
-        <textarea className="w-full px-3 py-2 border rounded min-h-[100px]" value={feedbackData.message} onChange={e => handleInputChange("message", e.target.value)} />
-      </div>
-      <button
-        className="mt-4 px-6 py-2 bg-primary text-white rounded disabled:opacity-50"
-        onClick={handleSubmitFeedback}
-        disabled={isSubmitting || !feedbackData.name || !feedbackData.email || !feedbackData.feedbackType || !feedbackData.subject || !feedbackData.message}
-      >
-        {isSubmitting ? "Submitting..." : "Send Feedback"}
-      </button>
-    </div>
   </div>
   );
 };
