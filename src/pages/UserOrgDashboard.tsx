@@ -31,7 +31,8 @@ import {
   ChevronLeft,
   ChevronRight,
   AlertCircle,
-  Users
+  Users,
+  Link
 } from "lucide-react";
 import { getOrgStats, getOrgAllRepos } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
@@ -592,10 +593,12 @@ const UserOrgDashboard = () => {
                           </span>
                         </div>
                       </div>
-                      <Button variant="default" size="sm">
-                        <Eye className="h-4 w-4 mr-2" />
-                        View Details
-                      </Button>
+                      <Link to={`/org-repo/${encodeURIComponent(repo.repo_full_name)}?date=${format(selectedDate, 'yyyy-MM-dd')}`}>
+                        <Button variant="default" size="sm">
+                          <Eye className="h-4 w-4 mr-2" />
+                          View Details
+                        </Button>
+                      </Link>
                     </div>
                   </CardHeader>
                   <CardContent>

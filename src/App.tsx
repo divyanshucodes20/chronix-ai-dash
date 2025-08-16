@@ -16,6 +16,7 @@ const Team = lazy(() => import("./pages/Team"));
 const Demo = lazy(() => import("./pages/Demo"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const UserOrgDashboard = lazy(() => import("./pages/UserOrgDashboard"));
+const OrgRepository = lazy(() => import("./pages/OrgRepository"));
 
 const queryClient = new QueryClient();
 
@@ -51,6 +52,7 @@ const App = () => {
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/dashboard/org" element={<ProtectedRoute><UserOrgDashboard /></ProtectedRoute>} />
             <Route path="/repo/:name" element={<ProtectedRoute><Repository /></ProtectedRoute>} />
+            <Route path="/org-repo/:name" element={<ProtectedRoute><OrgRepository /></ProtectedRoute>} />
             <Route path="/team" element={<ProtectedRoute><Team /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
