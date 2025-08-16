@@ -42,7 +42,25 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <Suspense fallback={<div className="flex items-center justify-center h-screen text-lg">Loading...</div>}>
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex flex-col items-center justify-center min-h-screen w-full bg-gradient-to-br from-accent/40 via-primary/30 to-background animate-fadeIn">
+              <div className="flex flex-col items-center justify-center w-full max-w-md p-10 rounded-2xl shadow-2xl bg-background/90 backdrop-blur-xl border border-accent/20">
+                <div className="animate-spin rounded-full h-14 w-14 border-b-4 border-primary mb-4" />
+                <h2 className="text-2xl font-extrabold mb-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent tracking-tight">
+                  Loading dashboard...
+                </h2>
+                <p className="text-muted-foreground mb-4 text-lg font-medium">Please wait while we prepare your experience.</p>
+                <div className="w-full h-4 bg-muted rounded-full overflow-hidden shadow-lg mb-2">
+                  <div className="h-full bg-gradient-to-r from-primary via-accent to-yellow-400 animate-pulse" style={{ width: '80%' }} />
+                </div>
+                <div className="mt-6 text-base text-primary animate-pulse font-semibold">
+                  "Unlocking insights. Your dashboard is almost ready!"
+                </div>
+              </div>
+            </div>
+          }
+        >
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />

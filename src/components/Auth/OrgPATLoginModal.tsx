@@ -228,7 +228,7 @@ export const OrgPATLoginModal = ({ open, onOpenChange }: OrgPATLoginModalProps) 
             </Button>
             <Button
               onClick={handleOrgPATLogin}
-              disabled={isLoading}
+              disabled={isLoading || !orgName || !pat}
               className="flex-1"
             >
               {isLoading ? "Connecting..." : "Connect Org"}

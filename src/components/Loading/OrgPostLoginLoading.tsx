@@ -52,32 +52,32 @@ export const OrgPostLoginLoading = () => {
 		};
 	}, []);
 
-	return (
-		<div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-accent/30 via-primary/20 to-background">
-			<div className="text-center p-8 rounded-xl shadow-2xl bg-background/80 backdrop-blur-lg border border-accent/10">
-				<div className="flex flex-col items-center mb-6">
-					<div className="animate-spin rounded-full h-14 w-14 border-b-2 border-accent mb-4"></div>
-					{loadingSteps[step]?.icon}
-				</div>
-				<h2 className="text-2xl font-bold mb-2 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-					Connecting your organization...
-				</h2>
-				<p className="text-muted-foreground mb-4 text-lg">
-					{loadingSteps[step]?.message || "Getting things ready..."}
-				</p>
-				<div className="w-72 mx-auto h-4 bg-muted rounded-full overflow-hidden shadow-lg">
-					<div
-						className="h-full bg-gradient-to-r from-accent via-primary to-yellow-400 transition-all"
-						style={{ width: `${progress}%` }}
-					/>
-				</div>
-				<p className="text-xs text-muted-foreground mt-2 tracking-wide">
-					{Math.round(progress)}% complete
-				</p>
-				<div className="mt-6 text-sm text-primary animate-pulse">
-					"Teamwork unlocks new insights. Your org dashboard is almost ready!"
+		return (
+			<div className="fixed inset-0 z-50 flex flex-col items-center justify-center min-h-screen w-full bg-gradient-to-br from-accent/40 via-primary/30 to-background animate-fadeIn">
+				<div className="flex flex-col items-center justify-center w-full max-w-md p-10 rounded-2xl shadow-2xl bg-background/90 backdrop-blur-xl border border-accent/20">
+					<div className="flex flex-col items-center mb-6">
+						<div className="animate-spin rounded-full h-16 w-16 border-b-4 border-primary mb-4"></div>
+						{loadingSteps[step]?.icon}
+					</div>
+					<h2 className="text-3xl font-extrabold mb-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent tracking-tight">
+						Connecting your organization...
+					</h2>
+					<p className="text-muted-foreground mb-4 text-lg font-medium">
+						{loadingSteps[step]?.message || "Getting things ready..."}
+					</p>
+					<div className="w-full h-5 bg-muted rounded-full overflow-hidden shadow-lg mb-2">
+						<div
+							className="h-full bg-gradient-to-r from-primary via-accent to-yellow-400 transition-all duration-300"
+							style={{ width: `${progress}%` }}
+						/>
+					</div>
+					<p className="text-xs text-muted-foreground mt-2 tracking-wide">
+						{Math.round(progress)}% complete
+					</p>
+					<div className="mt-6 text-base text-primary animate-pulse font-semibold">
+						"Teamwork unlocks new insights. Your org dashboard is almost ready!"
+					</div>
 				</div>
 			</div>
-		</div>
-	);
+		);
 };
