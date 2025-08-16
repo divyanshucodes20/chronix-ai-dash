@@ -132,7 +132,9 @@ export const OrgPATLoginModal = ({ open, onOpenChange }: OrgPATLoginModalProps) 
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">📘 How to Create Your Org Token</CardTitle>
-              <CardDescription>Follow these steps for <span className="font-semibold">Organization</span> access</CardDescription>
+              <CardDescription>Follow these steps for <span className="font-semibold">Organization</span> access. <br />
+                <a href="https://github.com/settings/tokens" target="_blank" rel="noopener noreferrer" className="underline text-primary">Go to GitHub Token Settings</a>
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-start space-x-3">
@@ -145,36 +147,22 @@ export const OrgPATLoginModal = ({ open, onOpenChange }: OrgPATLoginModalProps) 
               <div className="flex items-start space-x-3">
                 <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
                 <div>
-                  <p className="font-medium">Go to <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer" className="underline">GitHub PAT Settings</a></p>
-                  <p className="text-muted-foreground">Settings → Developer settings → Personal access tokens → Fine-grained tokens</p>
+                  <p className="font-medium">Go to <a href="https://github.com/settings/tokens" target="_blank" rel="noopener noreferrer" className="underline">GitHub Token Settings</a></p>
+                  <p className="text-muted-foreground">Settings → Developer settings → Personal access tokens → <span className="font-semibold">Tokens (classic)</span></p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
                 <div>
-                  <p className="font-medium">Generate New Token</p>
-                  <p className="text-muted-foreground">Set token name (e.g., ChronixAI), set <span className="font-semibold">resource owner</span> as your organization</p>
+                  <p className="font-medium">Generate New Token (classic)</p>
+                  <p className="text-muted-foreground">Set token note (e.g., ChronixAI), set expiration to <span className="font-semibold">maximum available but not more than 365 days</span></p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">4</span>
                 <div>
-                  <p className="font-medium">Set Expiration</p>
-                  <p className="text-muted-foreground">Set expiration to <span className="font-semibold">maximum available</span></p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">5</span>
-                <div>
-                  <p className="font-medium">Repository Access</p>
-                  <p className="text-muted-foreground">Select <span className="font-semibold">All repositories</span> for maximum analytics</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">6</span>
-                <div>
-                  <p className="font-medium">Add Permissions</p>
-                  <p className="text-muted-foreground">Add <span className="font-semibold">contents:read</span> only</p>
+                  <p className="font-medium">Set Scopes</p>
+                  <p className="text-muted-foreground">Select <span className="font-semibold">repo (all scopes)</span>, <span className="font-semibold">user (all scopes)</span>, and <span className="font-semibold">admin:org (only read:org)</span></p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
