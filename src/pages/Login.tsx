@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, BarChart3, Users, GitBranch, Plus, Loader2, ArrowLeft } from "lucide-react";
+import { Github, BarChart3, Users, GitBranch, Plus, Loader2, ArrowLeft, Aperture } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { PATLoginModal } from "@/components/Auth/PATLoginModal";
 import { authAPI } from "@/services/api";
@@ -120,11 +120,11 @@ const Login = () => {
               
               <Button 
                 onClick={handleEnhancedAccess}
-                variant="outline"
+                variant="default"
                 className="w-full h-10 text-sm"
               >
-                <Plus className="h-4 w-4 mr-2" />
-                Enhanced Access (Include Org Data)
+                <Aperture className="h-4 w-4 mr-2" />
+                Login with Personal Access Token (PAT)
               </Button>
               
               <div className="text-center">
