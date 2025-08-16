@@ -94,9 +94,9 @@ const Repository = () => {
       } catch (error) {
         console.error('Error fetching repository stats:', error);
         toast({
-          title: "Note",
-          description: "Using demo data - connect to API for real repository stats",
-          variant: "default",
+          title: "Error",
+          description: "Failed to fetch repository stats",
+          variant: "destructive",
         });
       } finally {
         setLoading({ currentStats: false, comparisonStats: false });

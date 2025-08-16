@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { getOrgStats, getOrgAllRepos } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
+import { useNavigate } from "react-router-dom";
 
 const UserOrgDashboard = () => {
   const { user } = useAuthStore();
@@ -111,15 +112,20 @@ const UserOrgDashboard = () => {
   const [userCreatedAt, setUserCreatedAt] = useState<Date>(new Date());
   const [canShowWeekly, setCanShowWeekly] = useState(false);
   const [canShowMonthly, setCanShowMonthly] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    if (user?.created_at) {
-      const createdDate = parseISO(user.created_at);
+    if (!user?.org_id) navigate("/dashboard");
+  }, [user?.org_id]);
+
+  useEffect(() => {
+    if (user?.org_created_at) {
+      const createdDate = parseISO(user.org_created_at);
       setUserCreatedAt(subDays(createdDate, 1));
       setCanShowWeekly(!isAfter(subWeeks(new Date(), 1), createdDate));
       setCanShowMonthly(!isAfter(subMonths(new Date(), 1), createdDate));
     }
-  }, [user?.created_at]);
+  }, [user?.org_created_at]);
 
   const yesterdayDate = subDays(selectedDate, 0);
   const dayBeforeYesterdayDate = subDays(selectedDate, 1);
@@ -255,7 +261,7 @@ const UserOrgDashboard = () => {
       description: `${filter} view will be available soon`,
     });
   };
-  if (!user || !user.created_at) {
+  if (!user || !user.org_created_at) {
     return (
       <div className="space-y-8">
         <div className="flex items-center justify-center p-8">

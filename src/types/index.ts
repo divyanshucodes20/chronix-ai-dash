@@ -11,6 +11,7 @@ export interface User {
   created_at?: string;
   org_id?: string;
   org_name?: string;
+  org_created_at?: string;
 }
 
 // API Response Types
