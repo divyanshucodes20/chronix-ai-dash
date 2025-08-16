@@ -23,7 +23,7 @@ import {
 import { ActivityChart } from "@/components/Charts/ActivityChart";
 import { Link } from "react-router-dom";
 
-export const Repository = () => {
+const Repository = () => {
   const { name } = useParams();
   const [searchParams] = useSearchParams();
   const { user } = useAuthStore();
@@ -330,3 +330,5 @@ export const Repository = () => {
     </div>
   );
 };
+
+export default Repository;

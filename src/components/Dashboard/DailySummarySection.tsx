@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 interface DailySummarySectionProps {
-  type: 'personal';
+  type: 'personal' | 'org';
   summary: string | null;
   highlights: string[] | null;
   suggestions: Array<{message: string; level: string}> | null;

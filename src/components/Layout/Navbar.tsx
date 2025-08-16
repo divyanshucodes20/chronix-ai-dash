@@ -4,12 +4,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Github, BarChart3, Users, LogOut, Settings } from "lucide-react";
 import { useAuthStore } from "@/lib/store";
 import { Link, useLocation } from "react-router-dom";
+import { OrgPATLoginModal } from "@/components/Auth/OrgPATLoginModal";
 import { authAPI } from "@/services/api";
 
 export const Navbar = () => {
   const { user, logout } = useAuthStore();
   const location = useLocation();
-
+  const [orgModalOpen, setOrgModalOpen] = React.useState(false);
   const handleLogout = async () => {
     await authAPI.logout();
     logout();
@@ -38,6 +39,23 @@ export const Navbar = () => {
               Dashboard
             </Button>
           </Link>
+          {user && (
+            <>
+              {user.org_id ? (
+                <Link to={"/dashboard/org"}>
+                  <Button variant="ghost" size="sm" className={location.pathname.startsWith('/dashboard/org') ? 'bg-primary/10 text-primary' : ''}>
+                    <BarChart3 className="h-4 w-4 mr-2" />
+                    Org Dashboard
+                  </Button>
+                </Link>
+              ) : (
+                <Button variant="ghost" size="sm" onClick={() => setOrgModalOpen(true)}>
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Org Dashboard
+                </Button>
+              )}
+            </>
+          )}
           <Button variant="ghost" size="sm" disabled>
             <Users className="h-4 w-4 mr-2" />
             Team(Coming Soon)
@@ -62,6 +80,10 @@ export const Navbar = () => {
                 Login
               </Button>
             </Link>
+          )}
+          {/* Org PAT Modal */}
+          {orgModalOpen && (
+            <OrgPATLoginModal open={orgModalOpen} onOpenChange={setOrgModalOpen} />
           )}
         </div>
       </div>

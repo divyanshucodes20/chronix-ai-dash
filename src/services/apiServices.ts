@@ -1,3 +1,43 @@
+// Organization-level API services
+export const getOrgStats = async (orgId: string, date: string) => {
+  try {
+    const response = await axiosInstance.get(`/org/${orgId}/stats`, {
+      params: { date }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching org stats:', error);
+    throw error;
+  }
+};
+
+export const getOrgAllRepos = async (orgId: string, date: string) => {
+  try {
+    const response = await axiosInstance.get(`/org/${orgId}/all/repos`, {
+      params: { date }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching org all repos:', error);
+    throw error;
+  }
+};
+
+export const getOrgRepoStats = async (orgId: string, repoFullName: string, date: string, repoUrl: string) => {
+  try {
+    const response = await axiosInstance.get(`/org/${orgId}/repo/stats`, {
+      params: {
+        repo_full_name: repoFullName,
+        date,
+        repo_url: repoUrl
+      }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching org repo stats:', error);
+    throw error;
+  }
+};
 // Invite User API
 export const inviteUser = async (invite: { name: string; email: string }) => {
   return axiosInstance.post('/invite/user', invite);
@@ -15,6 +55,15 @@ export const submitFeedback = async (feedback: {
 import axiosInstance from './axiosInstance';
 
 // API Services for backend integration
+// Connect Org PAT API
+export const connectOrgPAT = async (pat: string, orgName: string) => {
+  try {
+    const response = await axiosInstance.post('/org/connect', { pat, org_name: orgName });
+    return response;
+  } catch (error) {
+    return error.response || error;
+  }
+};
 
 export interface DateRangeParams {
   date: string; // YYYY-MM-DD format

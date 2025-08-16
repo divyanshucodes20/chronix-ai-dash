@@ -9,6 +9,8 @@ export interface User {
   auth_mode: 'oauth' | 'pat' | 'github_app';
   no_of_repos: number;
   created_at?: string;
+  org_id?: string;
+  org_name?: string;
 }
 
 // API Response Types

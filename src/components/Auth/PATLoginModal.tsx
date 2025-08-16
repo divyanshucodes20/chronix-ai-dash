@@ -56,9 +56,9 @@ export const PATLoginModal = ({ open, onOpenChange, onLoadingStart }: PATLoginMo
   }
 };
 
+  // Only show individual PAT scopes
   const scopes = [
-    { name: "repo", description: "Read access to your repositories (commits, PRs, diffs)" },
-    { name: "read:org", description: "Access to your organization info and teams" },
+    { name: "repo", description: "Read access to your repositories (commits, diffs)" },
     { name: "read:user", description: "Basic profile data (username, name, avatar)" },
     { name: "user:email", description: "Your verified email address" }
   ];
@@ -92,19 +92,15 @@ export const PATLoginModal = ({ open, onOpenChange, onLoadingStart }: PATLoginMo
             <CardContent className="space-y-2">
               <div className="flex items-center text-sm">
                 <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-                Access to your organization repositories
+                Access to your private and public repositories
               </div>
               <div className="flex items-center text-sm">
                 <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-                Private repository analytics
+                Personal repository analytics
               </div>
               <div className="flex items-center text-sm">
                 <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-                Team collaboration insights
-              </div>
-              <div className="flex items-center text-sm">
-                <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-                Advanced productivity metrics
+                AI-powered productivity insights
               </div>
             </CardContent>
           </Card>
@@ -155,38 +151,53 @@ export const PATLoginModal = ({ open, onOpenChange, onLoadingStart }: PATLoginMo
             </CardContent>
           </Card>
 
-          {/* Instructions */}
+          {/* Instructions for Individual PAT only */}
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">📘 How to Create Your Token</CardTitle>
+              <CardDescription>Follow these steps for <span className="font-semibold">Individual</span> access</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-start space-x-3">
                 <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
                 <div>
-                  <p className="font-medium">Go to GitHub Settings</p>
-                  <p className="text-muted-foreground">Navigate to Settings → Developer settings → Personal access tokens → Tokens (classic)</p>
+                  <p className="font-medium">Go to <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer" className="underline">GitHub PAT Settings</a></p>
+                  <p className="text-muted-foreground">Settings → Developer settings → Personal access tokens → Fine-grained tokens</p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
                 <div>
                   <p className="font-medium">Generate New Token</p>
-                  <p className="text-muted-foreground">Click "Generate new token (classic)" and give it a descriptive name</p>
+                  <p className="text-muted-foreground">Set token name (e.g., ChronixAI), set <span className="font-semibold">resource owner</span> as <span className="font-semibold">you</span></p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
                 <div>
-                  <p className="font-medium">Select Required Scopes</p>
-                  <p className="text-muted-foreground">Check the boxes for: repo, read:org, read:user, user:email</p>
+                  <p className="font-medium">Set Expiration</p>
+                  <p className="text-muted-foreground">Set expiration to <span className="font-semibold">maximum available</span></p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">4</span>
                 <div>
+                  <p className="font-medium">Repository Access</p>
+                  <p className="text-muted-foreground">Select <span className="font-semibold">All repositories</span></p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
+                <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">5</span>
+                <div>
+                  <p className="font-medium">Add Permissions</p>
+                  <p className="text-muted-foreground">Add <span className="font-semibold">contents:read</span> only, and <span className="font-semibold">user:email</span> for account permissions</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
+                <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">6</span>
+                <div>
                   <p className="font-medium">Generate & Copy Token</p>
-                  <p className="text-muted-foreground">Click "Generate token" and copy the generated token immediately</p>
+                  <p className="text-muted-foreground">Click "Generate token" and copy the token immediately</p>
                 </div>
               </div>
             </CardContent>

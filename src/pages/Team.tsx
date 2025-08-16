@@ -82,7 +82,7 @@ const mockHeatmapData = [
   { hour: 16, day: "Tue", value: 11 },
 ];
 
-export const Team = () => {
+const Team = () => {
   const totalTeamStats = mockTeamMembers.reduce((acc, member) => ({
     commits: acc.commits + member.weekStats.commits,
     additions: acc.additions + member.weekStats.additions,
@@ -279,3 +279,5 @@ export const Team = () => {
     </div>
   );
 };
+
+export default Team;

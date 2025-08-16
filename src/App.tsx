@@ -3,19 +3,19 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route, useNavigate } from "react-router-dom";
-import { Landing } from "./pages/Landing";
-import { Login } from "./pages/Login";
-import { Dashboard } from "./pages/Dashboard";
-import { Repository } from "./pages/Repository";
-import { Team } from "./pages/Team";
-import { Demo } from "./pages/Demo";
-import { Integrations } from "./pages/Integrations";
-// import { OAuthCallback } from "./pages/OAuthCallback";
-import NotFound from "./pages/NotFound";
+import { Suspense, lazy, useEffect } from "react";
 import { ProtectedRoute } from "./components/ProtectedRoute";
-import { useEffect } from "react";
 import { useAuthStore } from "@/lib/store";
 import { authAPI } from "@/services/api";
+
+const Landing = lazy(() => import("./pages/Landing"));
+const Login = lazy(() => import("./pages/Login"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Repository = lazy(() => import("./pages/Repository"));
+const Team = lazy(() => import("./pages/Team"));
+const Demo = lazy(() => import("./pages/Demo"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const UserOrgDashboard = lazy(() => import("./pages/UserOrgDashboard"));
 
 const queryClient = new QueryClient();
 
@@ -41,17 +41,20 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/login" element={<Login />} />
-          {/* <Route path="/auth/callback" element={<OAuthCallback />} /> */}
-          <Route path="/demo" element={<Demo />} />
-          <Route path="/demo/:repoId" element={<Demo />} />
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/repo/:name" element={<ProtectedRoute><Repository /></ProtectedRoute>} />
-          <Route path="/team" element={<ProtectedRoute><Team /></ProtectedRoute>} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<div className="flex items-center justify-center h-screen text-lg">Loading...</div>}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            {/* <Route path="/auth/callback" element={<OAuthCallback />} /> */}
+            <Route path="/demo" element={<Demo />} />
+            <Route path="/demo/:repoId" element={<Demo />} />
+            <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route path="/dashboard/org" element={<ProtectedRoute><UserOrgDashboard /></ProtectedRoute>} />
+            <Route path="/repo/:name" element={<ProtectedRoute><Repository /></ProtectedRoute>} />
+            <Route path="/team" element={<ProtectedRoute><Team /></ProtectedRoute>} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </TooltipProvider>
     </QueryClientProvider>
   );

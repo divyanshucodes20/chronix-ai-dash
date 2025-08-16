@@ -9,7 +9,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { Link } from "react-router-dom";
 import { PostLoginLoading } from "@/components/Loading/PostLoginLoading";
 
-export const Login = () => {
+const Login = () => {
   const [showPATModal, setShowPATModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -208,3 +208,5 @@ export const Login = () => {
     </div>
   );
 };
+
+export default Login;

@@ -26,6 +26,8 @@ import { useToast } from "@/hooks/use-toast";
 
 interface OrganizationDashboardProps {
   user: User;
+  orgStats?: any;
+  orgRepos?: any[];
 }
 
 // Mock data for organization

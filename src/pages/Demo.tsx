@@ -136,7 +136,7 @@ const demoActivityData = [
   { time: "Aug 06", commits: 28, lines_added: 701, lines_deleted: 136, files_modified: 35 },
 ];
 
-export const Demo = () => {
+const Demo = () => {
   const { repoId } = useParams();
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [viewMode, setViewMode] = useState<"developer" | "team">("developer");
@@ -738,3 +738,5 @@ export const Demo = () => {
     </div>
   );
 };
+
+export default Demo;

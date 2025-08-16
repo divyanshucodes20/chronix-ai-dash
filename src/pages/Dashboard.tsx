@@ -3,7 +3,7 @@ import { DeveloperDashboard } from "@/components/Dashboard/DeveloperDashboard";
 import { OrganizationDashboard } from "@/components/Dashboard/OrganizationDashboard";
 import { Navbar } from "@/components/Layout/Navbar";
 
-export const Dashboard = () => {
+const Dashboard = () => {
   const { user } = useAuthStore();
 
   if (!user) {
@@ -23,3 +23,5 @@ export const Dashboard = () => {
     </div>
   );
 };
+
+export default Dashboard;

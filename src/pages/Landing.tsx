@@ -15,7 +15,7 @@ import heroImage from "@/assets/hero-bg.jpg";
 import { useAuthStore } from "@/lib/store";
 import { useToast } from "@/hooks/use-toast";
 
-export const Landing = () => {
+const Landing = () => {
     const { user } = useAuthStore();
     const navigate = useNavigate();
   const [feedbackData, setFeedbackData] = useState({
@@ -535,3 +535,5 @@ export const Landing = () => {
     </div>
   );
 };
+
+export default Landing;
