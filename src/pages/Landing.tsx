@@ -179,27 +179,27 @@ const Landing = () => {
             <Card>
               <CardHeader>
                 <BarChart3 className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Daily GitHub Analytics</CardTitle>
+                <CardTitle>Org-Level & User-Level Analytics</CardTitle>
                 <CardDescription>
-                  Track commits, files, and code changes across all repositories with AI-generated daily summaries and trends.
+                  View organization-wide analytics and individual user insights separately. Track commits, code changes, and activity for both your org and yourself, with dedicated dashboards for each.
                 </CardDescription>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader>
                 <Users className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Team & Individual Insights</CardTitle>
+                <CardTitle>Separate Dashboards</CardTitle>
                 <CardDescription>
-                  Monitor productivity, collaboration, and workflow patterns for yourself or your team. Identify bottlenecks and growth areas.
+                  Access distinct dashboards for your organization and for individual users. Compare team-wide stats with your personal activity, and invite teammates to collaborate and share feedback.
                 </CardDescription>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader>
                 <Zap className="w-10 h-10 text-primary mb-2" />
-                <CardTitle>Email Reports</CardTitle>
+                <CardTitle>Weekly & Monthly Email Updates</CardTitle>
                 <CardDescription>
-                  Receive your work summaries, productivity insights, and repository analytics directly in your inbox every week and month.
+                  Get weekly and monthly email reports for both user-level and org-level analytics. Stay updated on your personal progress and your organization's activity, delivered straight to your inbox.
                 </CardDescription>
               </CardHeader>
             </Card>
