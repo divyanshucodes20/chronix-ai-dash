@@ -5,8 +5,7 @@ import { API_BASE_URL } from "../../const";
 export const authAPI = {
 
   handleGitHubLogin: () => {
-    window.location.href = `${API_BASE_URL || 'https://chronix-aacrgbaccefsaxgw.centralindia-01.azurewebsites.net'
-}/login`;
+    window.location.href = `${API_BASE_URL}/login`;
   },
 
    loginWithPAT: async (pat: string): Promise<AuthResponse> => {
