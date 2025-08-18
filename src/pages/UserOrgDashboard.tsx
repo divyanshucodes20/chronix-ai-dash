@@ -485,6 +485,11 @@ const UserOrgDashboard = () => {
           description="total files changed"
           icon={FileText}
           trend={percentageChanges ? { value: percentageChanges.filesModified, label: "vs previous day" } : undefined}
+          filesBreakdown={{
+            changed: orgStats?.files_changed || 0,
+            added: orgStats?.files_added || 0,
+            deleted: orgStats?.files_deleted || 0
+          }}
         />
       </div>
 

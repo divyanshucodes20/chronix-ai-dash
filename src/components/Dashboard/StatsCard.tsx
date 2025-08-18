@@ -5,6 +5,11 @@ interface StatsCardProps {
   title: string;
   value: string | number;
   description?: string;
+  filesBreakdown?: {
+    changed: number;
+    added: number;
+    deleted: number;
+  };
   icon: LucideIcon;
   trend?: {
     value: number;
@@ -14,13 +19,15 @@ interface StatsCardProps {
 }
 
 export const StatsCard = ({ 
-  title, 
-  value, 
-  description, 
-  icon: Icon, 
+  title,
+  value,
+  description,
+  icon: Icon,
   trend,
-  className = ""
+  className = "",
+  filesBreakdown
 }: StatsCardProps) => {
+  const isFilesModified = title.toLowerCase().includes("files modified") || title.toLowerCase().includes("files changed");
   return (
     <Card className={`transition-all duration-200 hover:shadow-lg hover:shadow-primary/10 ${className}`}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -31,7 +38,13 @@ export const StatsCard = ({
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold text-foreground">{value}</div>
-        {description && (
+        {isFilesModified && filesBreakdown ? (
+          <div className="flex items-center gap-2 mt-1">
+            <span className="text-xs text-primary" title="Files changed">📝 {filesBreakdown.changed}</span>
+            <span className="text-xs text-emerald-600" title="Files added">+{filesBreakdown.added}</span>
+            <span className="text-xs text-red-600" title="Files deleted">-{filesBreakdown.deleted}</span>
+          </div>
+        ) : description && (
           <p className="text-xs text-muted-foreground mt-1">
             {description}
           </p>

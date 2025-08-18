@@ -540,6 +540,11 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
           description="total files changed"
           icon={FileText}
           trend={percentageChanges ? { value: percentageChanges.filesModified, label: "vs previous day" } : undefined}
+          filesBreakdown={{
+            changed: userStats?.files_changed || 0,
+            added: userStats?.files_added || 0,
+            deleted: userStats?.files_deleted || 0
+          }}
         />
       </div>
 

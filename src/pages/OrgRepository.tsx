@@ -216,10 +216,15 @@ const OrgRepository = () => {
               />
               <StatsCard
                 title="Files Changed"
-                value={loading.currentStats ? "..." : (repoCurrentStats?.files_changed || 0)}
+                value={loading.currentStats ? "..." : (repoCurrentStats?.files_changed || 0) + (repoCurrentStats?.files_added || 0) + (repoCurrentStats?.files_deleted || 0)}
                 description="files modified"
                 icon={FileText}
                 trend={trends ? { value: trends.filesModified, label: "vs previous day" } : undefined}
+                filesBreakdown={{
+                  changed: repoCurrentStats?.files_changed || 0,
+                  added: repoCurrentStats?.files_added || 0,
+                  deleted: repoCurrentStats?.files_deleted || 0
+                }}
               />
             </div>
           )}

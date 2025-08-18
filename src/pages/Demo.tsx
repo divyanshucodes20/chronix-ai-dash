@@ -58,6 +58,9 @@ const demoRepos = [
       additions: 342,
       deletions: 89,
       filesModified: 12,
+      files_changed: 5,
+      files_added: 4,
+      files_deleted: 3,
       prsOpened: 2,
       prsMerged: 1,
       avgMergeTime: 45
@@ -75,6 +78,9 @@ const demoRepos = [
       additions: 256,
       deletions: 67,
       filesModified: 8,
+      files_changed: 3,
+      files_added: 2,
+      files_deleted: 3,
       prsOpened: 1,
       prsMerged: 2,
       avgMergeTime: 32
@@ -92,6 +98,9 @@ const demoRepos = [
       additions: 498,
       deletions: 134,
       filesModified: 18,
+      files_changed: 7,
+      files_added: 6,
+      files_deleted: 5,
       prsOpened: 3,
       prsMerged: 1,
       avgMergeTime: 28
@@ -217,6 +226,11 @@ const Demo = () => {
                 value={repo.todayStats.filesModified}
                 description="total files"
                 icon={FileText}
+                filesBreakdown={{
+                  changed: repo.todayStats.files_changed || 0,
+                  added: repo.todayStats.files_added || 0,
+                  deleted: repo.todayStats.files_deleted || 0
+                }}
               />
             </div>
              {/* Repository Summary */}

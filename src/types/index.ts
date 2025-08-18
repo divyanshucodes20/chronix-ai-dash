@@ -22,6 +22,9 @@ export interface UserStatsResponse {
   lines_added: number;
   lines_deleted: number;
   files_modified: number;
+  files_added: number;
+  files_deleted: number;
+  files_changed: number;
   summary: string | null;
   highlights: string[] | null;
   suggestions: Record<string, any> | null;
