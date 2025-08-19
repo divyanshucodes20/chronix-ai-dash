@@ -415,7 +415,7 @@ const Demo = () => {
             <Popover>
               <PopoverTrigger asChild>
                 <Button
-                  variant="outline"
+                  variant="default"
                   className={cn(
                     "w-[240px] justify-start text-left font-normal",
                     !selectedDate && "text-muted-foreground"
@@ -478,10 +478,25 @@ const Demo = () => {
               {/* AI Summary */}
               <DailySummarySection 
                 type="personal" 
-                summary="Great progress today! You've been actively working on the dashboard components."
-                highlights={["Refactored 3 components", "Added responsive design", "Fixed critical bugs"]}
-                suggestions={[{message: "Consider adding unit tests", level: "high"}]}
-                tomorrowSuggestions={["Add unit tests", "Document patterns"]}
+                summary="Significant progress was made across multiple repositories today. Implemented advanced payment infrastructure, optimized analytics pipelines, and enhanced mobile security features. Code quality improvements and robust error handling were prioritized, resulting in a more stable and scalable codebase."
+                highlights={[
+                  "Integrated Stripe webhooks and improved payment reliability",
+                  "Optimized ML models and real-time data pipelines",
+                  "Implemented biometric authentication and accessibility enhancements",
+                  "Refactored TypeScript code for maintainability",
+                  "Enhanced error handling and validation logic"
+                ]}
+                suggestions={[
+                  { message: "Add comprehensive unit and integration tests for new payment features.", level: "high" },
+                  { message: "Document the analytics pipeline changes for team onboarding.", level: "medium" },
+                  { message: "Review mobile accessibility improvements with QA team.", level: "medium" },
+                  { message: "Schedule a code review for recent refactoring.", level: "low" }
+                ]}
+                tomorrowSuggestions={[
+                  "Deploy payment service updates to staging and monitor logs.",
+                  "Prepare a knowledge-sharing session on ML optimizations.",
+                  "Finalize mobile app accessibility documentation."
+                ]}
               />
 
               {/* Activity Chart */}
@@ -526,7 +541,7 @@ const Demo = () => {
                             </div>
                           </div>
                           <Link to={`/demo/${repo.id}`}>
-                            <Button variant="gradient" size="sm">
+                            <Button variant="default" size="sm">
                               <Eye className="h-4 w-4 mr-2" />
                               View Details
                             </Button>
