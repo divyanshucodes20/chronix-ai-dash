@@ -41,7 +41,7 @@ const demoUser = {
   email: "divyanshu.patel@chronixai.com",
   avatar_url: "https://res.cloudinary.com/dmwfyn2op/image/upload/v1753983323/3_jd2iyp.png",
   followers: 156,
-  no_of_repos: 12,
+  no_of_repos: 112,
   auth_mode: "pat" as const
 };
 
