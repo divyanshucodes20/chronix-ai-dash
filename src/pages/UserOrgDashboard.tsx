@@ -32,11 +32,10 @@ import {
   ChevronRight,
   AlertCircle,
   Users,
-  Link
 } from "lucide-react";
 import { getOrgStats, getOrgAllRepos } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const UserOrgDashboard = () => {
   const { user } = useAuthStore();
@@ -498,7 +497,10 @@ const UserOrgDashboard = () => {
         type="org" 
         summary={loading.currentStats ? null : (orgStats?.summary || null)}
         highlights={loading.currentStats ? null : (orgStats?.highlights || null)}
-        suggestions={loading.currentStats ? [] : (Array.isArray(orgStats?.suggestions) ? orgStats.suggestions : [])}
+        suggestions={loading.currentStats ? [] : (Array.isArray(orgStats?.suggestions) ? [...orgStats.suggestions].sort((a, b) => {
+          const order = { high: 0, medium: 1, low: 2 };
+          return (order[a.level?.toLowerCase?.()] ?? 3) - (order[b.level?.toLowerCase?.()] ?? 3);
+        }) : [])}
         tomorrowSuggestions={loading.currentStats ? null : (orgStats?.tomorrow_suggestions || null)}
       />
 

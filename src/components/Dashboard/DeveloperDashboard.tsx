@@ -132,7 +132,6 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
   // Calculate user-dependent values when user changes
   useEffect(() => {
     if (user?.created_at) {
-      console.log(user.created_at, "user date");
       const createdDate = parseISO(user.created_at);
       setUserCreatedAt(subDays(createdDate, 1)); // Set user created date to day before
       setCanShowWeekly(!isAfter(subWeeks(new Date(), 1), createdDate));
@@ -549,13 +548,16 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
       </div>
 
       {/* AI Summary Section */}
-      <DailySummarySection 
-        type="personal" 
-        summary={loading.currentStats ? null : (userStats?.summary || null)}
-        highlights={loading.currentStats ? null : (userStats?.highlights || null)}
-        suggestions={loading.currentStats ? [] : (Array.isArray(userStats?.suggestions) ? userStats.suggestions : [])}
-        tomorrowSuggestions={loading.currentStats ? null : (userStats?.tomorrow_suggestions || null)}
-      />
+        <DailySummarySection 
+          type="personal" 
+          summary={loading.currentStats ? null : (userStats?.summary || null)}
+          highlights={loading.currentStats ? null : (userStats?.highlights || null)}
+          suggestions={loading.currentStats ? [] : (Array.isArray(userStats?.suggestions) ? [...userStats.suggestions].sort((a, b) => {
+            const order = { high: 0, medium: 1, low: 2 };
+            return (order[a.level?.toLowerCase?.()] ?? 3) - (order[b.level?.toLowerCase?.()] ?? 3);
+          }) : [])}
+          tomorrowSuggestions={loading.currentStats ? null : (userStats?.tomorrow_suggestions || null)}
+        />
 
       {/* Activity Chart */}
       <Card>

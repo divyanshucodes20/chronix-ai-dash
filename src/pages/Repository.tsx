@@ -176,7 +176,7 @@ const Repository = () => {
             </div>
             
             <div className="flex space-x-2">
-              <Button variant="outline" asChild>
+              <Button variant="default" asChild>
                 <a href={`https://github.com/${repoFullName}`} target="_blank" rel="noopener noreferrer">
                   <Eye className="h-4 w-4 mr-2" />
                   View on GitHub
