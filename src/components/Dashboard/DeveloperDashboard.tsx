@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import { getUserStats, getAllRepos } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
-import { AUTH_TOKEN_KEY } from "const";
+import { AUTH_TOKEN_KEY } from "../../../const";
 
 interface DeveloperDashboardProps {
   user: User;
