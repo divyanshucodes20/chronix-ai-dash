@@ -1,6 +1,6 @@
 import axiosInstance from "./axiosInstance";
 import { User, AuthResponse } from "@/types";
-import { API_BASE_URL } from "../../const";
+import { API_BASE_URL, AUTH_TOKEN_KEY } from "../../const";
 
 export const authAPI = {
 
@@ -8,17 +8,20 @@ export const authAPI = {
     window.location.href = `${API_BASE_URL}/login`;
   },
 
-   loginWithPAT: async (pat: string): Promise<AuthResponse> => {
+  loginWithPAT: async (pat: string): Promise<AuthResponse> => {
     const response = await axiosInstance.post(
       "/pat-login",
       {},
       {
         headers: {
-          Authorization: pat,
+          "X-PAT-Token": pat,
         },
-        withCredentials: true,
       }
     );
+    if (response.data?.token) {
+      localStorage.setItem(AUTH_TOKEN_KEY, response.data.token);
+    }
+
     return response.data;
   },
   getCurrentUser: async (): Promise<User> => {
@@ -26,7 +29,7 @@ export const authAPI = {
     return response.data;
   },
   logout: async () => {
-    await axiosInstance.post("/logout", {}, { withCredentials: true });
+  localStorage.removeItem(AUTH_TOKEN_KEY);
   },
 };
 
