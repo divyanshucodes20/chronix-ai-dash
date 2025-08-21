@@ -33,7 +33,6 @@ import {
 } from "lucide-react";
 import { getUserStats, getAllRepos } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
-import { AUTH_TOKEN_KEY } from "../../../const";
 
 interface DeveloperDashboardProps {
   user: User;
@@ -84,23 +83,6 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
   const handleInputChange = (field: string, value: string) => {
     setFeedbackData(prev => ({ ...prev, [field]: value }));
   };
-
-   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const token = params.get("token");
-
-    if (token) {
-      // Save the token
-      localStorage.setItem(AUTH_TOKEN_KEY, token);
-
-      // Remove token from URL
-      params.delete("token");
-      const newUrl =
-        window.location.pathname +
-        (params.toString() ? `?${params.toString()}` : "");
-      window.history.replaceState({}, "", newUrl);
-    }
-  }, []);
   const handleSubmitFeedback = async () => {
     setIsSubmitting(true);
     try {

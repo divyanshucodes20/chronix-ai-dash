@@ -4,6 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { Suspense, lazy, useEffect } from "react";
+import AuthLogin from "./pages/AuthLogin";
+// import { AUTH_TOKEN_KEY } from "../const";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useAuthStore } from "@/lib/store";
 import { authAPI } from "@/services/api";
@@ -36,6 +38,7 @@ const App = () => {
     }
     fetchProfile();
   }, []);
+  
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -62,6 +65,7 @@ const App = () => {
           }
         >
           <Routes>
+            <Route path="/auth/login" element={<AuthLogin />} />
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
             {/* <Route path="/auth/callback" element={<OAuthCallback />} /> */}
