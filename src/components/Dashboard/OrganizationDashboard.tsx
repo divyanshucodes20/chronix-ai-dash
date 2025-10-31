@@ -308,7 +308,7 @@ export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
           >
             Today
           </Button>
-          <Button
+          {/* <Button
             variant={timeFilter === 'weekly' ? 'default' : 'outline'}
             size="sm"
             onClick={() => handleTimeFilterChange('weekly')}
@@ -323,10 +323,10 @@ export const OrganizationDashboard = ({ user }: OrganizationDashboardProps) => {
             disabled={!canShowMonthly}
           >
             This Month
-          </Button>
+          </Button> */}
           <Dialog open={exportOpen} onOpenChange={setExportOpen}>
-            <DialogTrigger asChild>
-              <Button variant="outline" size="sm">Export summaries CSV</Button>
+            <DialogTrigger asChild  >
+<Button variant="gradient" className="text-base font-semibold border border-primary/30 shadow-sm" size="sm">Export Summary</Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>

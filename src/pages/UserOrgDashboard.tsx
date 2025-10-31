@@ -505,7 +505,7 @@ const UserOrgDashboard = () => {
           </Button>
           <Dialog open={exportOpen} onOpenChange={setExportOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm">Export summaries CSV</Button>
+              <Button variant="gradient" className="text-base font-semibold border border-primary/30 shadow-sm" size="sm">Export Summary</Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
