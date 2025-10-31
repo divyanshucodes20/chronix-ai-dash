@@ -31,7 +31,7 @@ import {
   ChevronRight,
   AlertCircle
 } from "lucide-react";
-import { getUserStats, getAllRepos } from "@/services/apiServices";
+import { getUserStats, getAllRepos, getUserSummaryRange } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
 
 interface DeveloperDashboardProps {
@@ -122,6 +122,9 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
   });
   const { toast } = useToast();
   const reposPerPage = 3;
+  // Export summaries dialog state
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportRange, setExportRange] = useState<{ from?: Date; to?: Date }>({});
   
   // State for user-dependent calculations
   const [userCreatedAt, setUserCreatedAt] = useState<Date>(new Date());
@@ -315,6 +318,54 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
       description: `${filter} view will be available soon`,
     });
   };
+  // CSV helpers
+  const escapeCSV = (val: string) => `"${val.replace(/"/g, '""')}"`;
+  const downloadCSV = (filename: string, content: string) => {
+    const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+  const handleExportSummaries = async () => {
+    const minDate = userCreatedAt;
+    const maxDate = subDays(new Date(), 1);
+    const { from, to } = exportRange;
+    if (!from || !to) {
+      toast({ title: 'Select range', description: 'Please select a start and end date', variant: 'destructive' });
+      return;
+    }
+    if (isAfter(from, to)) {
+      toast({ title: 'Invalid range', description: 'Start date must be before end date', variant: 'destructive' });
+      return;
+    }
+    if (isAfter(from, maxDate) || isAfter(minDate, from) || isAfter(to, maxDate) || isAfter(minDate, to)) {
+      toast({ title: 'Out of bounds', description: 'Dates must be between your account start and yesterday', variant: 'destructive' });
+      return;
+    }
+    try {
+      const startStr = format(from, 'yyyy-MM-dd');
+      const endStr = format(to, 'yyyy-MM-dd');
+      const res = await getUserSummaryRange(startStr, endStr);
+      const rows: string[] = [];
+      rows.push('date,summary');
+      const data = Array.isArray(res?.data) ? res.data : [];
+      for (const item of data) {
+        const dateCell = item.date ? String(item.date) : '';
+        const summaryCell = item.summary ? escapeCSV(String(item.summary)) : '""';
+        rows.push(`${dateCell},${summaryCell}`);
+      }
+      const csv = rows.join('\n');
+      downloadCSV(`user_summaries_${startStr}_to_${endStr}.csv`, csv);
+      setExportOpen(false);
+    } catch (err) {
+      toast({ title: 'Export failed', description: 'Could not export summaries for selected range', variant: 'destructive' });
+    }
+  };
   if (!user || !user.created_at) {
     return (
       <div className="space-y-8">
@@ -353,7 +404,7 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
             </div>
           </div>
         </div>
-        {/* Invite/Feedback Modal Triggers in line, right corner */}
+        {/* Invite/Feedback/Export Modal Triggers in line, right corner */}
         <div className="flex items-center gap-2">
           <Dialog>
             <DialogTrigger asChild>
@@ -384,6 +435,34 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
                     {isInviting ? "Sending..." : "Send Invite"}
                   </button>
                 </DialogClose>
+              </div>
+            </DialogContent>
+          </Dialog>
+          <Dialog open={exportOpen} onOpenChange={setExportOpen}>
+            <DialogTrigger asChild>
+              <Button variant="gradient" className="text-base font-semibold border border-primary/30 shadow-sm" size="sm">Export Summary</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Select date range</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <Calendar
+                  mode="range"
+                  selected={exportRange as any}
+                  onSelect={setExportRange as any}
+                  disabled={(date) => date > subDays(new Date(), 1) || date < userCreatedAt}
+                  fromDate={userCreatedAt}
+                  toDate={subDays(new Date(), 1)}
+                  numberOfMonths={2}
+                  className="p-3 pointer-events-auto"
+                />
+                <div className="flex justify-end gap-2">
+                  <DialogClose asChild>
+                    <Button variant="outline">Cancel</Button>
+                  </DialogClose>
+                  <Button onClick={handleExportSummaries}>Export CSV</Button>
+                </div>
               </div>
             </DialogContent>
           </Dialog>
@@ -487,22 +566,6 @@ export const DeveloperDashboard = ({ user }: DeveloperDashboardProps) => {
             onClick={() => setTimeFilter('daily')}
           >
             Today
-          </Button>
-          <Button
-            variant={timeFilter === 'weekly' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => handleTimeFilterChange('weekly')}
-            disabled={!canShowWeekly}
-          >
-            This Week
-          </Button>
-          <Button
-            variant={timeFilter === 'monthly' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => handleTimeFilterChange('monthly')}
-            disabled={!canShowMonthly}
-          >
-            This Month
           </Button>
         </div>
       </div>

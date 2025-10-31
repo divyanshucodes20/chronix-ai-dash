@@ -33,7 +33,7 @@ import {
   AlertCircle,
   Users,
 } from "lucide-react";
-import { getOrgStats, getOrgAllRepos, getUserSummaryRange } from "@/services/apiServices";
+import { getOrgStats, getOrgAllRepos, getOrgSummaryRange } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -298,7 +298,7 @@ const UserOrgDashboard = () => {
     try {
       const startStr = format(from, 'yyyy-MM-dd');
       const endStr = format(to, 'yyyy-MM-dd');
-      const res = await getUserSummaryRange(startStr, endStr);
+      const res = await getOrgSummaryRange(user.org_id, startStr, endStr);
       const rows: string[] = [];
       rows.push('date,summary');
       const data = Array.isArray(res?.data) ? res.data : [];
@@ -486,22 +486,6 @@ const UserOrgDashboard = () => {
             onClick={() => setTimeFilter('daily')}
           >
             Today
-          </Button>
-          <Button
-            variant={timeFilter === 'weekly' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => handleTimeFilterChange('weekly')}
-            disabled={!canShowWeekly}
-          >
-            This Week
-          </Button>
-          <Button
-            variant={timeFilter === 'monthly' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => handleTimeFilterChange('monthly')}
-            disabled={!canShowMonthly}
-          >
-            This Month
           </Button>
           <Dialog open={exportOpen} onOpenChange={setExportOpen}>
             <DialogTrigger asChild>
