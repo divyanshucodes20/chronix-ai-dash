@@ -33,7 +33,7 @@ import {
   AlertCircle,
   Users,
 } from "lucide-react";
-import { getOrgStats, getOrgAllRepos } from "@/services/apiServices";
+import { getOrgStats, getOrgAllRepos, getUserSummaryRange } from "@/services/apiServices";
 import { useToast } from "@/hooks/use-toast";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -113,6 +113,9 @@ const UserOrgDashboard = () => {
   const [canShowWeekly, setCanShowWeekly] = useState(false);
   const [canShowMonthly, setCanShowMonthly] = useState(false);
   const navigate = useNavigate();
+  // Export summaries dialog state
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportRange, setExportRange] = useState<{ from?: Date; to?: Date }>({});
 
   useEffect(() => {
     if (!user?.org_id) navigate("/dashboard");
@@ -260,6 +263,56 @@ const UserOrgDashboard = () => {
       title: "Coming Soon",
       description: `${filter} view will be available soon`,
     });
+  };
+
+  // CSV helpers
+  const escapeCSV = (val: string) => `"${val.replace(/"/g, '""')}"`;
+  const downloadCSV = (filename: string, content: string) => {
+    const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportSummaries = async () => {
+    const minDate = userCreatedAt;
+    const maxDate = subDays(new Date(), 1);
+    const { from, to } = exportRange;
+    if (!from || !to) {
+      toast({ title: 'Select range', description: 'Please select a start and end date', variant: 'destructive' });
+      return;
+    }
+    if (isAfter(from, to)) {
+      toast({ title: 'Invalid range', description: 'Start date must be before end date', variant: 'destructive' });
+      return;
+    }
+    if (isAfter(from, maxDate) || isAfter(minDate, from) || isAfter(to, maxDate) || isAfter(minDate, to)) {
+      toast({ title: 'Out of bounds', description: 'Dates must be between your account start and yesterday', variant: 'destructive' });
+      return;
+    }
+    try {
+      const startStr = format(from, 'yyyy-MM-dd');
+      const endStr = format(to, 'yyyy-MM-dd');
+      const res = await getUserSummaryRange(startStr, endStr);
+      const rows: string[] = [];
+      rows.push('date,summary');
+      const data = Array.isArray(res?.data) ? res.data : [];
+      for (const item of data) {
+        const dateCell = item.date ? String(item.date) : '';
+        const summaryCell = item.summary ? escapeCSV(String(item.summary)) : '""';
+        rows.push(`${dateCell},${summaryCell}`);
+      }
+      const csv = rows.join('\n');
+      downloadCSV(`user_summaries_${startStr}_to_${endStr}.csv`, csv);
+      setExportOpen(false);
+    } catch (err) {
+      toast({ title: 'Export failed', description: 'Could not export summaries for selected range', variant: 'destructive' });
+    }
   };
   if (!user || !user.org_created_at) {
     return (
@@ -450,6 +503,34 @@ const UserOrgDashboard = () => {
           >
             This Month
           </Button>
+          <Dialog open={exportOpen} onOpenChange={setExportOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm">Export summaries CSV</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Select date range</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <Calendar
+                  mode="range"
+                  selected={exportRange as any}
+                  onSelect={setExportRange as any}
+                  disabled={(date) => date > subDays(new Date(), 1) || date < userCreatedAt}
+                  fromDate={userCreatedAt}
+                  toDate={subDays(new Date(), 1)}
+                  numberOfMonths={2}
+                  className="p-3 pointer-events-auto"
+                />
+                <div className="flex justify-end gap-2">
+                  <DialogClose asChild>
+                    <Button variant="outline">Cancel</Button>
+                  </DialogClose>
+                  <Button onClick={handleExportSummaries}>Export CSV</Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
 
@@ -652,7 +733,7 @@ const UserOrgDashboard = () => {
                   <ChevronLeft className="h-4 w-4" />
                   Previous
                 </Button>
-                <div className="flex items-center space-x-1">
+                <div className="flex items-center space-x-2">
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                     <Button
                       key={page}

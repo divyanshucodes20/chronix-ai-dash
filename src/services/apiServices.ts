@@ -305,3 +305,26 @@ export const callAPIWithDate = async <T>(
     ...additionalParams
   });
 };
+export const getUserSummaryRange = async (startDate: string, endDate: string) => {
+  try {
+    const response = await axiosInstance.get('/user/summary-range', {
+      params: { start_date: startDate, end_date: endDate }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching user summary range:', error);
+    throw error;
+  }
+};
+
+export const getOrgSummaryRange = async (orgId: string, startDate: string, endDate: string) => {
+  try {
+    const response = await axiosInstance.get(`/org/${orgId}/summary-range`, {
+      params: { start_date: startDate, end_date: endDate }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching org summary range:', error);
+    throw error;
+  }
+};
